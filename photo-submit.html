@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>사진 제출</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+    --main:#2563eb; --main-d:#1d4ed8; --ok:#16a34a; --err:#dc2626; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+  h1{font-size:22px;margin:8px 0 4px;text-align:center}
+  .desc{text-align:center;color:var(--sub);font-size:14px;margin:0 0 16px}
+  .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+  input[type=text],textarea{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--line);
+    border-radius:10px;font-family:inherit;background:#fff;color:var(--ink)}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--main)}
+  textarea{resize:vertical;min-height:60px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;
+    border-radius:12px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn-cam{background:#eef2ff;color:var(--main);border:2px dashed #a5b4fc}
+  .btn-cam:active{background:#e0e7ff}
+  .btn-send{background:var(--main);color:#fff;font-size:19px}
+  .btn-send:active{background:var(--main-d)}
+  .btn-send:disabled{background:#9ca3af}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-sm{padding:13px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .thumb{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#e5e7eb}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;
+    border:none;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:28px;padding:0}
+  .thumb .no{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;
+    font-size:12px;padding:2px 7px;border-radius:8px}
+  .count{color:var(--sub);font-size:13px;margin-top:8px;text-align:right}
+  .status{text-align:center;font-weight:700;font-size:16px;padding:12px;border-radius:10px;margin-top:12px;display:none}
+  .status.show{display:block}
+  .status.ing{background:#eff6ff;color:var(--main)}
+  .status.ok{background:#f0fdf4;color:var(--ok)}
+  .status.err{background:#fef2f2;color:var(--err)}
+  .notice{background:#fffbeb;color:#92400e;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;
+    font-size:13px;margin-bottom:14px;display:none}
+  .done{text-align:center;padding:28px 16px}
+  .done .big{font-size:56px}
+  .done h2{margin:8px 0}
+  .done p{color:var(--sub);margin:4px 0 18px}
+  .hidden{display:none}
+  .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;
+    animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📸 사진 제출</h1>
+  <p class="desc">사진을 찍고 <b>선생님께 제출</b>을 누르세요</p>
+
+  <div class="notice" id="notice">⚠️ 선생님 설정이 아직 완료되지 않았어요. (제출 주소 미설정)</div>
+
+  <div id="formArea">
+    <div class="card">
+      <label for="name">이름</label>
+      <input type="text" id="name" placeholder="이름을 입력하세요" autocomplete="off">
+    </div>
+
+    <div class="card">
+      <label>사진 <span style="font-weight:400;color:var(--sub);font-size:13px">(최대 <span id="maxN"></span>장)</span></label>
+      <div class="row2">
+        <button class="btn btn-cam btn-sm" id="camBtn" type="button">📷 사진 찍기</button>
+        <button class="btn btn-cam btn-sm" id="galBtn" type="button">🖼️ 앨범에서</button>
+      </div>
+      <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
+      <input type="file" id="galInput" accept="image/*" multiple class="hidden">
+      <div class="grid" id="grid"></div>
+      <div class="count" id="count">0장 선택됨</div>
+    </div>
+
+    <div class="card">
+      <label for="memo">메모 <span style="font-weight:400;color:var(--sub);font-size:13px">(선택)</span></label>
+      <textarea id="memo" placeholder="예: 워크북 35~36쪽"></textarea>
+    </div>
+
+    <button class="btn btn-send" id="sendBtn" type="button">선생님께 제출</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card done hidden" id="doneArea">
+    <div class="big">✅</div>
+    <h2>제출 완료!</h2>
+    <p id="doneMsg"></p>
+    <button class="btn btn-send" id="againBtn" type="button">새로 제출하기</button>
+  </div>
+</div>
+
+<script>
+/* ===== 선생님 설정 ===== */
+const SCRIPT_URL = "";      // Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
+const MAX_PHOTOS = 6;       // 한 번에 보낼 수 있는 최대 사진 수
+const MAX_SIDE   = 1600;    // 사진 긴 변 최대 픽셀 (용량 줄이기)
+const QUALITY    = 0.8;     // JPEG 화질
+/* ===================== */
+
+const $ = id => document.getElementById(id);
+let photos = []; // {dataUrl}
+
+$('maxN').textContent = MAX_PHOTOS;
+if (!SCRIPT_URL) $('notice').style.display = 'block';
+
+// 이름 기억하기
+try { const n = localStorage.getItem('photoSubmitName'); if (n) $('name').value = n; } catch(e){}
+
+$('camBtn').onclick = () => $('camInput').click();
+$('galBtn').onclick = () => $('galInput').click();
+$('camInput').onchange = e => addFiles(e.target.files, e.target);
+$('galInput').onchange = e => addFiles(e.target.files, e.target);
+
+async function addFiles(files, input){
+  const list = Array.from(files || []);
+  for (const f of list){
+    if (photos.length >= MAX_PHOTOS){ alert('사진은 최대 ' + MAX_PHOTOS + '장까지 보낼 수 있어요.'); break; }
+    if (!f.type.startsWith('image/')) continue;
+    try { photos.push({ dataUrl: await shrink(f) }); }
+    catch(err){ alert('사진을 불러오지 못했어요. 다시 찍어 주세요.'); }
+  }
+  input.value = '';
+  render();
+}
+
+function shrink(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const s = Math.min(1, MAX_SIDE / Math.max(w, h));
+      w = Math.round(w * s); h = Math.round(h * s);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', QUALITY));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+    img.src = url;
+  });
+}
+
+function render(){
+  const g = $('grid'); g.innerHTML = '';
+  photos.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    d.innerHTML = `<img src="${p.dataUrl}"><span class="no">${i+1}</span><button type="button" aria-label="삭제">✕</button>`;
+    d.querySelector('button').onclick = () => { photos.splice(i,1); render(); };
+    g.appendChild(d);
+  });
+  $('count').textContent = photos.length + '장 선택됨';
+}
+
+function setStatus(type, msg){
+  const s = $('status'); s.className = 'status show ' + type; s.textContent = msg;
+}
+
+$('sendBtn').onclick = async () => {
+  const name = $('name').value.trim();
+  if (!name){ alert('이름을 입력해 주세요.'); $('name').focus(); return; }
+  if (!photos.length){ alert('사진을 먼저 찍어 주세요.'); return; }
+  if (!SCRIPT_URL){ setStatus('err', '선생님 설정이 아직 안 되어 있어요. 선생님께 알려 주세요.'); return; }
+
+  try { localStorage.setItem('photoSubmitName', name); } catch(e){}
+
+  const btn = $('sendBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> 보내는 중...';
+  setStatus('ing', '사진 ' + photos.length + '장을 보내고 있어요. 화면을 끄지 마세요.');
+
+  const payload = {
+    name,
+    memo: $('memo').value.trim(),
+    photos: photos.map(p => p.dataUrl.split(',')[1]),
+    sentAt: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
+  };
+
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || '알 수 없는 오류');
+    showDone(name, photos.length);
+  } catch(err){
+    setStatus('err', '제출에 실패했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '선생님께 제출';
+  }
+};
+
+function showDone(name, n){
+  $('formArea').classList.add('hidden');
+  $('doneArea').classList.remove('hidden');
+  const t = new Date().toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' });
+  $('doneMsg').textContent = `${name} · 사진 ${n}장 · ${t} 제출`;
+  window.scrollTo(0,0);
+}
+
+$('againBtn').onclick = () => {
+  photos = []; render();
+  $('memo').value = '';
+  $('status').className = 'status';
+  $('doneArea').classList.add('hidden');
+  $('formArea').classList.remove('hidden');
+};
+</script>
+</body>
+</html>
