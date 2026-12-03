@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문법 대표문제2 SET 1</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rparts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rparts span{font-size:13.5px;font-weight:700;border:1px solid var(--line);background:#f7f9fd;border-radius:8px;padding:4px 10px;color:var(--navy)}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td small{color:#889;font-size:12.5px}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <h1>문법 핵심 유형 대표문제 2 · SET 1</h1>
+  <div class="sub">중2 내신 대비 5지선다 20문항<br>목적격 관계대명사 · want/ask/advise · as ~ as · so ~ that · 한 페이지 5문제<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "grammar_core2_set1_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소). 비워 두면 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "문법 핵심 유형 대표문제2 SET 1 (목적격 관계대명사·want/ask/advise·as~as·so~that)";   // 시트의 '시험명' 칸
+const SHORT_NAME = "문법대표문제2_SET1";
+
+const Q=(t,tag,prompt,s,opts,ans,point,exp)=>({t,tag,prompt,s,opts,ans,point,exp});
+const BL="______";
+
+/* ---------- 핵심 POINT ---------- */
+const PT_FORM="선행사 사람 → who(m) / that · 사물·동물 → which / that · 사람+동물, 서수, -thing → that · 선행사가 있으면 what ✕";
+const PT_CASE="뒤에 동사가 바로 → 주격 / 뒤에 명사(소유 관계) → 소유격 whose / 뒤에 〈주어 + 동사〉, 목적어 빠짐 → 목적격";
+const PT_DUP="목적격 관계대명사가 이미 목적어 역할 → 관계대명사절 안에 목적어(him, them, it)를 또 쓰지 않는다";
+const PT_SUBJ="선행사가 문장의 주어 → [선행사 + 관계대명사절] + 문장 전체의 동사 (수 일치는 선행사에 맞춤)";
+const PT_OMIT="목적격 관계대명사는 생략 ○ / 주격 관계대명사는 생략 ✕ / 명사 바로 뒤 〈주어 + 동사〉 = 목적격 생략";
+const PT_TOV="want · ask · advise · get + 목적어 + to부정사 (동사원형 ✕ · -ing ✕) / 부정: not + to부정사";
+const PT_HELP="help + 목적어 + 동사원형 / to부정사 (둘 다 ○) · get + 목적어 + to부정사 (동사원형 ✕)";
+const PT_ASAS="as + 원급 + as (비교급 ✕): ~만큼 …한(하게)";
+const PT_AA="as ~ as 사이 품사: be동사·감각동사 뒤 → 형용사 / 일반동사 수식 → 부사 (fastly ✕)";
+const PT_NOT="not as + 원급 + as: ~만큼 …하지 않은 / A is not as ~ as B = B is 비교급 than A";
+const PT_SO="so + 형용사/부사 + that + 주어 + 동사: 너무 ~해서 …하다 (very ~ that ✕ · too ~ that ✕)";
+const PT_SOAA="so ~ that 사이 품사: be동사 뒤 → 형용사 / 일반동사 수식 → 부사";
+const PT_TOO="so ~ that 주어 couldn’t V = too ~ (for 목적격) to V (목적어 중복 ✕) / 형용사 + enough + to V";
+
+const QS=[
+/* ===== Part 1. 목적격 관계대명사 ===== */
+Q("P1","선행사에 따른 형태","다음 빈칸에 들어갈 말로 알맞은 것을 모두 고르면? (정답 3개)",["Tom knows the woman "+BL+" I met at the library."],
+ ["who","whom","that","which","what"],[1,2,3],PT_FORM,
+ ["선행사가 사람 → 목적격으로 who도 쓸 수 있습니다.","선행사가 사람 → whom. 알맞습니다.","that은 사람·사물 모두 가능합니다.","which는 사물·동물에 씁니다.","선행사가 있으면 what은 쓸 수 없습니다."]),
+Q("P1","선행사에 따른 형태","다음 중 어법상 어색한 문장의 개수는?",["ⓐ The bag which I want is expensive.","ⓑ The singer who I like is IU.","ⓒ The animals whom we saw were cute.","ⓓ The cookies what she baked were good.","ⓔ The man and the cat that I saw were funny.","ⓕ The teacher which I met was nice."],
+ ["1개","2개","3개","4개","5개"],3,PT_FORM,
+ ["어색한 문장은 ⓒ, ⓓ, ⓕ 3개입니다.","어색한 문장은 ⓒ, ⓓ, ⓕ 3개입니다.","ⓒ 동물 → which/that, ⓓ what → which/that, ⓕ 사람 → whom/who/that. 어색한 문장은 3개입니다. (ⓔ 사람 + 동물 → that ○)","ⓐ, ⓑ, ⓔ는 바른 문장입니다.","ⓐ, ⓑ, ⓔ는 바른 문장입니다."]),
+Q("P1","주격 · 소유격과 구분","다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",[],
+ ["The cake [[that]] Mom made was sweet.","The boy [[who]] I met yesterday is Tom.","The bag [[which]] I bought is blue.","The girl [[who]] lives next door is kind.","The movie [[that]] we watched was funny."],4,PT_CASE,
+ ["목적격(Mom made ___)입니다.","목적격(I met ___)입니다.","목적격(I bought ___)입니다.","뒤에 주어 없이 동사(lives)가 바로 오므로 주격 관계대명사입니다. 나머지는 모두 목적격입니다.","목적격(we watched ___)입니다."]),
+Q("P1","목적어 중복 오답","다음 중 어법상 어색한 것은?",[],
+ ["The man whom I met him was tall.","The dress which she wore was pretty.","The boy that I like is Jun.","The music I like is K-pop.","The friend who I visited lives in Busan."],1,PT_DUP,
+ ["목적어 him이 중복되었습니다. → The man whom I met was tall.","바른 문장입니다.","바른 문장입니다.","목적격이 생략된 바른 문장입니다.","who도 목적격으로 쓸 수 있습니다."]),
+Q("P1","목적어 중복 오답","다음 중 어법상 어색한 것은?",[],
+ ["The cake which Mom made us was sweet.","The letter that he wrote me was long.","The doll which my aunt bought me it is cute.","The picture she showed us was old.","The question that he asked me was hard."],3,PT_DUP,
+ ["바른 문장입니다.","바른 문장입니다.","4형식에서 which가 이미 직접목적어 역할을 하므로 it을 또 쓰면 안 됩니다. → ~ bought me is cute.","목적격이 생략된 바른 문장입니다.","바른 문장입니다."]),
+Q("P1","선행사가 문장의 주어","다음 빈칸에 들어갈 말로 알맞은 것은?",["The books which my uncle gave me "+BL+" very interesting."],
+ ["is","are","be","being","to be"],2,PT_SUBJ,
+ ["주어 The books는 복수입니다.","문장의 주어는 The books(복수)이고 which ~ me는 주어를 꾸미는 절이므로 are를 씁니다.","문장의 동사 자리에 원형은 올 수 없습니다.","문장의 동사 자리에 -ing는 올 수 없습니다.","문장의 동사 자리에 to부정사는 올 수 없습니다."]),
+Q("P1","목적격 관계대명사의 생략","다음 밑줄 친 부분 중 생략할 수 없는 것은?",[],
+ ["She is reading the book [[which]] I gave her.","I like the cap [[which]] Tony is wearing.","He is a movie star [[whom]] everybody likes.","The doll [[that]] Jane wanted is sold out.","He wrote a letter [[which]] made her happy."],5,PT_OMIT,
+ ["목적격(I gave her ___) → 생략 가능합니다.","목적격(Tony is wearing ___) → 생략 가능합니다.","목적격(everybody likes ___) → 생략 가능합니다.","목적격(Jane wanted ___) → 생략 가능합니다.","뒤에 동사(made)가 바로 오는 주격 → 생략할 수 없습니다."]),
+Q("P1","목적격 관계대명사의 생략","다음 중 목적격 관계대명사가 생략된 문장을 모두 고르면? (정답 2개)",[],
+ ["I think he is very kind.","The pizza we ordered was cold.","She said the test was easy.","The friend I trust most is Jisu.","I hope you get well soon."],[2,4],PT_OMIT,
+ ["동사 think 뒤 접속사 that이 생략된 것입니다.","the pizza (which/that) we ordered → 목적격 생략입니다.","동사 said 뒤 접속사 that이 생략된 것입니다.","the friend (whom/that) I trust → 목적격 생략입니다.","동사 hope 뒤 접속사 that이 생략된 것입니다."]),
+/* ===== Part 2. want · ask · advise + 목적어 + to부정사 ===== */
+Q("P2","목적격보어 자리의 to부정사","다음 우리말을 바르게 영작한 것은?",["엄마는 나에게 밤늦게 게임을 하지 말라고 충고하셨다."],
+ ["My mom advised me to play games late at night.","My mom advised me not playing games late at night.","My mom advised not me to play games late at night.","My mom advised me not to play games late at night.","My mom didn’t advise me to play games late at night."],4,PT_TOV,
+ ["‘하라고’ 충고한 것이 되어 뜻이 반대입니다.","to부정사 자리에 동명사를 쓸 수 없습니다.","not의 위치가 틀렸습니다.","〈advise + 목적어 + not to부정사〉 → advised me not to play","‘충고하지 않았다’로 뜻이 다릅니다."]),
+Q("P2","목적격보어 자리의 to부정사","다음 문장에서 어법상 틀린 부분을 바르게 고친 것은?",["The teacher asked us bring our textbooks tomorrow."],
+ ["bring → to bring","asked → asks","us → we","teacher → teachers","tomorrow → yesterday"],1,PT_TOV,
+ ["〈ask + 목적어 + to부정사〉 → asked us to bring","시제는 문제가 없습니다.","목적어 자리이므로 목적격 us가 맞습니다.","단수 주어로 문제가 없습니다.","부탁한 내용은 미래의 일이므로 맞습니다."]),
+Q("P2","help · get과 섞인 문제","다음 중 어법상 옳은 문장을 모두 고르면? (정답 2개)",[],
+ ["My dad got me clean the garage.","My sister wants me to help her.","The doctor advised him take a rest.","Jina got her brother to carry the box.","I asked him to opened the window."],[2,4],PT_HELP,
+ ["get + 목적어 + to부정사 → to clean","want + 목적어 + to부정사. 바른 문장입니다.","take → to take","get(~가 …하게 하다) + 목적어 + to부정사. 바른 문장입니다.","to opened → to open"]),
+/* ===== Part 3. 원급 비교 as ~ as ===== */
+Q("P3","as ~ as 사이에는 원급","다음 중 어법상 어색한 것은?",[],
+ ["Today is as cold as yesterday.","She sings as beautifully as her teacher.","He is not as old as my brother.","My bag is as heavier as yours.","This book is as interesting as that one."],4,PT_ASAS,
+ ["바른 문장입니다.","sings 수식 → 부사. 바른 문장입니다.","부정 원급 비교. 바른 문장입니다.","as ~ as 사이에는 원급 → heavier → heavy","바른 문장입니다."]),
+Q("P3","as ~ as 사이에는 원급","다음 표의 내용과 일치하는 문장은?",["Minho: 160 cm  /  Jisu: 155 cm  /  Yuna: 160 cm"],
+ ["Jisu is as tall as Minho.","Yuna is as tall as Minho.","Minho is not as tall as Jisu.","Yuna is not as tall as Jisu.","Jisu is as taller as Yuna."],2,PT_ASAS,
+ ["Jisu가 Minho보다 작습니다.","Yuna와 Minho는 키가 같으므로 as tall as를 씁니다.","Minho가 Jisu보다 큽니다.","Yuna가 Jisu보다 큽니다.","as ~ as 사이에 비교급 taller는 쓸 수 없습니다."]),
+Q("P3","형용사 / 부사 구별","다음 중 어법상 바른 것을 모두 고르면? (정답 2개)",[],
+ ["He drives as careful as his dad.","Mina dances as well as her sister.","This soup is as hot as that one.","The kid runs as quick as a rabbit.","She looks as happily as her mom."],[2,3],PT_AA,
+ ["drives 수식 → carefully","dances 수식 → 부사 well. 바른 문장입니다.","be동사 뒤 → 형용사 hot. 바른 문장입니다.","runs 수식 → quickly","감각동사 looks 뒤 → 형용사 happy"]),
+Q("P3","not as ~ as","다음 문장과 의미가 같은 것은?",["Tom is not as tall as Jake."],
+ ["Jake is shorter than Tom.","Tom is taller than Jake.","Jake is taller than Tom.","Tom is as tall as Jake.","Jake is not as tall as Tom."],3,PT_NOT,
+ ["뜻이 반대입니다.","뜻이 반대입니다.","‘Tom은 Jake만큼 크지 않다’ = Jake가 Tom보다 더 크다.","부정의 뜻이 빠졌습니다.","뜻이 반대입니다."]),
+/* ===== Part 4. so ~ that 구문 ===== */
+Q("P4","so ~ that 짝 맞추기","다음 빈칸에 들어갈 말이 바르게 짝지어진 것은?",["The soup was "+BL+" hot "+BL+" I couldn’t eat it."],
+ ["too ‒ to","so ‒ that","very ‒ that","such ‒ as","so ‒ to"],2,PT_SO,
+ ["too ~ to 뒤에는 동사원형이 옵니다.","〈so + 형용사 + that + 주어 + 동사〉: 너무 ~해서 …하다","very는 that과 짝을 이루지 않습니다.","such ~ as는 쓰임이 다릅니다.","so는 that과 짝을 이룹니다."]),
+Q("P4","so ~ that 짝 맞추기","다음 대화의 빈칸에 들어갈 말로 알맞은 것은?",["A: Why didn’t you go out yesterday?","B: It was "+BL+" that I stayed home."],
+ ["so windy","so windily","very windy","too windy","windy enough"],1,PT_SO,
+ ["〈so + 형용사 + that〉 → It was so windy that I stayed home.","be동사 뒤에는 형용사를 씁니다.","very는 that과 짝을 이루지 않습니다.","too는 that과 짝을 이루지 않습니다.","enough는 that과 짝을 이루지 않습니다."]),
+Q("P4","so ~ that 사이 품사","다음 괄호 안에서 알맞은 말이 바르게 짝지어진 것은?",["• He is so (kind / kindly) that everyone likes him.","• She sang so (beautiful / beautifully) that we clapped.","• The box was so (heavy / heavily) that I couldn’t lift it."],
+ ["kindly ‒ beautifully ‒ heavy","kind ‒ beautiful ‒ heavily","kind ‒ beautifully ‒ heavy","kindly ‒ beautiful ‒ heavily","kind ‒ beautiful ‒ heavy"],3,PT_SOAA,
+ ["is 뒤 → 형용사 kind","sang 수식 → 부사, was 뒤 → 형용사","is 뒤 → kind, sang 수식 → beautifully, was 뒤 → heavy","품사가 모두 반대입니다.","sang 수식 → 부사 beautifully"]),
+Q("P4","so ~ that 사이 품사","다음 우리말을 영어로 바르게 옮긴 것은?",["그 영화는 너무 슬퍼서 나는 울었다."],
+ ["The movie was so sadly that I cried.","The movie was very sad that I cried.","The movie was so sad that I cry.","The movie was so sad that cried.","The movie was so sad that I cried."],5,PT_SOAA,
+ ["be동사 뒤 → 형용사 sad","very → so","주절이 과거 → cried","that절의 주어가 빠졌습니다.","be동사 뒤 → 형용사 sad, 주절이 과거이므로 that절도 과거(cried)입니다."]),
+Q("P4","too ~ to · enough to","다음 우리말을 영어로 바르게 옮긴 것은?",["그는 그 상자를 들 만큼 충분히 힘이 세다."],
+ ["He is enough strong to lift the box.","He is strong enough to lift the box.","He is strong enough lifting the box.","He is too strong to lift the box.","He is strong enough that lift the box."],2,PT_TOO,
+ ["enough의 위치가 틀렸습니다.","〈형용사 + enough + to V〉 → strong enough to lift","enough 뒤에는 to부정사를 씁니다.","‘너무 세서 들 수 없다’로 뜻이 다릅니다.","that 뒤에 주어가 없습니다."])
+];
+
+const TYPE_NAME={P1:"Part 1. 목적격 관계대명사",P2:"Part 2. want · ask · advise + 목적어 + to부정사",P3:"Part 3. 원급 비교 as ~ as",P4:"Part 4. so ~ that 구문"};
+const TYPE_SHORT={P1:"목적격 관계대명사",P2:"want/ask/advise",P3:"as ~ as",P4:"so ~ that"};
+const PART_NO={P1:1,P2:2,P3:3,P4:4};
+const CIRC=["①","②","③","④","⑤"];
+const cc=x=>Array.isArray(x)?x.map(v=>CIRC[v-1]).join(","):CIRC[x-1];
+const isM=q=>Array.isArray(q.ans);
+const ready=(q,a)=>isM(q)?!!(a&&Array.isArray(a.sel)&&a.sel.length===q.ans.length):!!(a&&a.sel);
+const isOk=(q,sel)=>isM(q)?(Array.isArray(sel)&&sel.slice().sort().join()===q.ans.slice().sort().join()):sel===q.ans;
+const PER=5;
+const cnt={};
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; cnt[q.t]=(cnt[q.t]||0)+1; q.lno=cnt[q.t]; q.label="P"+PART_NO[q.t]+"-"+q.lno; });
+/* 페이지: 파트가 섞이지 않도록 파트별로 5문제씩 나눔 */
+const PG=[];
+(function(){ let i=0; while(i<QS.length){ const t=QS[i].t; let j=i; while(j<QS.length&&QS[j].t===t&&j-i<PER) j++; PG.push([i,j]); i=j; } })();
+const PAGES=PG.length;
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_grammarcore2_set1_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=Math.min(d.page||0,PAGES-1);} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0;
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(A|B):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const [from,to]=PG[S.page];
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=TYPE_NAME[QS[from].t];
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(PG[p][0],PG[p][1]);
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 문법 대표문제2 SET 1</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  let o=0,wrong=[],undone=[];
+  QS.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let parts="";
+  Object.keys(TYPE_SHORT).forEach(t=>{
+    const qs=QS.filter(q=>q.t===t); const ok=qs.filter(q=>S.ans[q.idx]&&S.ans[q.idx].done&&S.ans[q.idx].ok).length;
+    parts+=`<span>${TYPE_SHORT[t]} ${ok}/${qs.length}</span>`;
+  });
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">문법 대표문제2 SET 1 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${QS.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${QS.length}문항 기준 · 괄호 안은 문제지 번호(파트-번호)</div>
+  <div class="rparts">${parts}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>유형</th><th>내가 고른 답</th><th>정답</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b> <small>(${q.label})</small></td><td><small>${esc(q.tag)}</small></td><td class="my">${cc(a.sel)}</td><td class="ans">${cc(q.ans)}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 문제: <b>${undone.join(", ")}번</b></div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+function reportData(){
+  let o=0,wrong=[],undone=[];
+  QS.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+q.label+" "+cc(a.sel)+"→"+cc(q.ans)+")"); }
+    else undone.push(q.no);});
+  return {score:o,total:QS.length,wrongCount:wrong.length,wrong:wrong.join(", "),undone:undone.length?undone.join(", ")+"번":""};
+}
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"문법 대표문제 결과표",text:S.name+" 문법 대표문제 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_${SHORT_NAME}_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length) h+=`<div class="sent">${q.s.map(fmt).join("<br>")}</div>`;
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${ready(q,a)?"":"disabled"}>최종선택</button>`;
+  }else{
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=Array.isArray(a.sel)?a.sel.includes(k+1):a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox"><div class="pt">핵심 POINT · ${esc(q.point)}</div>
+    <div class="e"><b>정답 ${cc(q.ans)}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${cc(a.sel)}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=isM(q)?q.ans.includes(k+1):(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; const k=+b.dataset.k; if(isM(QS[i])){ const s=Array.isArray(a.sel)?a.sel:[]; a.sel=s.includes(k)?s.filter(v=>v!==k):(s.length<QS[i].ans.length?s.concat(k):s); } else a.sel=k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!ready(QS[i],a)) return;
+    a.done=true; a.ok=isOk(QS[i],a.sel); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_${SHORT_NAME}_${q.no}번_오답.png`);
+  });
+}
+
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_${SHORT_NAME}_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
