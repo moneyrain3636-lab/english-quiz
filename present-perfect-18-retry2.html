@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현재완료 18제 오답 변형 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rparts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rparts span{font-size:13.5px;font-weight:700;border:1px solid var(--line);background:#f7f9fd;border-radius:8px;padding:4px 10px;color:var(--navy)}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td small{color:#889;font-size:12.5px}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <h1>현재완료 핵심 어법 · 오답 변형 2</h1>
+  <div class="sub">중학 영문법 · 5지선다 10문항 (오답 변형 2·4·7·8·10번 다시 변형)<br>현재완료 출제 유형별 · 한 페이지 3문제(유형별)<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "pp6type18_retry2_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소). 비워 두면 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "현재완료 핵심 어법 18제 오답 변형 2";   // 시트의 '시험명' 칸
+const SHORT_NAME = "현재완료오답변형2";
+
+const Q=(t,tag,prompt,s,opts,ans,point,exp)=>({t,tag,prompt,s,opts,ans,point,exp});
+const BL="______";
+
+/* ---------- 유형별 핵심 포인트 ---------- */
+const PT1="명백한 과거 시점(ago, last ~, yesterday, in + 연도, at 7 this morning, just now) + 현재완료 ✕ → 과거시제";
+const PT2="since + 과거 시점(또는 과거시제 절) → 현재완료 ○ / for + 기간, since + 시점";
+const PT3="부정문: have/has + not + p.p. (do/does ✕) / yet은 부정문 끝 / Have you ~? → No, I haven’t.";
+const PT4="ever · never · just · already → have와 p.p. 사이 / yet → 부정문·의문문 끝 / ever는 긍정 평서문 ✕";
+const PT5="현재완료 = have/has + 과거분사 / 주어 3인칭 단수 → has, 복수 → have / 불규칙 p.p. 주의";
+const PT6="완료(just, already, yet) · 경험(ever, never, before, ~ times) · 계속(for, since, How long) · 결과(gone to, lost)";
+
+const QS=[
+{
+"t": "T1",
+"tag": "명백한 과거 시점 + 현재완료",
+"prompt": "다음 중 어법상 어색한 문장은?",
+"s": [],
+"opts": [
+"We have known him for ten years.",
+"We met him at the mall yesterday.",
+"We have met him at the mall yesterday.",
+"We know him very well.",
+"We are still good friends."
+],
+"ans": 3,
+"point": "명백한 과거 시점(ago, last ~, yesterday, in + 연도, at 7 this morning, just now) + 현재완료 ✕ → 과거시제",
+"exp": [
+"for ten years(~ 동안 계속) → 현재완료 have known이 옳다.",
+"yesterday는 명백한 과거 시점 → 과거시제 met이 옳다.",
+"yesterday는 명백한 과거 시점이므로 현재완료 have met과 함께 쓸 수 없다 → We met him at the mall yesterday.",
+"현재의 상태를 나타내는 현재시제로 옳다.",
+"현재의 상태를 나타내는 현재시제로 옳다."
+]
+},
+{
+"t": "T1",
+"tag": "명백한 과거 시점 + 현재완료",
+"prompt": "다음 빈칸 (A), (B)에 들어갈 말로 바르게 짝지어진 것은?",
+"s": [
+"(A) We ______ him at the mall yesterday.",
+"(B) We ______ him for ten years, and we are still good friends."
+],
+"opts": [
+"have met ‒ knew",
+"met ‒ have known",
+"met ‒ knew",
+"have met ‒ have known",
+"meet ‒ know"
+],
+"ans": 2,
+"point": "명백한 과거 시점(ago, last ~, yesterday, in + 연도, at 7 this morning, just now) + 현재완료 ✕ → 과거시제",
+"exp": [
+"(A) yesterday와 현재완료 have met은 쓸 수 없고, (B) 지금도 친구이므로 knew가 아니라 have known이다.",
+"(A) yesterday는 명백한 과거 시점 → 과거시제 met. (B) 10년 동안 알아 왔고 지금도 친구 → 계속 용법 have known.",
+"(B) for ten years + 지금도 친구(현재까지 계속) → 과거시제 knew가 아니라 현재완료 have known이다.",
+"(A) yesterday와 현재완료 have met은 함께 쓸 수 없다.",
+"(A) yesterday는 과거이므로 meet이 아니라 met, (B) for ten years는 현재시제 know가 아니라 현재완료와 쓴다."
+]
+},
+{
+"t": "T2",
+"tag": "for / since 구별",
+"prompt": "다음 빈칸 (A), (B), (C)에 들어갈 말로 바르게 짝지어진 것은?",
+"s": [
+"(A) I have waited for you ______ 3 o’clock.",
+"(B) She has lived in this town ______ she was a child.",
+"(C) I have waited for you ______ two hours."
+],
+"opts": [
+"since ‒ since ‒ for",
+"for ‒ since ‒ for",
+"since ‒ for ‒ since",
+"for ‒ for ‒ since",
+"since ‒ since ‒ since"
+],
+"ans": 1,
+"point": "since + 과거 시점(또는 과거시제 절) → 현재완료 ○ / for + 기간, since + 시점",
+"exp": [
+"(A) 3 o’clock은 시점 → since, (B) she was a child는 과거 시점을 나타내는 절 → since, (C) two hours는 기간 → for.",
+"(A) 3 o’clock은 기간이 아니라 시점이므로 for를 쓸 수 없다.",
+"(B) 절(she was a child) 앞에는 for를 쓸 수 없고, (C) two hours는 기간이므로 since가 아니라 for다.",
+"(A) 3 o’clock은 시점 → since, (B) 절 앞에는 for ✕, (C) two hours는 기간 → for.",
+"(C) two hours는 기간이므로 since가 아니라 for를 쓴다."
+]
+},
+{
+"t": "T2",
+"tag": "for / since 구별",
+"prompt": "다음 빈칸에 들어갈 말이 나머지 넷과 다른 것은?",
+"s": [],
+"opts": [
+"She has lived in this town ______ she was a child.",
+"I have waited for you ______ 3 o’clock.",
+"We have lived here ______ 2018.",
+"I have waited for you ______ two hours.",
+"He has been sick ______ last Monday."
+],
+"ans": 4,
+"point": "since + 과거 시점(또는 과거시제 절) → 현재완료 ○ / for + 기간, since + 시점",
+"exp": [
+"she was a child(과거 시점을 나타내는 절) → since.",
+"3 o’clock(시점) → since.",
+"2018(시점) → since.",
+"two hours는 ‘기간’이므로 for를 쓴다. 나머지는 모두 since가 들어간다.",
+"last Monday(시점) → since."
+]
+},
+{
+"t": "T4",
+"tag": "부사 위치",
+"prompt": "다음 중 어법상 옳은 문장은?",
+"s": [],
+"opts": [
+"Have you ever seen a ghost?",
+"I have cleaned already my room.",
+"The bus has come yet.",
+"Mike has ever visited Spain.",
+"We have tried never Mexican food."
+],
+"ans": 1,
+"point": "ever · never · just · already → have와 p.p. 사이 / yet → 부정문·의문문 끝 / ever는 긍정 평서문 ✕",
+"exp": [
+"의문문에서 ever는 주어(you) 뒤, 과거분사(seen) 앞에 온다 → Have you ever seen a ghost?로 옳다.",
+"already는 have와 cleaned 사이에 온다 → I have already cleaned my room.",
+"yet은 부정문·의문문에 쓴다 → The bus hasn’t come yet.",
+"ever(지금까지)는 긍정 평서문에 쓰지 않는다 → Mike has visited Spain before.",
+"never는 have와 tried 사이에 온다 → We have never tried Mexican food."
+]
+},
+{
+"t": "T4",
+"tag": "부사 위치",
+"prompt": "다음 중 어법상 어색한 문장은?",
+"s": [],
+"opts": [
+"I have already cleaned my room.",
+"The bus hasn’t come yet.",
+"We have never tried Mexican food.",
+"Have ever you seen a ghost?",
+"Mike has visited Spain before."
+],
+"ans": 4,
+"point": "ever · never · just · already → have와 p.p. 사이 / yet → 부정문·의문문 끝 / ever는 긍정 평서문 ✕",
+"exp": [
+"already가 have와 cleaned 사이에 바르게 쓰였다.",
+"yet이 부정문 끝에 바르게 쓰였다.",
+"never가 have와 tried 사이에 바르게 쓰였다.",
+"ever는 have 바로 뒤가 아니라 주어 뒤, 과거분사 앞에 온다 → Have you ever seen a ghost?",
+"before(전에)는 긍정 평서문의 끝에 쓸 수 있다."
+]
+},
+{
+"t": "T5",
+"tag": "have/has 수일치",
+"prompt": "다음 중 어법상 어색한 문장은?",
+"s": [],
+"opts": [
+"She has lived here for a year.",
+"My friends have visited my house.",
+"They has gone to the park.",
+"He has broken the window.",
+"Minho and Jisu have been to Jeju."
+],
+"ans": 3,
+"point": "현재완료 = have/has + 과거분사 / 주어 3인칭 단수 → has, 복수 → have / 불규칙 p.p. 주의",
+"exp": [
+"주어 She는 3인칭 단수 → has lived로 옳다.",
+"주어 My friends는 복수 → have visited로 옳다.",
+"주어 They는 복수이므로 has가 아니라 have gone으로 써야 한다.",
+"주어 He는 3인칭 단수 → has broken으로 옳다.",
+"주어 Minho and Jisu는 두 사람(복수) → have been으로 옳다."
+]
+},
+{
+"t": "T5",
+"tag": "have/has 수일치",
+"prompt": "다음 빈칸 (A), (B), (C)에 들어갈 말로 바르게 짝지어진 것은?",
+"s": [
+"(A) Minho and Jisu ______ been to Jeju.",
+"(B) My friends ______ visited my house.",
+"(C) She ______ lived here for a year."
+],
+"opts": [
+"has ‒ has ‒ have",
+"have ‒ have ‒ has",
+"has ‒ have ‒ has",
+"have ‒ has ‒ has",
+"have ‒ have ‒ have"
+],
+"ans": 2,
+"point": "현재완료 = have/has + 과거분사 / 주어 3인칭 단수 → has, 복수 → have / 불규칙 p.p. 주의",
+"exp": [
+"(A) A and B는 복수, (B) My friends도 복수 → have, (C) She는 3인칭 단수 → has.",
+"(A) Minho and Jisu(복수) → have, (B) My friends(복수) → have, (C) She(3인칭 단수) → has.",
+"(A) Minho and Jisu는 두 사람이므로 복수 → has가 아니라 have다.",
+"(B) My friends는 복수 → has가 아니라 have다.",
+"(C) She는 3인칭 단수 → have가 아니라 has다."
+]
+},
+{
+"t": "T6",
+"tag": "용법이 같은 것 찾기",
+"prompt": "다음 중 <보기>와 현재완료 용법이 다른 문장의 개수는?",
+"s": [
+"<보기> She has lived in Seoul for five years.",
+"",
+"ⓐ I have been to Japan once.",
+"ⓑ We have been friends for a long time.",
+"ⓒ He has lost his key.",
+"ⓓ It has rained since this morning.",
+"ⓔ How long have you studied English?"
+],
+"opts": [
+"1개",
+"2개",
+"3개",
+"4개",
+"5개"
+],
+"ans": 2,
+"point": "완료(just, already, yet) · 경험(ever, never, before, ~ times) · 계속(for, since, How long) · 결과(gone to, lost)",
+"exp": [
+"ⓐ once(경험)만 센 것이다. ⓒ도 다르다.",
+"<보기>는 for five years와 쓴 계속 용법이다. ⓑ for, ⓓ since, ⓔ How long은 계속 용법이고, ⓐ once는 경험, ⓒ lost(잃어버려서 지금 없다)는 결과 용법이므로 다른 것은 2개다.",
+"다른 것은 ⓐ(경험), ⓒ(결과) 2개다. ⓔ How long도 계속 용법이다.",
+"4개가 아니다. ⓑ, ⓓ, ⓔ는 <보기>와 같은 계속 용법이다.",
+"모두 다른 것은 아니다. ⓑ, ⓓ, ⓔ는 계속 용법이다."
+]
+},
+{
+"t": "T6",
+"tag": "용법이 같은 것 찾기",
+"prompt": "다음 중 <보기>와 현재완료 용법이 같은 것은?",
+"s": [
+"<보기> I have known him since I was a child."
+],
+"opts": [
+"I have been to Japan once.",
+"He has lost his key.",
+"I have just eaten lunch.",
+"She has gone to America.",
+"We have been friends for a long time."
+],
+"ans": 5,
+"point": "완료(just, already, yet) · 경험(ever, never, before, ~ times) · 계속(for, since, How long) · 결과(gone to, lost)",
+"exp": [
+"once(한 번) → 경험 용법이다.",
+"열쇠를 잃어버려서 지금 없다 → 결과 용법이다.",
+"just(막) → 완료 용법이다.",
+"미국에 가 버려서 지금 여기 없다 → 결과 용법이다.",
+"<보기>는 since I was a child와 쓴 계속 용법이고, for a long time도 계속 용법이므로 같다."
+]
+}
+];
+
+const TYPE_NAME={T1:"유형 1 · 명백한 과거 시점 + 현재완료 (오답)",T2:"유형 2 · since + 과거 시점 (정답)",T3:"유형 3 · 현재완료 부정문 (have/has + not)",T4:"유형 4 · 부사(ever, just, yet, never, already) 위치",T5:"유형 5 · 현재완료 형태 (have/has + 과거분사)",T6:"유형 6 · 현재완료 용법이 같은 것 찾기"};
+const TYPE_SHORT={T1:"과거 시점",T2:"since",T3:"부정문",T4:"부사 위치",T5:"형태",T6:"용법"};
+const PART_NO={T1:1,T2:2,T3:3,T4:4,T5:5,T6:6};
+const CIRC=["①","②","③","④","⑤"];
+const PER=3;
+const cnt={};
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; cnt[q.t]=(cnt[q.t]||0)+1; q.lno=cnt[q.t]; q.label="유형"+PART_NO[q.t]+"-"+q.lno; });
+/* 페이지: 파트가 섞이지 않도록 파트별로 5문제씩 나눔 */
+const PG=[];
+(function(){ let i=0; while(i<QS.length){ const t=QS[i].t; let j=i; while(j<QS.length&&QS[j].t===t&&j-i<PER) j++; PG.push([i,j]); i=j; } })();
+const PAGES=PG.length;
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_pp6type18_retry2_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=Math.min(d.page||0,PAGES-1);} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0;
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(A|B):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const [from,to]=PG[S.page];
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=TYPE_NAME[QS[from].t];
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(PG[p][0],PG[p][1]);
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 현재완료 18제 오답 변형 2</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  let o=0,wrong=[],undone=[];
+  QS.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let parts="";
+  Object.keys(TYPE_SHORT).forEach(t=>{
+    const qs=QS.filter(q=>q.t===t); const ok=qs.filter(q=>S.ans[q.idx]&&S.ans[q.idx].done&&S.ans[q.idx].ok).length;
+    parts+=`<span>${TYPE_SHORT[t]} ${ok}/${qs.length}</span>`;
+  });
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">현재완료 18제 오답 변형 2 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${QS.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${QS.length}문항 기준 · 괄호 안은 문제지 번호(유형-번호)</div>
+  <div class="rparts">${parts}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>유형</th><th>내가 고른 답</th><th>정답</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b> <small>(${q.label})</small></td><td><small>${esc(q.tag)}</small></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 문제: <b>${undone.join(", ")}번</b></div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+function reportData(){
+  let o=0,wrong=[],undone=[];
+  QS.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+q.label+" "+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"); }
+    else undone.push(q.no);});
+  return {score:o,total:QS.length,wrongCount:wrong.length,wrong:wrong.join(", "),undone:undone.length?undone.join(", ")+"번":""};
+}
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"현재완료 18제 오답 변형 결과표",text:S.name+" 현재완료 18제 오답 변형 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_${SHORT_NAME}_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length) h+=`<div class="sent">${q.s.map(fmt).join("<br>")}</div>`;
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${a.sel?"":"disabled"}>최종선택</button>`;
+  }else{
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox"><div class="pt">핵심 POINT · ${esc(q.point)}</div>
+    <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; a.sel=+b.dataset.k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!a||!a.sel) return;
+    a.done=true; a.ok=(a.sel===QS[i].ans); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_${SHORT_NAME}_${q.no}번_오답.png`);
+  });
+}
+
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_${SHORT_NAME}_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
