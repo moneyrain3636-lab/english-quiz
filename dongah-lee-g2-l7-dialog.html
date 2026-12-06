@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동아(이병민) 중2 7과 대화문 문제 문제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>동아(이병민) 중2 7과 대화문 문제</h1>
+  <div class="sub">대화문 문제 · 10문항 · 선지 한글<br>한 페이지 5문제<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "donglee2_l7_dialog_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "동아(이병민) 중2 7과 대화문 문제";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 ---------- */
+const Q=(t,tag,prompt,s,opts,ans,point,exp)=>({t,tag,prompt,s,opts,ans,point,exp});
+const QS=[
+{
+"t": "K",
+"tag": "스마트 팜",
+"prompt": "다음 대화의 밑줄 친 말의 의도로 알맞은 것은?",
+"s": [
+"G: Look! There's a smart farm in this subway station.",
+"B: [[What did you say?]]",
+"G: I said, \"There's a smart farm here.\"",
+"B: A smart farm? Can you tell me more about it?",
+"G: A smart farm uses the latest technology to grow vegetables."
+],
+"opts": [
+"상대방에게 사과하기",
+"길 묻기",
+"반복 요청하기",
+"설명 요청하기",
+"동의하기"
+],
+"ans": 3,
+"point": "의도 → 밑줄 친 말 바로 앞뒤 반응을 보고, 그 말이 대화에서 하는 역할(묻기·요청·제안·감탄 등)을 고른다",
+"exp": [
+"미안하다는 표현(I'm sorry 등)이 없고, 사과할 상황도 아니다.",
+"지하철역에 스마트 팜이 있다는 말을 들은 뒤이므로 위치를 묻는 말이 아니다.",
+"상대방의 말을 잘 듣지 못해 ‘뭐라고 했니?’라고 다시 말해 달라고 하는 표현이다. 그래서 G가 I said, “~.”로 자신이 한 말을 다시 말해 준다.",
+"설명 요청은 뒤에 나오는 Can you tell me more about it?이다. What did you say?는 내용 설명이 아니라 같은 말을 한 번 더 해 달라는 것이다.",
+"상대의 말에 찬성하는 표현이 아니다. 아직 무슨 말인지도 듣지 못한 상태이다."
+]
+},
+{
+"t": "B",
+"tag": "귀벌레",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 가장 알맞은 것은?",
+"s": [
+"G: This song keeps playing in my head.",
+"B: Oh, you have an earworm.",
+"G: ________________ What did you say?",
+"B: \"An earworm.\" It's a song that keeps repeating in your mind.",
+"G: That's interesting. Can you tell me more about it?",
+"B: Most earworms are very easy to remember."
+],
+"opts": [
+"그 노래 제목이 뭐야?",
+"나도 그 노래 좋아해.",
+"네 목소리가 너무 커.",
+"그 노래 다시 틀어 줄래?",
+"무슨 말인지 잘 못 알아들었어."
+],
+"ans": 5,
+"point": "빈칸 → 빈칸 바로 뒤의 반응(되묻기·설명·동의)을 보고 어떤 말이 와야 하는지 거꾸로 추론한다",
+"exp": [
+"노래 제목을 물었다면 B는 제목을 답해야 하는데, B는 earworm이라는 말을 다시 말해 준다.",
+"노래를 좋아한다는 말은 뒤의 What did you say?(뭐라고 했니?)와 이어지지 않는다.",
+"목소리가 크다면 잘 들렸다는 뜻이므로 다시 말해 달라는 요청과 맞지 않는다.",
+"B가 노래를 틀고 있는 상황이 아니고, 이어지는 B의 말도 노래를 트는 것과 관계없다.",
+"빈칸 바로 뒤에 What did you say?가 이어지므로, earworm이라는 말을 이해하지 못했다는 I didn't get that.(무슨 말인지 못 알아들었어)이 알맞다."
+]
+},
+{
+"t": "C",
+"tag": "먹방",
+"prompt": "다음 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"B: When I feel stressed, I usually watch mukbang.",
+"G: What did you say? Watch what?",
+"B: I said \"mukbang.\" It's a type of eating show.",
+"G: Oh, that sounds interesting. Can you tell me more about it?",
+"B: The host eats a lot of food and communicates with the viewers on the show."
+],
+"opts": [
+"소년은 스트레스를 받을 때 주로 먹방을 본다.",
+"소녀는 먹방이 무엇인지 이미 잘 알고 있었다.",
+"먹방은 먹는 모습을 보여 주는 방송의 한 종류이다.",
+"먹방 진행자는 방송에서 많은 음식을 먹는다.",
+"먹방 진행자는 방송 중에 시청자들과 소통한다."
+],
+"ans": 2,
+"point": "내용일치 → 선지의 핵심어(누가·언제·어디서·무엇을)를 대화문에서 찾아 하나씩 대조한다",
+"exp": [
+"‘When I feel stressed, I usually watch mukbang.’이라고 했다.",
+"소녀는 ‘Watch what?(뭘 본다고?)’이라고 되묻고, 더 자세히 말해 달라고 요청했다. 먹방을 잘 알고 있었다면 이렇게 묻지 않았을 것이므로 일치하지 않는다.",
+"‘It's a type of eating show.’라고 설명했다.",
+"‘The host eats a lot of food’라고 했다.",
+"‘communicates with the viewers on the show’라고 했다."
+]
+},
+{
+"t": "F",
+"tag": "최초의 지퍼",
+"prompt": "다음 대화의 순서를 알맞게 배열한 것은?",
+"s": [
+"G: Did you know that the first zipper was used on a shoe?",
+"(A) Sure. A man wanted to put on his shoes quickly, so he made zippers for them.",
+"(B) What did you say?",
+"(C) That's interesting. Can you tell me more about it?",
+"(D) I said, \"The first zipper was used on a shoe.\"",
+"B: Wow! What a great idea!"
+],
+"opts": [
+"(B)-(C)-(D)-(A)",
+"(B)-(D)-(A)-(C)",
+"(C)-(A)-(B)-(D)",
+"(B)-(D)-(C)-(A)",
+"(D)-(B)-(C)-(A)"
+],
+"ans": 4,
+"point": "대화흐름 → 질문 → 대답 → 되묻기 → 설명 순으로 짝을 맞추고, 대명사·연결어가 가리키는 대상을 확인한다",
+"exp": [
+"(C)에서 더 말해 달라고 했는데 (D)에서 같은 말을 반복하면 설명 요청에 대한 답이 되지 않는다.",
+"(A)의 설명이 (C)의 설명 요청보다 먼저 나와, Sure.(물론이지)가 대답할 질문이 없다.",
+"처음부터 That's interesting.이 오면 아직 무엇이 흥미로운지 제대로 듣지 못한 상태가 된다.",
+"지퍼 이야기 → (B) 뭐라고 했니?(반복 요청) → (D) “~”라고 말했어(반복) → (C) 흥미롭다, 더 말해 줄래?(설명 요청) → (A) 물론이지, ~(설명) → 좋은 아이디어다! 순서가 자연스럽다.",
+"(D) I said ~는 상대가 다시 말해 달라고 한 뒤에 나와야 하므로 (B)보다 앞설 수 없다."
+]
+},
+{
+"t": "C",
+"tag": "최초의 지퍼",
+"prompt": "다음 대화의 밑줄 친 ⓐthem이 가리키는 것은?",
+"s": [
+"G: Did you know that the first zipper was used on a shoe?",
+"B: What did you say?",
+"G: I said, \"The first zipper was used on a shoe.\"",
+"B: That's interesting. Can you tell me more about it?",
+"G: Sure. A man wanted to put on his shoes quickly, so he made zippers for [[ⓐthem]].",
+"B: Wow! What a great idea!",
+"G: Yeah. Now, we use zippers on many things like jackets and bags."
+],
+"opts": [
+"신발",
+"지퍼",
+"재킷",
+"가방",
+"사람들"
+],
+"ans": 1,
+"point": "지칭 → 밑줄 바로 앞 문장에서 같은 종류(사람·사물·장소)의 말을 찾아 넣어 본다",
+"exp": [
+"‘신발을 빨리 신고 싶어서 그것들에 지퍼를 만들었다’는 흐름이므로 ⓐthem은 앞에 나온 his shoes(그의 신발)를 가리킨다.",
+"지퍼는 만든 대상이고, 지퍼를 ‘지퍼를 위해’ 만들었다는 것은 어색하다.",
+"재킷은 ⓐ 뒤의 마지막 문장에 처음 나온다.",
+"가방도 마지막 문장에서 지퍼를 쓰는 예로만 나온다.",
+"a man은 한 사람이고, 사람에게 지퍼를 만들어 준 것이 아니다."
+]
+},
+{
+"t": "T",
+"tag": "공공 미술",
+"prompt": "다음 대화의 주제로 가장 알맞은 것은?",
+"s": [
+"Jake: Wow! Look at the big sculpture over there.",
+"Hana: It's beautiful. The word \"love\" is in big red letters.",
+"Jake: It's a great example of public art.",
+"Hana: What did you say?",
+"Jake: I said \"public art.\" It's art for everyone.",
+"Hana: I like that idea. Can you tell me more about it?",
+"Jake: Sure. It's art in public spaces like parks and streets.",
+"Hana: Oh, I saw a piece of public art when I visited Jeju-do.",
+"Jake: Yeah, they're everywhere. Let's take a photo in front of the sculpture.",
+"Hana: Sounds good."
+],
+"opts": [
+"제주도에서 가 볼 만한 곳",
+"조각 작품을 만드는 과정",
+"‘love’라는 단어의 유래",
+"공공 미술의 의미와 그 예",
+"사진을 잘 찍는 방법"
+],
+"ans": 4,
+"point": "주제 → 대화의 처음(화제 제시)과 끝(설명·결론)을 연결해 전체를 아우르는 내용을 고른다",
+"exp": [
+"제주도는 Hana가 공공 미술을 본 곳으로 잠깐 나올 뿐이다.",
+"조각상을 보고 감탄할 뿐, 만드는 과정은 이야기하지 않는다.",
+"‘love’는 조각상에 쓰인 글자일 뿐, 단어의 유래는 나오지 않는다.",
+"큰 조각상을 공공 미술의 예로 들고, 공공 미술이 ‘모두를 위한 미술, 공원·거리 같은 공공장소의 미술’이라고 설명하는 대화이다.",
+"마지막에 사진을 찍자고 할 뿐, 사진 찍는 방법은 다루지 않는다."
+]
+},
+{
+"t": "F",
+"tag": "공공 미술",
+"prompt": "다음 대화의 (A)~(E) 중, 주어진 문장이 들어갈 알맞은 곳은?",
+"s": [
+"주어진 문장: [[It's art in public spaces like parks and streets.]]",
+"Jake: It's a great example of public art. (A)",
+"Hana: What did you say?",
+"Jake: I said \"public art.\" It's art for everyone.",
+"Hana: I like that idea. Can you tell me more about it?",
+"Jake: Sure. (B)",
+"Hana: Oh, I saw a piece of public art when I visited Jeju-do. (C)",
+"Jake: Yeah, they're everywhere. (D) Let's take a photo in front of the sculpture. (E)",
+"Hana: Sounds good."
+],
+"opts": [
+"(A)",
+"(B)",
+"(C)",
+"(D)",
+"(E)"
+],
+"ans": 2,
+"point": "문장삽입 → 주어진 문장의 말하는 사람과 역할을 정하고, 앞뒤에서 연결 단서(also, it, they 등)를 찾는다",
+"exp": [
+"(A) 뒤에 Hana가 ‘뭐라고 했니?’라고 묻는데, 공공 미술을 이미 설명했다면 다시 말해 달라고 할 이유가 줄어들고, 뒤의 반복(I said “public art.”)과도 순서가 맞지 않는다.",
+"Hana가 더 자세히 말해 달라고 하자 Jake가 Sure.(물론이지)라고 한 뒤, 공공 미술이 ‘공원이나 거리 같은 공공장소의 미술’이라고 설명하는 (B)가 알맞다.",
+"(C)는 Hana가 제주도에서 본 경험을 말하는 자리라 Jake의 설명이 끼어들 수 없다.",
+"(D)는 ‘어디에나 있다’와 ‘사진 찍자’ 사이라 설명을 덧붙이기에 흐름이 끊긴다.",
+"(E)는 사진을 찍자고 제안한 뒤라 공공 미술 설명이 나오기에 너무 늦다."
+]
+},
+{
+"t": "C",
+"tag": "스마트 팜",
+"prompt": "다음 대화를 우리말로 요약할 때, 밑줄 친 ⓐ~ⓔ 중 내용과 일치하지 않는 것은?",
+"s": [
+"G: Look! There's a smart farm in this subway station.",
+"B: What did you say?",
+"G: I said, \"There's a smart farm here.\"",
+"B: A smart farm? Can you tell me more about it?",
+"G: A smart farm uses the latest technology to grow vegetables.",
+"",
+"[요약] 소녀는 지하철역에서 [[ⓐ스마트 팜]]을 발견하고 소년에게 알려 준다. 소년은 그 말을 [[ⓑ잘 듣지 못해]] 다시 말해 달라고 하고, 이어서 [[ⓒ더 자세한 설명]]을 요청한다. 소녀는 스마트 팜이 [[ⓓ최신 기술]]을 사용해 [[ⓔ꽃을 재배하는]] 곳이라고 설명한다."
+],
+"opts": [
+"ⓐ",
+"ⓑ",
+"ⓒ",
+"ⓓ",
+"ⓔ"
+],
+"ans": 5,
+"point": "요약 → 밑줄 친 부분마다 대화의 해당 문장을 찾아 숫자·장소·대상을 한 단어씩 확인한다",
+"exp": [
+"‘There's a smart farm in this subway station.’이라고 했다.",
+"소년이 ‘What did you say?’라고 물었으므로 잘 듣지 못한 것이 맞다.",
+"‘Can you tell me more about it?’으로 설명을 요청했다.",
+"‘uses the latest technology’라고 했다.",
+"스마트 팜은 vegetables(채소)를 재배한다고 했으므로 ‘꽃을 재배하는’은 일치하지 않는다."
+]
+},
+{
+"t": "C",
+"tag": "귀벌레",
+"prompt": "다음 대화의 내용과 일치하는 것을 <보기>에서 모두 골라 짝지은 것은?",
+"s": [
+"G: This song keeps playing in my head.",
+"B: Oh, you have an earworm.",
+"G: I didn't get that. What did you say?",
+"B: \"An earworm.\" It's a song that keeps repeating in your mind.",
+"G: That's interesting. Can you tell me more about it?",
+"B: Most earworms are very easy to remember.",
+"",
+"<보기>",
+"ⓐ 소녀는 어떤 노래가 머릿속에서 계속 맴돈다고 말한다.",
+"ⓑ 소년은 귀벌레가 무엇인지 몰라서 소녀에게 되물었다.",
+"ⓒ 귀벌레는 마음속에서 계속 반복되는 노래를 말한다.",
+"ⓓ 소년은 대부분의 귀벌레가 기억하기 어렵다고 말한다."
+],
+"opts": [
+"ⓐ, ⓑ",
+"ⓑ, ⓓ",
+"ⓐ, ⓒ",
+"ⓒ, ⓓ",
+"ⓐ, ⓒ, ⓓ"
+],
+"ans": 3,
+"point": "내용일치 → 선지의 핵심어(누가·언제·어디서·무엇을)를 대화문에서 찾아 하나씩 대조한다",
+"exp": [
+"ⓑ가 틀렸다. 귀벌레라는 말을 처음 꺼낸 사람은 소년이고, 되물은 사람은 소녀이다.",
+"ⓑ, ⓓ 모두 틀렸다.",
+"ⓐ ‘This song keeps playing in my head.’, ⓒ ‘It's a song that keeps repeating in your mind.’와 일치한다.",
+"ⓓ가 틀렸다. ‘Most earworms are very easy to remember.’라고 했으므로 기억하기 쉽다.",
+"ⓓ가 들어 있어 틀리다."
+]
+},
+{
+"t": "K",
+"tag": "최초의 지퍼",
+"prompt": "다음 대화의 밑줄 친 말의 의도로 알맞은 것은?",
+"s": [
+"G: Did you know that the first zipper was used on a shoe?",
+"B: What did you say?",
+"G: I said, \"The first zipper was used on a shoe.\"",
+"B: That's interesting. Can you tell me more about it?",
+"G: Sure. A man wanted to put on his shoes quickly, so he made zippers for them.",
+"B: Wow! [[What a great idea!]]",
+"G: Yeah. Now, we use zippers on many things like jackets and bags."
+],
+"opts": [
+"감탄하기",
+"사과하기",
+"제안하기",
+"충고하기",
+"설명 요청하기"
+],
+"ans": 1,
+"point": "의도 → 밑줄 친 말 바로 앞뒤 반응을 보고, 그 말이 대화에서 하는 역할(묻기·요청·제안·감탄 등)을 고른다",
+"exp": [
+"What a+형용사+명사!는 감탄문으로, 신발에 지퍼를 단 생각이 정말 좋다고 감탄하는 말이다.",
+"사과의 표현이 아니다.",
+"Let's ~, How about ~? 같은 제안 표현이 아니다.",
+"You should ~ 같은 충고 표현이 아니다.",
+"설명 요청은 앞에서 이미 Can you tell me more about it?으로 했고, 이 말은 설명을 들은 뒤의 반응이다."
+]
+}
+];
+
+const TYPE_NAME={K:"의사소통",B:"빈칸추론",F:"대화흐름",C:"내용일치",T:"주제"};
+const TYPE_SHORT={K:"의사소통",B:"빈칸추론",F:"대화흐름",C:"내용일치",T:"주제"};
+const SUBJ_T={};   // 주관식(서술형) 유형 → 선생님 결과표에서 제외
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_dlee2_l7dlg_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)([A-Z][A-Za-z ]{0,20}):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" · ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 동아(이병민) 중2 7과 대화문 문제</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">동아(이병민) 중2 7과 대화문 문제 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"); }
+    else undone.push(q.no);});
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:wrong.join(", "),undone:undone.length?undone.join(", ")+"번":""};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"7과 대화문 결과표",text:S.name+" 7과 대화문 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_7과대화문_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length) h+=`<div class="sent">${q.s.map(fmt).join("<br>")}</div>`;
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${a.sel?"":"disabled"}>최종선택</button>`;
+  }else{
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox"><div class="pt">핵심 POINT · ${esc(q.point)}</div>
+    <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; a.sel=+b.dataset.k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!a||!a.sel) return;
+    a.done=true; a.ok=(a.sel===QS[i].ans); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_7과대화문_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_7과대화문_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
