@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동아(윤정미) 중1 7·8과 어휘 종합 SET 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--green:#1a8a4a;--grey:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:23px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:24px;line-height:1.6}
+#start label{display:block;text-align:left;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+#nameIn{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+#nameIn:focus{border-color:var(--blue)}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:14px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:14px}
+.topbar .who{font-weight:700}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.panel{background:#fff;border-radius:16px;padding:18px 20px 8px;box-shadow:0 3px 14px rgba(0,0,0,.08);margin-bottom:16px}
+.lbar{background:var(--navy);color:#fff;font-weight:800;border-radius:8px;padding:7px 14px;margin:4px 0 14px;font-size:16px}
+.card{border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin-bottom:14px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.qnum{position:relative;flex:0 0 48px;height:48px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:25px;color:var(--navy)}
+.qnum svg{position:absolute;left:-8px;top:-8px;width:64px;height:64px;pointer-events:none}
+.qbody{flex:1}
+.type{display:inline-block;background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.prompt{font-weight:700;line-height:1.5}
+.prompt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:16.5px;line-height:1.45;width:100%;color:#222}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ng .opt.right{border-color:var(--red);border-style:dashed}
+.fin{display:block;margin:10px 0 2px auto;padding:9px 18px;border:none;border-radius:9px;font-weight:700;font-size:14.5px;color:#fff;background:var(--blue)}
+.fin:disabled{background:#c5cbd8;cursor:not-allowed}
+.res{text-align:right;font-weight:800;font-size:14.5px;margin-top:8px}
+.res.o{color:var(--red)} .res.x{color:#444}
+/* 결과표 */
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.rh .t{font-size:20px;font-weight:800;color:var(--navy)} .rh .d{font-size:13px;color:#667}
+.who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.big small{font-size:18px;color:#444}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:12px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700} .sendMsg.no{color:#c0392b;font-weight:700}
+.capturing .noncap{display:none !important}
+/* 해설 */
+#expArea h2{margin:4px 0 12px;color:var(--navy);font-size:21px}
+.lock{text-align:center;color:#778;background:#fafafa;border:2px dashed var(--line);border-radius:12px;padding:18px;margin-bottom:12px;font-size:15px}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.qa span{flex:1;min-width:70px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 4px;font-size:14.5px;background:var(--grey)}
+.qa b{color:var(--red)}
+.ex{border:2px solid #d9e1ee;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.65}
+.exh{font-weight:800;color:var(--navy);font-size:16px;margin-bottom:4px}
+.sum{margin-bottom:6px}
+.fix{background:var(--grey);border-radius:8px;padding:7px 10px;margin:6px 0 8px}
+.fix .kr{color:#667}
+.ln{padding-left:1.3em;text-indent:-1.3em}
+.ln.hit,.red{color:var(--red)} .ln.hit{font-weight:700}
+.blue{color:var(--blue)}
+@media(max-width:600px){body{font-size:16px}.panel{padding:14px 12px 6px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div id="start">
+  <h1>동아(윤정미) 중1 7·8과 어휘 종합 SET 2</h1>
+  <div class="sub">관계어 · 영영풀이 8문항 (7과 4문항 + 8과 4문항)<br>문제를 모두 풀면 맨 아래에 <b>정답 및 해설</b>이 열립니다<br>결과표에서 <b>선생님께 캡처보내기</b></div>
+  <label for="nameIn">학생 이름</label>
+  <input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off">
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+</div>
+
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">다시 풀기</button></div>
+  </div>
+  <div class="panel" id="qArea"></div>
+  <div id="reportArea"></div>
+  <div class="panel" id="expArea"></div>
+</div>
+
+<script>
+const QS=[{"no": 1, "les": "Lesson 7", "kind": "관계어", "prompt": "다음 중 짝지어진 단어의 관계가 나머지 넷과 <u>다른</u> 것은?", "opts": ["beach - seaside", "signal - sign", "wrangler - trainer", "sometimes - occasionally", "calm - excite"], "ans": 5, "exp": "<div class=\"ex\"><div class=\"exh\">1번 · 정답 <span class=\"red\">⑤</span></div><div class=\"sum\">나머지는 모두 <b>유의어</b> 관계이지만, <b class=\"red\">⑤ calm - excite</b>는 <b>반의어</b> 관계이다.</div><div class=\"ln\">① <b>beach</b>(해변) - <b>seaside</b>(해변, 바닷가) → 유의어</div><div class=\"ln\">② <b>signal</b>(신호) - <b>sign</b>(신호, 표시) → 유의어</div><div class=\"ln\">③ <b>wrangler</b>(동물 조련사) - <b>trainer</b>(조련사, 훈련시키는 사람) → 유의어</div><div class=\"ln\">④ <b>sometimes</b>(때때로) - <b>occasionally</b>(가끔) → 유의어</div><div class=\"ln\" class=\"hit\">⑤ <b>calm</b>(진정시키다) - <b>excite</b>(흥분시키다) → 반의어 ← 정답</div></div>"}, {"no": 2, "les": "Lesson 7", "kind": "영영풀이", "prompt": "다음 중 영영풀이가 알맞지 <u>않은</u> 것은?", "opts": ["<b>songwriter</b>: a person who writes or speaks news stories", "<b>clothes</b>: things that people wear on their body", "<b>location</b>: a place where a movie is filmed", "<b>train</b>: to teach a person or an animal skills", "<b>scene</b>: a part of a movie or play"], "ans": 1, "exp": "<div class=\"ex\"><div class=\"exh\">2번 · 정답 <span class=\"red\">①</span></div><div class=\"sum\">①의 풀이는 <b>songwriter</b>(작사가, 작곡가)의 뜻이 아니라 <b class=\"blue\">reporter(기자)</b>의 영영풀이이다.</div><div class=\"fix\">→ <b>songwriter</b>의 바른 풀이: a person who writes words or music for songs<br><span class=\"kr\">(노래의 가사나 곡을 쓰는 사람)</span></div><div class=\"ln hit\">① <b>songwriter</b>(작사가, 작곡가): 뉴스 기사를 쓰거나 전하는 사람 ← 알맞지 않은 풀이. 정답</div><div class=\"ln\">② <b>clothes</b>(옷): 사람들이 몸에 입는 것들 → 바르다.</div><div class=\"ln\">③ <b>location</b>(촬영지, 장소): 영화가 촬영되는 장소 → 바르다.</div><div class=\"ln\">④ <b>train</b>(훈련시키다): 사람이나 동물에게 기술을 가르치다 → 바르다.</div><div class=\"ln\">⑤ <b>scene</b>(장면): 영화나 연극의 한 부분 → 바르다.</div></div>"}, {"no": 3, "les": "Lesson 7", "kind": "관계어", "prompt": "다음 중 짝지어진 단어의 관계가 나머지 넷과 <u>다른</u> 것은?", "opts": ["excited - bored", "place - location", "find - lose", "together - alone", "important - unimportant"], "ans": 2, "exp": "<div class=\"ex\"><div class=\"exh\">3번 · 정답 <span class=\"red\">②</span></div><div class=\"sum\">나머지는 모두 <b>반의어</b> 관계이지만, <b class=\"red\">② place - location</b>는 <b>유의어</b> 관계이다.</div><div class=\"ln\">① <b>excited</b>(신이 난) - <b>bored</b>(지루해하는) → 반의어</div><div class=\"ln\" class=\"hit\">② <b>place</b>(장소) - <b>location</b>(장소) → 유의어 ← 정답</div><div class=\"ln\">③ <b>find</b>(찾다) - <b>lose</b>(잃어버리다) → 반의어</div><div class=\"ln\">④ <b>together</b>(함께) - <b>alone</b>(혼자) → 반의어</div><div class=\"ln\">⑤ <b>important</b>(중요한) - <b>unimportant</b>(중요하지 않은) → 반의어</div></div>"}, {"no": 4, "les": "Lesson 7", "kind": "영영풀이", "prompt": "다음 중 영영풀이가 알맞지 <u>않은</u> 것은?", "opts": ["<b>awesome</b>: very great or very good", "<b>fly</b>: to control an airplane in the air", "<b>friendship</b>: a feeling between friends that shows trust", "<b>capture</b>: to catch or record something with a camera", "<b>editor</b>: a person who plays a role in a movie or play"], "ans": 5, "exp": "<div class=\"ex\"><div class=\"exh\">4번 · 정답 <span class=\"red\">⑤</span></div><div class=\"sum\">⑤의 풀이는 <b>editor</b>(편집자)의 뜻이 아니라 <b class=\"blue\">actor(배우)</b>의 영영풀이이다.</div><div class=\"fix\">→ <b>editor</b>의 바른 풀이: a person who prepares text or video for publishing<br><span class=\"kr\">(출판·공개를 위해 글이나 영상을 준비(편집)하는 사람)</span></div><div class=\"ln\">① <b>awesome</b>(굉장한, 멋진): 매우 대단하거나 매우 좋은 → 바르다.</div><div class=\"ln\">② <b>fly</b>(조종하다, 날다): 공중에서 비행기를 조종하다 → 바르다.</div><div class=\"ln\">③ <b>friendship</b>(우정): 친구 사이의 신뢰를 보여 주는 감정 → 바르다.</div><div class=\"ln\">④ <b>capture</b>(포착하다, 담아내다): 카메라로 무언가를 잡아내거나 기록하다 → 바르다.</div><div class=\"ln hit\">⑤ <b>editor</b>(편집자): 영화나 연극에서 역할을 연기하는 사람 ← 알맞지 않은 풀이. 정답</div></div>"}, {"no": 5, "les": "Lesson 8", "kind": "관계어", "prompt": "다음 중 짝지어진 단어의 관계가 나머지 넷과 <u>다른</u> 것은?", "opts": ["follower - leader", "everyday - daily", "until - till", "care - mind", "at first - at the beginning"], "ans": 1, "exp": "<div class=\"ex\"><div class=\"exh\">5번 · 정답 <span class=\"red\">①</span></div><div class=\"sum\">나머지는 모두 <b>유의어</b> 관계이지만, <b class=\"red\">① follower - leader</b>는 <b>반의어</b> 관계이다.</div><div class=\"ln\" class=\"hit\">① <b>follower</b>(팔로워, 추종자) - <b>leader</b>(지도자) → 반의어 ← 정답</div><div class=\"ln\">② <b>everyday</b>(일상의) - <b>daily</b>(매일의, 일상의) → 유의어</div><div class=\"ln\">③ <b>until</b>(~까지) - <b>till</b>(~까지) → 유의어</div><div class=\"ln\">④ <b>care</b>(신경 쓰다) - <b>mind</b>(신경 쓰다) → 유의어</div><div class=\"ln\">⑤ <b>at first</b>(처음에는) - <b>at the beginning</b>(처음에) → 유의어</div></div>"}, {"no": 6, "les": "Lesson 8", "kind": "영영풀이", "prompt": "다음 중 영영풀이가 알맞지 <u>않은</u> 것은?", "opts": ["<b>helpful</b>: giving support or making it easier for someone to do something", "<b>town</b>: a place that is smaller than a city but larger than a village", "<b>knock</b>: to hit a door with your hand to get someone&#x27;s attention", "<b>cheap</b>: costing a lot of money or very expensive", "<b>upstairs</b>: on or going toward a higher floor of a building"], "ans": 4, "exp": "<div class=\"ex\"><div class=\"exh\">6번 · 정답 <span class=\"red\">④</span></div><div class=\"sum\">④의 풀이는 <b>cheap</b>(싼, 저렴한)의 뜻이 아니라 <b class=\"blue\">expensive(비싼)</b>의 뜻으로, 정반대 의미이다.</div><div class=\"fix\">→ <b>cheap</b>의 바른 풀이: costing little money or not expensive<br><span class=\"kr\">(돈이 적게 드는, 비싸지 않은)</span></div><div class=\"ln\">① <b>helpful</b>(도움이 되는): 누군가를 지원하거나 일을 더 쉽게 해 주는 → 바르다.</div><div class=\"ln\">② <b>town</b>(소도시, 마을): 도시보다 작고 마을보다 큰 곳 → 바르다.</div><div class=\"ln\">③ <b>knock</b>(노크하다, 두드리다): 누군가의 주의를 끌려고 손으로 문을 두드리다 → 바르다.</div><div class=\"ln hit\">④ <b>cheap</b>(싼, 저렴한): 돈이 많이 드는, 매우 비싼 ← 알맞지 않은 풀이. 정답</div><div class=\"ln\">⑤ <b>upstairs</b>(위층에, 위층으로): 건물의 더 높은 층에 있거나 그쪽으로 가는 → 바르다.</div></div>"}, {"no": 7, "les": "Lesson 8", "kind": "관계어", "prompt": "다음 중 짝지어진 단어의 관계가 나머지 넷과 <u>다른</u> 것은?", "opts": ["bored - interested", "later - earlier", "before - after", "again and again - repeatedly", "understand - misunderstand"], "ans": 4, "exp": "<div class=\"ex\"><div class=\"exh\">7번 · 정답 <span class=\"red\">④</span></div><div class=\"sum\">나머지는 모두 <b>반의어</b> 관계이지만, <b class=\"red\">④ again and again - repeatedly</b>는 <b>유의어</b> 관계이다.</div><div class=\"ln\">① <b>bored</b>(지루해하는) - <b>interested</b>(흥미 있어 하는) → 반의어</div><div class=\"ln\">② <b>later</b>(나중에) - <b>earlier</b>(더 일찍) → 반의어</div><div class=\"ln\">③ <b>before</b>(~ 전에) - <b>after</b>(~ 후에) → 반의어</div><div class=\"ln\" class=\"hit\">④ <b>again and again</b>(되풀이해서) - <b>repeatedly</b>(반복적으로) → 유의어 ← 정답</div><div class=\"ln\">⑤ <b>understand</b>(이해하다) - <b>misunderstand</b>(오해하다) → 반의어</div></div>"}, {"no": 8, "les": "Lesson 8", "kind": "영영풀이", "prompt": "다음 중 영영풀이가 알맞지 <u>않은</u> 것은?", "opts": ["<b>perfect</b>: having no mistakes or problems; completely right in every way", "<b>follower</b>: a person who leads or controls a group", "<b>share</b>: to give a part of something to other people or to use something together", "<b>bowl</b>: a round, deep dish used for holding food or liquid", "<b>terrible</b>: very bad or unpleasant"], "ans": 2, "exp": "<div class=\"ex\"><div class=\"exh\">8번 · 정답 <span class=\"red\">②</span></div><div class=\"sum\">②의 풀이는 <b>follower</b>(팔로워, 추종자)의 뜻이 아니라 <b class=\"blue\">leader(지도자)</b>의 뜻으로, 정반대 의미이다.</div><div class=\"fix\">→ <b>follower</b>의 바른 풀이: a person who likes or supports another person, group, or page online<br><span class=\"kr\">(온라인에서 다른 사람·단체·페이지를 좋아하거나 지지하는 사람)</span></div><div class=\"ln\">① <b>perfect</b>(완벽한): 실수나 문제가 없는, 모든 면에서 완전히 옳은 → 바르다.</div><div class=\"ln hit\">② <b>follower</b>(팔로워, 추종자): 집단을 이끌거나 통제하는 사람 ← 알맞지 않은 풀이. 정답</div><div class=\"ln\">③ <b>share</b>(나누다, 공유하다): 무언가의 일부를 다른 사람에게 주거나 함께 쓰다 → 바르다.</div><div class=\"ln\">④ <b>bowl</b>(그릇): 음식이나 액체를 담는 둥글고 깊은 그릇 → 바르다.</div><div class=\"ln\">⑤ <b>terrible</b>(끔찍한): 매우 나쁘거나 불쾌한 → 바르다.</div></div>"}];
+const SET_NO="2";
+const SEND_URL="https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME="동아(윤정미) 중1 7·8과 어휘 종합 SET 2";
+const CIRC="①②③④⑤";
+const KEY="dy1_l78_vocab_set"+SET_NO+"_";
+const $=id=>document.getElementById(id);
+let S={name:"",ans:{}};
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function save(){try{localStorage.setItem(KEY+S.name,JSON.stringify(S.ans));}catch(e){}}
+function load(){try{const v=localStorage.getItem(KEY+S.name);S.ans=v?JSON.parse(v):{};}catch(e){S.ans={};}}
+function begin(){
+  const n=$("nameIn").value.trim(); if(!n){alert("이름을 입력하세요.");$("nameIn").focus();return;}
+  S.name=n; load(); $("start").style.display="none"; $("main").style.display="block"; render(); window.scrollTo(0,0);
+}
+$("startBtn").onclick=begin;
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")begin();});
+$("homeBtn").onclick=()=>{save();$("main").style.display="none";$("start").style.display="block";};
+$("resetBtn").onclick=()=>{if(confirm("채점 결과를 모두 지우고 처음부터 다시 풀까요?")){S.ans={};save();render();window.scrollTo(0,0);}};
+
+function markSvg(ok){
+  return ok?`<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+  :`<svg viewBox="0 0 74 74"><line x1="12" y1="12" x2="62" y2="62" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="62" y1="12" x2="12" y2="62" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function stats(){let o=0,x=0,n=0;QS.forEach((q,i)=>{const a=S.ans[i];if(a&&a.done){a.ok?o++:x++;}else n++;});return{o,x,n};}
+
+function card(q,i){
+  const a=S.ans[i]||{}, done=!!a.done;
+  let h=`<div class="card ${done?(a.ok?"ok":"ng"):""}"><div class="qhead"><div class="qnum">${q.no}${done?markSvg(a.ok):""}</div>
+  <div class="qbody"><span class="type">${q.les} · ${q.kind}</span><div class="prompt">${q.prompt}</div></div></div><div class="opts">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1, right=done&&!a.ok&&q.ans===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""} ${right?"right":""}" data-i="${i}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${o}</span></button>`;
+  });
+  h+=`</div>`;
+  if(!done) h+=`<button type="button" class="fin" data-i="${i}" ${a.sel?"":"disabled"}>최종선택</button>`;
+  else h+=`<div class="res ${a.ok?"o":"x"}">${a.ok?"○ 정답입니다!":"✕ 틀렸습니다 (정답 "+CIRC[q.ans-1]+")"}</div>`;
+  return h+`</div>`;
+}
+
+function render(){
+  const st=stats();
+  $("whoTxt").textContent="👤 "+S.name+" · SET "+SET_NO;
+  $("totTxt").innerHTML=`○ <b>${st.o}</b> · ✕ <b>${st.x}</b> · 남음 ${st.n}`;
+  let h="";
+  QS.forEach((q,i)=>{
+    if(i===0||QS[i-1].les!==q.les) h+=`<div class="lbar">${q.les}</div>`;
+    h+=card(q,i);
+  });
+  $("qArea").innerHTML=h;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,a=S.ans[i]||(S.ans[i]={}); if(a.done)return; a.sel=+b.dataset.k; save(); render();
+  });
+  $("qArea").querySelectorAll(".fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,a=S.ans[i]; if(!a||!a.sel)return; a.done=true; a.ok=a.sel===QS[i].ans; save(); render();
+  });
+  $("reportArea").innerHTML=report();
+  $("sendBtn").onclick=sendTeacher;
+  renderExp(st.n===0);
+}
+
+function renderExp(open){
+  let h=`<h2>📘 정답 및 해설</h2>`;
+  if(!open){
+    h+=`<div class="lock">🔒 8문제를 모두 <b>최종선택</b>하면 해설이 열립니다.</div>`;
+  }else{
+    h+=`<div class="qa">`+QS.map(q=>`<span>${q.no}번 <b>${CIRC[q.ans-1]}</b></span>`).join("")+`</div>`;
+    QS.forEach((q,i)=>{
+      if(i===0||QS[i-1].les!==q.les) h+=`<div class="lbar">${q.les}</div>`;
+      h+=q.exp;
+    });
+  }
+  $("expArea").innerHTML=h;
+}
+
+function nowStr(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function report(){
+  let o=0,wrong=[],undone=[];
+  QS.forEach((q,i)=>{const a=S.ans[i];if(a&&a.done){if(a.ok)o++;else wrong.push({q,a});}else undone.push(q.no);});
+  let h=`<div class="report" id="report"><div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">${esc(TEST_NAME)} · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${QS.length}</small></span><span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b> (${q.les.replace("Lesson ","")}과 ${q.kind})</td><td>${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length) h+=`<div class="rperfect">🎉 전부 맞았습니다!</div>`;
+  else h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 문제: <b>${undone.join(", ")}번</b></div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.</div></div>`;
+  return h;
+}
+function reportData(){
+  let o=0,wrong=[],undone=[];
+  QS.forEach((q,i)=>{const a=S.ans[i];if(a&&a.done){if(a.ok)o++;else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")");}else undone.push(q.no);});
+  return {score:o,total:QS.length,wrongCount:wrong.length,wrong:wrong.join(", "),undone:undone.length?undone.join(", ")+"번":""};
+}
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{const f=new File([bl],fname,{type:"image/png"});
+      if(window.matchMedia&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"결과표"});return;}
+    }catch(e){if(e&&e.name==="AbortError")return;}
+    const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"),btn=$("sendBtn"),msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done")&&!confirm("이미 선생님께 보냈습니다. 다시 보낼까요?"))return;
+  const fname=`${S.name}_7_8과어휘SET${SET_NO}_결과표.png`, label=btn.textContent;
+  btn.disabled=true;btn.textContent="⏳ 보내는 중…";msg.className="sendMsg noncap";msg.textContent="잠시만 기다려 주세요.";
+  let cv; el.classList.add("capturing");
+  try{cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff"});}
+  catch(e){el.classList.remove("capturing");btn.disabled=false;btn.textContent=label;msg.textContent="";alert("캡처 중 오류가 발생했습니다.");return;}
+  el.classList.remove("capturing");
+  try{
+    const res=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...reportData(),image:cv.toDataURL("image/png").split(",")[1]})});
+    const j=await res.json(); if(!j.ok)throw new Error(j.error||"전송 실패");
+    btn.disabled=false;btn.classList.add("done");btn.textContent="✅ 전송 완료 (다시 보내기)";
+    msg.className="sendMsg noncap ok";msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+  }catch(e){
+    btn.disabled=false;btn.textContent=label;msg.className="sendMsg noncap no";
+    msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+    saveOrShare(cv,fname);
+  }
+}
+</script>
+</body>
+</html>
