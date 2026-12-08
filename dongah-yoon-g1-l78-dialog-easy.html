@@ -81,6 +81,7 @@ button{font-family:inherit;cursor:pointer}
 mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
 ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
 mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
 .easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
 .opts{display:flex;flex-direction:column;gap:6px}
@@ -199,7 +200,13 @@ try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
 const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
 const TEST_NAME = "동아(윤정미) 중1 7·8과 대화문";   // 시트의 '시험명' 칸에 기록되는 이름
 
-/* ---------- 문제 데이터 (ev = Easy 모드 근거 표시) ---------- */
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
 const QS=[
 {
 "t": "A",
@@ -1244,7 +1251,7 @@ function card(q){
     if(a.easy){ (q.ev||[]).forEach(function([lab,ph]){ const t=esc(ph); const i=sh.indexOf(t);
       if(i<0) return;
       const hint=arguments[0][2];
-      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
+      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
       sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
     h+=`<div class="sent">${sh}</div>`;
     if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"파란 부분에 틀린 곳이 있어요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
