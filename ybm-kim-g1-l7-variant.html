@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YBM(김은형) 중1 7과 변형문제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>YBM(김은형) 중1 7과 변형문제</h1>
+  <div class="sub">Talk Across Cultures (대화문) 변형문제 10문항<br>주제찾기 · 내용일치 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 근거 보기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "ybmkim1_l7var_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "YBM(김은형) 중1 7과 변형문제";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 대화의 주제로 가장 적절한 것은?",
+"s": [
+"Korean Teacher: Hello, everyone! Today, we have a special online class with students from Brazil. Let's learn about Brazil from our Brazilian friends. Do you have any questions?",
+"Seoyeon: Is Brazil a large country?",
+"Rafael: Yes, it is the largest country in South America.",
+"Isabela: We also have the biggest rainforest in the world. It's the Amazon Rainforest."
+],
+"opts": [
+"남아메리카 여러 나라의 특징",
+"아마존 열대 우림을 보호하는 방법",
+"온라인 수업에서 소개된 브라질의 크기와 자연",
+"브라질 학생들의 한국 방문 계획",
+"세계에서 가장 큰 나라들의 비교"
+],
+"ans": 3,
+"exp": [
+"남아메리카의 '여러 나라'가 아니라 브라질 한 나라만 다룬다. 범위가 지나치게 넓다.",
+"아마존 열대 우림이 언급되지만 '보호하는 방법'은 전혀 나오지 않는다.",
+"온라인 수업에서 브라질 학생들이 브라질이 남아메리카에서 가장 큰 나라라는 점(크기)과 세계에서 가장 큰 열대 우림인 아마존이 있다는 점(자연)을 소개하고 있으므로 ③이 주제이다.",
+"한국 방문 계획은 언급되지 않는다. 수업은 온라인으로 진행된다.",
+"다른 큰 나라들과의 비교는 없다. largest라는 단어만 보고 만든 오답이다."
+],
+"ev": [
+[
+"근거",
+"the largest country in South America"
+],
+[
+"근거",
+"the biggest rainforest in the world"
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 대화의 주제로 가장 적절한 것은?",
+"s": [
+"Doyun: How's the weather in Brazil?",
+"Rafael: It is different across the country. We're in Rio de Janeiro. It's near the sea. So, we have warmer winters and cooler summers than Brasilia, the capital city.",
+"Isabela: How's the weather in Korea?",
+"Doyun: It's cold now. This year is colder than last year."
+],
+"opts": [
+"브라질과 한국의 날씨 비교",
+"브라질의 수도 브라질리아의 관광 명소",
+"바다 근처 도시들의 공통적인 문제",
+"올해 한국에 나타난 이상 기후의 원인",
+"계절에 따라 여행하기 좋은 도시"
+],
+"ans": 1,
+"exp": [
+"라파엘이 브라질(리우데자네이루)의 날씨를, 도윤이가 한국의 날씨를 설명하며 서로의 날씨를 묻고 답하는 대화이므로 ①이 주제이다.",
+"브라질리아는 날씨 비교의 기준으로만 언급될 뿐, 관광 명소는 나오지 않는다.",
+"리우가 바다 근처라는 말은 있지만, 바다 근처 도시들의 '문제'는 다루지 않는다.",
+"올해가 작년보다 춥다는 사실만 있을 뿐, '이상 기후의 원인'은 나오지 않는다.",
+"여행하기 좋은 도시를 추천하는 내용은 없다."
+],
+"ev": [
+[
+"근거",
+"How's the weather in Brazil?"
+],
+[
+"근거",
+"How's the weather in Korea?"
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 대화의 주제로 가장 적절한 것은?",
+"s": [
+"Seoyeon: What's famous in Rio de Janeiro?",
+"Isabela: The Rio Carnival is the most famous carnival in the world. There are samba parades, street events, and colorful clothes.",
+"Seoyeon: Do you go there every year?",
+"Isabela: Yes! I enjoy music, dancing, and delicious food there."
+],
+"opts": [
+"삼바 춤을 배우는 다양한 방법",
+"리우데자네이루의 맛있는 음식 소개",
+"세계 여러 나라의 유명한 축제 비교",
+"리우데자네이루의 대표 축제와 그 즐거움",
+"매년 축제에 참가하기 어려운 이유"
+],
+"ans": 4,
+"exp": [
+"삼바 퍼레이드가 언급되지만 '삼바 춤을 배우는 방법'은 나오지 않는다.",
+"맛있는 음식은 카니발에서 즐기는 것 중 하나일 뿐, 대화 전체의 중심이 아니다. 지엽적인 내용이다.",
+"세계 여러 나라의 축제를 비교하지 않는다. 리우 카니발 하나만 다룬다.",
+"이사벨라가 리우데자네이루에서 가장 유명한 것으로 리우 카니발을 소개하고, 매년 가서 음악·춤·음식을 즐긴다고 말하므로 ④가 주제이다.",
+"이사벨라는 매년 간다고 답했다. '참가하기 어려운 이유'는 내용과 반대이다."
+],
+"ev": [
+[
+"근거",
+"The Rio Carnival is the most famous carnival in the world."
+],
+[
+"근거",
+"I enjoy music, dancing, and delicious food there."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 대화의 주제로 가장 적절한 것은?",
+"s": [
+"Rafael: I also enjoy K-culture festivals.",
+"Doyun: Is there a K-culture festival in Brazil?",
+"Rafael: Yes. K-culture is popular here. I watched Korean movies and saw taekwondo at the festival.",
+"Isabela: I also saw my favorite K-pop stars there. I love K-pop music. Tá bom!",
+"Brazilian Teacher: Great! Let's talk about Korean culture next time."
+],
+"opts": [
+"브라질에서 태권도를 배우는 학생들",
+"한국 영화가 브라질에서 성공한 이유",
+"K-팝 연예인들의 브라질 공연 일정",
+"한국 문화 수업을 준비하는 선생님들",
+"브라질에서 인기 있는 K-문화 축제"
+],
+"ans": 5,
+"exp": [
+"태권도는 축제에서 '보았다'고만 했고, 태권도를 배우는 학생들 이야기는 없다.",
+"한국 영화를 보았다는 말은 있지만, 성공한 '이유'는 나오지 않는다.",
+"K-팝 스타를 축제에서 보았다고만 했을 뿐, 공연 일정은 언급되지 않는다.",
+"브라질 선생님이 다음 시간에 한국 문화를 이야기하자고 마무리할 뿐, 수업 준비가 중심 내용은 아니다.",
+"라파엘이 K-문화 축제를 즐긴다고 하고, 브라질에서도 K-문화가 인기 있다며 축제에서 본 한국 영화·태권도·K-팝 스타를 이야기하므로 ⑤가 주제이다."
+],
+"ev": [
+[
+"근거",
+"I also enjoy K-culture festivals."
+],
+[
+"근거",
+"K-culture is popular here."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 대화의 주제로 가장 적절한 것은?",
+"s": [
+"Seoyeon: What's famous in Rio de Janeiro?",
+"Isabela: The Rio Carnival is the most famous carnival in the world. There are samba parades, street events, and colorful clothes.",
+"Seoyeon: Do you go there every year?",
+"Isabela: Yes! I enjoy music, dancing, and delicious food there.",
+"Rafael: I also enjoy K-culture festivals.",
+"Doyun: Is there a K-culture festival in Brazil?",
+"Rafael: Yes. K-culture is popular here. I watched Korean movies and saw taekwondo at the festival.",
+"Isabela: I also saw my favorite K-pop stars there. I love K-pop music. Tá bom!",
+"Brazilian Teacher: Great! Let's talk about Korean culture next time."
+],
+"opts": [
+"브라질 학생들이 좋아하는 음식과 음악",
+"브라질 학생들이 즐기는 다양한 축제",
+"한국과 브라질의 전통 의상 차이",
+"리우 카니발과 K-문화 축제의 역사",
+"브라질에서 한국어를 배우는 방법"
+],
+"ans": 2,
+"exp": [
+"음식과 음악은 축제에서 즐기는 요소 중 일부일 뿐이다. 두 축제라는 큰 흐름을 담지 못한다.",
+"앞부분은 이사벨라가 즐기는 리우 카니발, 뒷부분은 라파엘과 이사벨라가 즐기는 K-문화 축제를 다룬다. 두 내용을 모두 포괄하는 ②가 주제이다.",
+"다채로운 의상(colorful clothes)이 언급되지만 '전통 의상의 차이'는 다루지 않는다.",
+"두 축제가 등장하지만 '역사'는 전혀 언급되지 않는다.",
+"브라질에서 한국어를 배우는 내용은 없다. K-문화가 인기 있다는 내용과 연관 지어 만든 오답이다."
+],
+"ev": [
+[
+"근거",
+"The Rio Carnival is the most famous carnival in the world."
+],
+[
+"근거",
+"I also enjoy K-culture festivals."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"Korean Teacher: Hello, everyone! Today, we have a special online class with students from Brazil. Let's learn about Brazil from our Brazilian friends. Do you have any questions?",
+"Seoyeon: Is Brazil a large country?",
+"Rafael: Yes, it is the largest country in South America.",
+"Isabela: We also have the biggest rainforest in the world. It's the Amazon Rainforest."
+],
+"opts": [
+"한국 학생들은 브라질 학생들과 온라인 수업을 하고 있다.",
+"한국 선생님은 브라질 친구들에게 브라질에 대해 배우자고 했다.",
+"브라질은 남아메리카에서 가장 큰 나라이다.",
+"아마존 열대 우림은 세계에서 두 번째로 큰 열대 우림이다.",
+"서연이는 브라질이 큰 나라인지 질문했다."
+],
+"ans": 4,
+"exp": [
+"'a special online class with students from Brazil'과 일치한다.",
+"'Let's learn about Brazil from our Brazilian friends.'와 일치한다.",
+"'the largest country in South America'와 일치한다.",
+"이사벨라는 브라질에 '세계에서 가장 큰(the biggest)' 열대 우림이 있다고 했다. '두 번째로 큰'은 본문과 일치하지 않는다.",
+"서연이가 'Is Brazil a large country?'라고 물었으므로 일치한다."
+],
+"ev": [
+[
+"①",
+"a special online class with students from Brazil"
+],
+[
+"②",
+"Let's learn about Brazil from our Brazilian friends."
+],
+[
+"⑤",
+"Is Brazil a large country?"
+],
+[
+"③",
+"the largest country in South America"
+],
+[
+"④",
+"the biggest rainforest in the world"
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"Doyun: How's the weather in Brazil?",
+"Rafael: It is different across the country. We're in Rio de Janeiro. It's near the sea. So, we have warmer winters and cooler summers than Brasilia, the capital city.",
+"Isabela: How's the weather in Korea?",
+"Doyun: It's cold now. This year is colder than last year."
+],
+"opts": [
+"브라질의 날씨는 지역에 따라 다르다.",
+"라파엘은 브라질의 수도인 브라질리아에 살고 있다.",
+"리우데자네이루는 바다 근처에 있는 도시이다.",
+"리우데자네이루는 브라질리아보다 여름이 더 서늘하다.",
+"도윤이는 올해가 작년보다 더 춥다고 말했다."
+],
+"ans": 2,
+"exp": [
+"'It is different across the country.'와 일치한다.",
+"라파엘은 '우리는 리우데자네이루에 있다(We're in Rio de Janeiro)'고 했고, 브라질리아는 비교 대상인 수도로 언급되었을 뿐이다. 따라서 ②는 일치하지 않는다.",
+"'It's near the sea.'와 일치한다.",
+"리우는 브라질리아보다 '더 서늘한 여름(cooler summers)'을 가지므로 일치한다.",
+"'This year is colder than last year.'와 일치한다."
+],
+"ev": [
+[
+"①",
+"It is different across the country."
+],
+[
+"②",
+"We're in Rio de Janeiro."
+],
+[
+"③",
+"It's near the sea."
+],
+[
+"④",
+"cooler summers than Brasilia"
+],
+[
+"⑤",
+"This year is colder than last year."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"Seoyeon: What's famous in Rio de Janeiro?",
+"Isabela: The Rio Carnival is the most famous carnival in the world. There are samba parades, street events, and colorful clothes.",
+"Seoyeon: Do you go there every year?",
+"Isabela: Yes! I enjoy music, dancing, and delicious food there."
+],
+"opts": [
+"리우 카니발은 세계에서 가장 유명한 카니발이다.",
+"리우 카니발에서는 삼바 퍼레이드를 볼 수 있다.",
+"리우 카니발에는 거리 행사와 다채로운 의상이 있다.",
+"이사벨라는 매년 리우 카니발에 간다.",
+"이사벨라는 사람이 많아서 카니발에 가는 것을 싫어한다."
+],
+"ans": 5,
+"exp": [
+"'the most famous carnival in the world'와 일치한다.",
+"'There are samba parades'와 일치한다.",
+"'street events, and colorful clothes'와 일치한다.",
+"'Do you go there every year?'에 'Yes!'라고 답했으므로 일치한다.",
+"이사벨라는 매년 카니발에 가느냐는 질문에 'Yes!'라고 답하고 음악·춤·음식을 즐긴다고 했다. 카니발 가는 것을 싫어한다는 ⑤는 일치하지 않는다."
+],
+"ev": [
+[
+"①",
+"the most famous carnival in the world"
+],
+[
+"②",
+"There are samba parades"
+],
+[
+"③",
+"street events, and colorful clothes"
+],
+[
+"④",
+"Do you go there every year?"
+],
+[
+"⑤",
+"I enjoy music, dancing, and delicious food there."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"Rafael: I also enjoy K-culture festivals.",
+"Doyun: Is there a K-culture festival in Brazil?",
+"Rafael: Yes. K-culture is popular here. I watched Korean movies and saw taekwondo at the festival.",
+"Isabela: I also saw my favorite K-pop stars there. I love K-pop music. Tá bom!",
+"Brazilian Teacher: Great! Let's talk about Korean culture next time."
+],
+"opts": [
+"라파엘은 축제에서 좋아하는 K-팝 연예인들을 보았다.",
+"브라질에서도 K-문화가 인기가 있다.",
+"라파엘은 축제에서 한국 영화를 보았다.",
+"이사벨라는 K-팝 음악을 무척 좋아한다.",
+"다음 시간에는 한국 문화에 대해 이야기할 예정이다."
+],
+"ans": 1,
+"exp": [
+"K-팝 스타를 축제에서 본 사람은 라파엘이 아니라 이사벨라이다('I also saw my favorite K-pop stars there.'). 라파엘은 한국 영화와 태권도를 보았다. 화자를 바꾼 함정이므로 ①이 일치하지 않는다.",
+"'K-culture is popular here.'와 일치한다.",
+"라파엘이 'I watched Korean movies'라고 했으므로 일치한다.",
+"이사벨라가 'I love K-pop music.'이라고 했으므로 일치한다.",
+"브라질 선생님이 'Let's talk about Korean culture next time.'이라고 했으므로 일치한다."
+],
+"ev": [
+[
+"①",
+"I also saw my favorite K-pop stars there."
+],
+[
+"②",
+"K-culture is popular here."
+],
+[
+"③",
+"I watched Korean movies"
+],
+[
+"④",
+"I love K-pop music."
+],
+[
+"⑤",
+"Let's talk about Korean culture next time."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"Doyun: How's the weather in Brazil?",
+"Rafael: It is different across the country. We're in Rio de Janeiro. It's near the sea. So, we have warmer winters and cooler summers than Brasilia, the capital city.",
+"Isabela: How's the weather in Korea?",
+"Doyun: It's cold now. This year is colder than last year.",
+"Seoyeon: What's famous in Rio de Janeiro?",
+"Isabela: The Rio Carnival is the most famous carnival in the world. There are samba parades, street events, and colorful clothes.",
+"Seoyeon: Do you go there every year?",
+"Isabela: Yes! I enjoy music, dancing, and delicious food there."
+],
+"opts": [
+"리우데자네이루는 브라질리아보다 겨울이 더 따뜻하다.",
+"한국은 지금 추운 날씨이다.",
+"이사벨라는 올해 리우 카니발에 처음 가 볼 계획이다.",
+"리우 카니발에서는 거리 행사가 열린다.",
+"이사벨라는 카니발에서 춤과 맛있는 음식을 즐긴다."
+],
+"ans": 3,
+"exp": [
+"'warmer winters ... than Brasilia'와 일치한다.",
+"도윤이가 'It's cold now.'라고 했으므로 일치한다.",
+"이사벨라는 매년 리우 카니발에 간다고 했다. 따라서 올해 '처음' 가 볼 계획이라는 ③은 일치하지 않는다.",
+"'street events'가 있다고 했으므로 일치한다.",
+"'I enjoy music, dancing, and delicious food there.'와 일치한다."
+],
+"ev": [
+[
+"①",
+"warmer winters"
+],
+[
+"②",
+"It's cold now."
+],
+[
+"③",
+"Do you go there every year?"
+],
+[
+"④",
+"street events"
+],
+[
+"⑤",
+"I enjoy music, dancing, and delicious food there."
+]
+],
+"kb": []
+}
+];
+
+const TYPE_NAME={C:"주제찾기·내용일치",G:"어법추론",A:"연결어 (빈칸)"};
+const TYPE_SHORT={C:"주제·내용일치",G:"어법",A:"빈칸"};
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_ybmkim1_l7var_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/^([A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?):/,"<b class=\"sp\">$1:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" · ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · YBM(김은형) 중1 7과 변형문제</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">YBM(김은형) 중1 7과 변형문제 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"7과 변형문제 결과표",text:S.name+" 7과 변형문제 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_YBM김은형_중1_7과변형문제_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy){ (q.ev||[]).forEach(function([lab,ph]){ const t=esc(ph); const i=sh.indexOf(t);
+      if(i<0) return;
+      const hint=arguments[0][2];
+      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
+      sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"물결 밑줄과 ? 표시가 있는 곳을 의심해 보세요. 파란 단어는 힌트예요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${a.sel?"":"disabled"}>최종선택</button>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; a.sel=+b.dataset.k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!a||!a.sel) return;
+    a.done=true; a.ok=(a.sel===QS[i].ans); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_중1_7과변형문제_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_중1_7과변형문제_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
