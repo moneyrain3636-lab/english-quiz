@@ -79,6 +79,8 @@ button{font-family:inherit;cursor:pointer}
 .abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
 .abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
 mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
 mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
 .easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
 .opts{display:flex;flex-direction:column;gap:6px}
@@ -226,7 +228,11 @@ const QS=[
 "ev": [
 [
 "근거",
-"I'm interested in cooking."
+"interested in cooking"
+],
+[
+"근거",
+"want to be a chef"
 ]
 ]
 },
@@ -300,7 +306,11 @@ const QS=[
 "ev": [
 [
 "근거",
-"Yes, I'm really interested in drawing cartoons."
+"Yes"
+],
+[
+"근거",
+"interested in drawing cartoons"
 ]
 ]
 },
@@ -424,11 +434,7 @@ const QS=[
 "ev": [
 [
 "근거",
-"I love to make clothes."
-],
-[
-"근거",
-"That's so cool!"
+"love to make clothes"
 ]
 ]
 },
@@ -531,7 +537,11 @@ const QS=[
 "ev": [
 [
 "근거",
-"I'm interested in sports. I want to be a soccer player."
+"I'm interested in sports"
+],
+[
+"근거",
+"I want to be a soccer player"
 ]
 ]
 },
@@ -612,7 +622,11 @@ const QS=[
 "ev": [
 [
 "근거",
-"I don't agree. I think it looks a little difficult."
+"I don't agree"
+],
+[
+"근거",
+"looks a little difficult"
 ]
 ]
 },
@@ -685,7 +699,11 @@ const QS=[
 "ev": [
 [
 "근거",
-"I don't like to clean my room."
+"helpful"
+],
+[
+"근거",
+"don't like to clean"
 ]
 ]
 },
@@ -809,15 +827,15 @@ const QS=[
 "ev": [
 [
 "근거",
-"it's too thick and heavy"
+"too thick and heavy"
 ],
 [
 "근거",
-"You can read it on your phone."
+"read it on your phone"
 ],
 [
 "근거",
-"That's a good idea!"
+"good idea"
 ]
 ]
 },
@@ -921,11 +939,15 @@ const QS=[
 "ev": [
 [
 "근거",
-"but I have a piano lesson."
+"but"
 ],
 [
 "근거",
-"Maybe next time."
+"piano lesson"
+],
+[
+"근거",
+"Maybe next time"
 ]
 ]
 },
@@ -1125,10 +1147,10 @@ function report(){
   <div class="who2">👤 ${esc(S.name)}</div>
   <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
    <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
-  <div class="rnote">※ 객관식 ${obj.length}문항 기준 (주관식 ${subjNos}번 제외)</div>`;
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
   if(wrong.length){
-    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th></tr>`;
-    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td></tr>`;});
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
     h+=`</table>`;
   }else if(!undone.length){
     h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
@@ -1137,7 +1159,7 @@ function report(){
   }
   if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
   const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
-  if(easyNos.length) h+=`<div class="rnone">🔵 Easy 모드 사용 문제: <b>${easyNos.join(", ")}번</b></div>`;
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
   h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
   <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
   </div>`;
@@ -1148,9 +1170,11 @@ function reportData(){
   const obj=QS.filter(q=>!SUBJ_T[q.t]);
   let o=0,wrong=[],undone=[];
   obj.forEach(q=>{const a=S.ans[q.idx];
-    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"); }
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"+(a.usedEasy?"[이지]":"")); }
     else undone.push(q.no);});
-  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:wrong.join(", "),undone:undone.length?undone.join(", ")+"번":""};
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
 }
 /* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
 function saveOrShare(cv,fname){
@@ -1217,10 +1241,13 @@ function card(q){
       <div class="prompt">${esc(q.prompt)}</div>`;
   if(q.s.length){
     let sh=q.s.map(fmt).join("<br>");
-    if(a.easy){ (q.ev||[]).forEach(([lab,ph])=>{ const t=esc(ph); const i=sh.indexOf(t);
-      if(i>=0) sh=sh.slice(0,i)+`<mark class="ev">${t}<sup>${lab}</sup></mark>`+sh.slice(i+t.length); }); }
+    if(a.easy){ (q.ev||[]).forEach(function([lab,ph]){ const t=esc(ph); const i=sh.indexOf(t);
+      if(i<0) return;
+      const hint=arguments[0][2];
+      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
+      sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
     h+=`<div class="sent">${sh}</div>`;
-    if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: 파란 형광펜이 보기를 판단하는 근거예요.</div>`;
+    if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"파란 부분에 틀린 곳이 있어요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
   }
   h+=`</div><div class="actions noncap">`;
   if(!done){
