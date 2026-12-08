@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YBM(김은형) 중1 5·7·8과 대화문 문제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>YBM(김은형) 중1 5·7·8과 대화문</h1>
+  <div class="sub">핵심표현 대화문 5지선다 30문항 (5과 1~10 · 7과 11~20 · 8과 21~30)<br>빈칸추론 · 대화흐름 · 내용일치 · 주제 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 근거 보기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "ybmkim1_l578_dialogue_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "YBM(김은형) 중1 5·7·8과 대화문";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+{
+"t": "A",
+"tag": "5과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"A: ________",
+"B: I'm good at cooking. How about you?",
+"A: I'm good at playing the guitar."
+],
+"opts": [
+"너는 무엇을 먹고 싶니?",
+"너는 어디에 가고 싶니?",
+"너는 무엇을 잘하니?",
+"너는 요리를 좋아하지 않니?",
+"너는 언제 기타를 치니?"
+],
+"ans": 3,
+"exp": [
+"먹고 싶은 것을 묻는 말이라 ‘요리를 잘한다’는 답과 맞지 않는다.",
+"장소를 묻는 말이라 답과 맞지 않는다.",
+"B가 ‘요리를 잘한다(I'm good at cooking)’고 답하므로 빈칸에는 What are you good at?(너는 무엇을 잘하니?)이 알맞다.",
+"좋아하는지 묻는 말이라 뒤의 ‘너는 어때?’ 흐름과 맞지 않는다.",
+"시간을 묻는 말이고, 기타는 A의 이야기라 맞지 않는다."
+],
+"ev": [
+[
+"근거",
+"I'm good at cooking"
+],
+[
+"근거",
+"How about you?"
+]
+],
+"kb": [
+[
+"능력 말하기",
+"I'm good at + 명사/-ing",
+"나는 ~을 잘해"
+],
+[
+"되묻기",
+"How about you?",
+"너는 어때?"
+]
+]
+},
+{
+"t": "F",
+"tag": "5과 · 대화흐름",
+"prompt": "다음 대화의 순서를 알맞게 배열한 것은?",
+"s": [
+"W: Jiho, what do you want to do in the future?",
+"(A) I like drawing cartoons. Do you want to see my drawings?",
+"(B) I'm not sure...",
+"(C) That's OK. Then, what do you enjoy doing after school?",
+"W: Sure. Wow! You're so good at drawing!"
+],
+"opts": [
+"(A)-(B)-(C)",
+"(A)-(C)-(B)",
+"(B)-(A)-(C)",
+"(B)-(C)-(A)",
+"(C)-(B)-(A)"
+],
+"ans": 4,
+"exp": [
+"(A)가 먼저 오면 장래 희망 질문에 엉뚱하게 그림 이야기로 답하는 꼴이 된다.",
+"(A)가 먼저 오면 장래 희망 질문에 엉뚱하게 그림 이야기로 답하는 꼴이 된다.",
+"(A) 뒤에 (C) ‘괜찮아’가 오면 그림을 보여 주겠다는 말에 어울리지 않는다.",
+"장래 희망을 묻자 (B) 잘 모르겠다고 하고, (C) 그럼 방과 후에 즐겨 하는 것을 묻고, (A) 만화 그리기를 좋아한다며 그림을 보여 주겠다고 한 뒤 W가 ‘정말 잘 그린다’고 칭찬하는 (B)-(C)-(A) 순서가 자연스럽다.",
+"(C) ‘괜찮아. 그럼~’이 맨 앞에 오면 무엇이 괜찮다는 것인지 알 수 없다."
+],
+"ev": [
+[
+"근거",
+"what do you want to do in the future?"
+],
+[
+"근거",
+"I'm not sure..."
+],
+[
+"근거",
+"what do you enjoy doing after school?"
+],
+[
+"근거",
+"You're so good at drawing!"
+]
+],
+"kb": [
+[
+"장래 희망 묻기",
+"What do you want to do in the future?",
+"너는 미래에 무엇을 하고 싶니?"
+],
+[
+"즐기는 것 묻기",
+"What do you enjoy doing ~? / I like -ing",
+"~에 무엇을 하는 것을 즐기니? / ~하는 것을 좋아해"
+],
+[
+"칭찬하기",
+"You're so good at ~!",
+"너는 ~을 정말 잘하는구나!"
+]
+]
+},
+{
+"t": "A",
+"tag": "5과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"G: Wow! You're so good at singing!",
+"B: ________",
+"G: Yes. Maybe you can be a great singer in the future.",
+"B: Thanks for saying that."
+],
+"opts": [
+"나는 노래를 잘 못해.",
+"그렇게 생각해?",
+"너는 무엇을 잘하니?",
+"우리 같이 노래 부를래?",
+"너는 가수가 되고 싶니?"
+],
+"ans": 2,
+"exp": [
+"못한다고 하면 뒤의 ‘응. 훌륭한 가수가 될 수 있을 거야’와 이어지지 않는다.",
+"칭찬(You're so good at singing!)에 대한 반응으로 You think so?(그렇게 생각해?)가 알맞다. G가 Yes.로 답하는 것도 이 질문에 대한 대답이다.",
+"상대의 능력을 묻는 말이라 G의 대답(Yes)과 맞지 않는다.",
+"제안하는 말이라 ‘가수가 될 수 있겠다’는 답과 맞지 않는다.",
+"G에게 묻는 말인데 G는 B의 미래 이야기를 하므로 맞지 않는다."
+],
+"ev": [
+[
+"근거",
+"You're so good at singing!"
+],
+[
+"근거",
+"Yes. Maybe you can be a great singer"
+]
+],
+"kb": [
+[
+"칭찬하기",
+"You're so good at ~!",
+"너는 ~을 정말 잘하는구나!"
+],
+[
+"칭찬에 반응하기",
+"You think so?",
+"그렇게 생각해?"
+]
+]
+},
+{
+"t": "C",
+"tag": "5과 · 주제",
+"prompt": "위 담화의 주제로 알맞은 것은?",
+"s": [
+"M: Hello, students. This is your school librarian. I want to tell you about our book club. In this club, you will read many different books. Then, you can talk about your favorite books with your friends. Are you good at writing? You can also write a short story. I can't wait to meet you all in the library!"
+],
+"opts": [
+"독서 동아리 소개",
+"도서관 이용 시간 안내",
+"글쓰기 대회 결과 발표",
+"새로 온 사서 선생님의 취미",
+"학교 축제 일정 안내"
+],
+"ans": 1,
+"exp": [
+"사서 선생님이 독서 동아리(book club)에서 하는 활동(책 읽기, 이야기 나누기, 짧은 이야기 쓰기)을 알려 주고 있으므로 주제는 독서 동아리 소개이다.",
+"이용 시간에 관한 내용은 없다.",
+"대회나 결과 발표 내용이 없다.",
+"자기소개는 했지만 취미 이야기는 없다.",
+"축제 이야기는 나오지 않는다."
+],
+"ev": [
+[
+"근거",
+"I want to tell you about our book club."
+],
+[
+"근거",
+"you will read many different books"
+],
+[
+"근거",
+"talk about your favorite books"
+],
+[
+"근거",
+"write a short story"
+]
+],
+"kb": [
+[
+"자기소개(방송·전화)",
+"This is ~.",
+"저는 ~입니다"
+],
+[
+"바람 말하기",
+"I want to + 동사원형",
+"나는 ~하고 싶어"
+],
+[
+"능력 묻기",
+"Are you good at ~?",
+"너는 ~을 잘하니?"
+],
+[
+"기대 표현",
+"I can't wait to + 동사원형",
+"빨리 ~하고 싶어"
+]
+]
+},
+{
+"t": "C",
+"tag": "5과 · 내용일치",
+"prompt": "위 담화의 내용과 일치하지 않는 것은?",
+"s": [
+"M: Hello, students. This is your school librarian. I want to tell you about our book club. In this club, you will read many different books. Then, you can talk about your favorite books with your friends. Are you good at writing? You can also write a short story. I can't wait to meet you all in the library!"
+],
+"opts": [
+"말하는 사람은 학교 사서이다.",
+"동아리에서 여러 가지 책을 읽는다.",
+"친구들과 좋아하는 책에 대해 이야기할 수 있다.",
+"동아리에서 짧은 이야기를 쓸 수도 있다.",
+"동아리 모임은 음악실에서 열린다."
+],
+"ans": 5,
+"exp": [
+"‘This is your school librarian.’이라고 했다.",
+"‘you will read many different books’라고 했다.",
+"‘talk about your favorite books with your friends’라고 했다.",
+"‘You can also write a short story.’라고 했다.",
+"‘meet you all in the library’라고 했으므로 모임 장소는 음악실이 아니라 도서관이다."
+],
+"ev": [
+[
+"①",
+"This is your school librarian."
+],
+[
+"②",
+"you will read many different books"
+],
+[
+"③",
+"talk about your favorite books with your friends"
+],
+[
+"④",
+"You can also write a short story."
+],
+[
+"⑤",
+"meet you all in the library"
+]
+],
+"kb": [
+[
+"자기소개(방송·전화)",
+"This is ~.",
+"저는 ~입니다"
+],
+[
+"기대 표현",
+"I can't wait to + 동사원형",
+"빨리 ~하고 싶어"
+]
+]
+},
+{
+"t": "A",
+"tag": "5과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"A: What do you want to do in the future?",
+"B: ________ I'm good at taking care of animals.",
+"A: Cool! You'll be a great vet."
+],
+"opts": [
+"나는 동물을 무서워해.",
+"나는 선생님이 되고 싶어.",
+"나는 수의사가 되고 싶어.",
+"나는 요리를 잘 못해.",
+"나는 애완동물이 없어."
+],
+"ans": 3,
+"exp": [
+"뒤에서 동물을 잘 돌본다고 했으므로 어색하다.",
+"A가 ‘훌륭한 수의사(vet)가 될 거야’라고 했으므로 맞지 않는다.",
+"장래 희망을 묻는 질문에 I want to be a vet.(나는 수의사가 되고 싶어)으로 답하고, 동물을 잘 돌본다는 이유와 A의 ‘훌륭한 수의사가 될 거야’까지 자연스럽게 이어진다.",
+"장래 희망을 묻는 질문의 답이 아니다.",
+"장래 희망을 묻는 질문의 답이 아니다."
+],
+"ev": [
+[
+"근거",
+"taking care of animals"
+],
+[
+"근거",
+"a great vet"
+]
+],
+"kb": [
+[
+"장래 희망 묻기",
+"What do you want to do in the future?",
+"너는 미래에 무엇을 하고 싶니?"
+],
+[
+"능력 말하기",
+"I'm good at + 명사/-ing",
+"나는 ~을 잘해"
+]
+]
+},
+{
+"t": "F",
+"tag": "5과 · 대화흐름",
+"prompt": "다음 대화의 (A)~(E) 중, 주어진 문장이 들어갈 알맞은 곳은?",
+"s": [
+"【주어진 문장】 I know how to fold a paper airplane.",
+"B: Look! I made this paper crane. (A)",
+"G: Wow! You're so good at folding paper! (B)",
+"B: You think so? Are you good at folding paper? (C)",
+"G: Not really. (D) But I can't fold a crane.",
+"B: Don't worry. Let's fold one together. (E)"
+],
+"opts": [
+"(A)",
+"(B)",
+"(C)",
+"(D)",
+"(E)"
+],
+"ans": 4,
+"exp": [
+"(A)는 B가 학을 접었다고 말한 직후라, B가 갑자기 비행기 이야기를 하는 꼴이 된다.",
+"(B)는 G의 칭찬 바로 뒤라 G가 자기 자랑을 하는 꼴이 되어 어색하다.",
+"(C)는 B가 질문한 뒤라 B가 스스로 답하는 꼴이 된다.",
+"G가 ‘별로(Not really)’라고 한 뒤 ‘종이비행기 접는 법은 알아’라고 하고, ‘하지만 학은 못 접어(But I can't fold a crane)’로 이어져야 하므로 (D)가 알맞다.",
+"(E)는 함께 학을 접자고 한 뒤라 흐름과 무관하다."
+],
+"ev": [
+[
+"근거",
+"Not really."
+],
+[
+"근거",
+"But I can't fold a crane."
+]
+],
+"kb": [
+[
+"방법 알기",
+"I know how to ~",
+"나는 ~하는 법을 알아"
+],
+[
+"칭찬하기",
+"You're so good at ~!",
+"너는 ~을 정말 잘하는구나!"
+],
+[
+"칭찬에 반응하기",
+"You think so?",
+"그렇게 생각해?"
+],
+[
+"능력 묻기",
+"Are you good at ~?",
+"너는 ~을 잘하니?"
+]
+]
+},
+{
+"t": "C",
+"tag": "5과 · 내용일치",
+"prompt": "위 대화의 밑줄 친 ⓐit이 가리키는 것은?",
+"s": [
+"G: What are you good at, Tom?",
+"B: I'm good at playing the ukulele. I practice [[ⓐit]] every day.",
+"G: Cool! I want to learn it, too.",
+"B: Really? I can't wait to play it with you!"
+],
+"opts": [
+"노래",
+"우쿨렐레",
+"매일 하는 숙제",
+"음악 수업",
+"피아노"
+],
+"ans": 2,
+"exp": [
+"노래는 대화에 나오지 않는다.",
+"ⓐ it은 바로 앞의 the ukulele(우쿨렐레)를 가리킨다. 매일 우쿨렐레를 연습한다는 뜻이다.",
+"숙제 이야기는 없다.",
+"수업 이야기는 없다.",
+"피아노는 대화에 나오지 않는다."
+],
+"ev": [
+[
+"근거",
+"playing the ukulele"
+]
+],
+"kb": [
+[
+"능력 묻기",
+"What are you good at?",
+"너는 무엇을 잘하니?"
+],
+[
+"능력 말하기",
+"I'm good at + 명사/-ing",
+"나는 ~을 잘해"
+],
+[
+"바람 말하기",
+"I want to + 동사원형",
+"나는 ~하고 싶어"
+],
+[
+"기대 표현",
+"I can't wait to + 동사원형",
+"빨리 ~하고 싶어"
+]
+]
+},
+{
+"t": "A",
+"tag": "5과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"W: What do you want?",
+"B: ________ I'm so hungry.",
+"W: Here you are."
+],
+"opts": [
+"나는 요리사가 되고 싶어요.",
+"나는 그림을 잘 그려요.",
+"나는 내일 떠날 거예요.",
+"나는 배가 불러요.",
+"나는 샌드위치를 원해요."
+],
+"ans": 5,
+"exp": [
+"장래 희망은 ‘배가 고프다’, ‘여기 있어요’와 맞지 않는다.",
+"능력을 말하는 것이라 질문과 맞지 않는다.",
+"계획을 말하는 것이라 질문과 맞지 않는다.",
+"바로 뒤의 ‘배가 너무 고파요’와 모순된다.",
+"‘무엇을 원하니?’에 원하는 대상(명사)으로 답하는 I want a sandwich.(샌드위치를 원해요)가 알맞다. 배가 고프다는 말, ‘여기 있어요’라는 응답과도 이어진다."
+],
+"ev": [
+[
+"근거",
+"What do you want?"
+],
+[
+"근거",
+"I'm so hungry"
+],
+[
+"근거",
+"Here you are"
+]
+],
+"kb": [
+[
+"원하는 것 말하기",
+"I want + 명사",
+"나는 ~을 원해"
+]
+]
+},
+{
+"t": "C",
+"tag": "5과 · 내용일치",
+"prompt": "위 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"W: Hi, Sora. What do you want to do in the future?",
+"G: I want to be a fashion designer.",
+"W: Great! What are you good at?",
+"G: I'm good at drawing clothes. But I'm not good at sewing.",
+"W: That's OK. You can learn it. I can't wait to see your clothes!",
+"G: Thanks for saying that."
+],
+"opts": [
+"소라는 바느질을 잘한다.",
+"소라는 패션 디자이너가 되고 싶어 한다.",
+"소라는 옷 그림을 잘 그린다.",
+"여자는 소라에게 배우면 된다고 격려했다.",
+"여자는 소라가 만든 옷을 빨리 보고 싶어 한다."
+],
+"ans": 1,
+"exp": [
+"소라는 ‘But I'm not good at sewing.’(바느질은 잘 못해요)이라고 했으므로 ‘바느질을 잘한다’는 일치하지 않는다.",
+"‘I want to be a fashion designer.’라고 했다.",
+"‘I'm good at drawing clothes.’라고 했다.",
+"‘That's OK. You can learn it.’이라고 했다.",
+"‘I can't wait to see your clothes!’라고 했다."
+],
+"ev": [
+[
+"①",
+"But I'm not good at sewing."
+],
+[
+"②",
+"I want to be a fashion designer."
+],
+[
+"③",
+"I'm good at drawing clothes."
+],
+[
+"④",
+"That's OK. You can learn it."
+],
+[
+"⑤",
+"I can't wait to see your clothes!"
+]
+],
+"kb": [
+[
+"장래 희망 묻기",
+"What do you want to do in the future?",
+"너는 미래에 무엇을 하고 싶니?"
+],
+[
+"바람 말하기",
+"I want to + 동사원형",
+"나는 ~하고 싶어"
+],
+[
+"능력 묻기 / 못하는 것",
+"What are you good at? / I'm not good at ~",
+"무엇을 잘하니? / 나는 ~을 잘하지 못해"
+],
+[
+"기대 표현",
+"I can't wait to + 동사원형",
+"빨리 ~하고 싶어"
+]
+]
+},
+{
+"t": "A",
+"tag": "7과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"B: Excuse me, ________?",
+"W: It is next to the museum. It only takes five minutes from here.",
+"B: Thank you so much."
+],
+"opts": [
+"박물관은 언제 문을 여나요",
+"표는 얼마인가요",
+"박물관에서 무엇을 볼 수 있나요",
+"기념품 가게는 어디에 있나요",
+"여기서 얼마나 머무르나요"
+],
+"ans": 4,
+"exp": [
+"여는 시간을 묻는 말이라 위치 답과 맞지 않는다.",
+"가격을 묻는 말이라 답과 맞지 않는다.",
+"볼거리를 묻는 말이라 답과 맞지 않는다.",
+"W가 ‘박물관 옆에 있다(next to the museum)’고 위치로 답하므로 where is the gift shop(기념품 가게는 어디에 있나요)이 알맞다.",
+"머무는 기간을 묻는 말이라 답과 맞지 않는다."
+],
+"ev": [
+[
+"근거",
+"It is next to the museum."
+]
+],
+"kb": [
+[
+"위치 말하기",
+"It is next to ~.",
+"그것은 ~ 옆에 있어"
+],
+[
+"걸리는 시간",
+"It takes + 시간",
+"(시간이) ~ 걸리다"
+]
+]
+},
+{
+"t": "F",
+"tag": "7과 · 대화흐름",
+"prompt": "다음 대화의 순서를 알맞게 배열한 것은?",
+"s": [
+"G: Welcome to our festival! Is this your first time here?",
+"(A) It is in front of the fountain.",
+"(B) Yes, it is. I want to see the flamenco show. Where is it?",
+"(C) Oh, I see. Thanks a lot."
+],
+"opts": [
+"(A)-(C)-(B)",
+"(B)-(C)-(A)",
+"(B)-(A)-(C)",
+"(C)-(A)-(B)",
+"(C)-(B)-(A)"
+],
+"ans": 3,
+"exp": [
+"(A)가 먼저 오면 아직 위치를 묻지도 않았는데 위치를 알려 주는 꼴이 된다.",
+"(C) 고맙다는 말이 위치 설명(A)보다 먼저 나와 어색하다.",
+"‘처음 오셨나요?’에 (B) Yes, it is.로 답하고 공연 위치를 묻고, (A) 분수대 앞이라고 알려 주고, (C) 고맙다고 하는 (B)-(A)-(C) 순서가 자연스럽다.",
+"(C)가 맨 앞에 오면 ‘처음이세요?’ 질문에 답하기도 전에 고맙다고 하는 꼴이 된다.",
+"(C)가 맨 앞에 오면 ‘처음이세요?’ 질문에 답하기도 전에 고맙다고 하는 꼴이 된다."
+],
+"ev": [
+[
+"근거",
+"Is this your first time here?"
+],
+[
+"근거",
+"Where is it?"
+],
+[
+"근거",
+"It is in front of the fountain."
+],
+[
+"근거",
+"Thanks a lot."
+]
+],
+"kb": [
+[
+"환영하기",
+"Welcome to ~! / Is this your first time here?",
+"~에 오신 것을 환영합니다 / 여기 처음이세요?"
+],
+[
+"위치 묻기",
+"Where is ~?",
+"~은 어디에 있나요?"
+],
+[
+"위치 말하기",
+"It is in front of ~.",
+"그것은 ~ 앞에 있어"
+]
+]
+},
+{
+"t": "A",
+"tag": "7과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"B: Mom, where is the ice cream shop?",
+"W: ________",
+"B: Oh, is it next to the bakery?",
+"W: Yes, it is. You can see it from here."
+],
+"opts": [
+"그것은 아이스크림보다 더 달아.",
+"그것은 오후 6시에 문을 닫아.",
+"그것은 이 도시에서 가장 오래된 가게야.",
+"그것은 네가 좋아하는 맛이야.",
+"그것은 우체국 맞은편에 있어."
+],
+"ans": 5,
+"exp": [
+"맛을 비교하는 말이라 위치 질문의 답이 아니다.",
+"영업 시간에 관한 말이라 질문과 맞지 않는다.",
+"가게의 역사에 관한 말이라 질문과 맞지 않는다.",
+"취향에 관한 말이라 위치 질문의 답이 아니다.",
+"B가 아이스크림 가게의 위치(where is ~?)를 물었고, 뒤에서 ‘빵집 옆이냐’고 되묻는 것도 위치 이야기이므로 It is across from the post office.(우체국 맞은편에 있어)가 알맞다."
+],
+"ev": [
+[
+"근거",
+"where is the ice cream shop?"
+],
+[
+"근거",
+"is it next to the bakery?"
+]
+],
+"kb": [
+[
+"위치 묻기",
+"Where is ~?",
+"~은 어디에 있나요?"
+],
+[
+"위치 말하기",
+"It is next to ~.",
+"그것은 ~ 옆에 있어"
+]
+]
+},
+{
+"t": "C",
+"tag": "7과 · 내용일치",
+"prompt": "위 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"M: Welcome to our shop! Is this your first time here?",
+"G: Yes, it is. I'm looking for a T-shirt.",
+"M: How about this blue one? It's cheaper than the red one.",
+"G: It's nice. Can I try it on?",
+"M: Sure.",
+"G: Oh, no. It's too big for me.",
+"M: Then try this one on. It is smaller than that one.",
+"G: Wow, it looks great on me! I'll take it."
+],
+"opts": [
+"소녀는 이 가게에 처음 왔다.",
+"파란 티셔츠는 빨간 티셔츠보다 더 저렴하다.",
+"소녀가 처음 입어 본 티셔츠는 너무 컸다.",
+"소녀는 결국 티셔츠를 사지 않았다.",
+"남자는 더 작은 티셔츠를 입어 보라고 권했다."
+],
+"ans": 4,
+"exp": [
+"‘Is this your first time here?’에 ‘Yes, it is.’라고 답했다.",
+"‘It's cheaper than the red one.’이라고 했다.",
+"‘It's too big for me.’라고 했다.",
+"소녀는 더 작은 티셔츠가 잘 어울린다며 I'll take it.(이걸로 살게요)이라고 했으므로 ‘사지 않았다’는 일치하지 않는다.",
+"‘It is smaller than that one.’이라며 다른 것을 입어 보라고 했다."
+],
+"ev": [
+[
+"①",
+"Yes, it is."
+],
+[
+"②",
+"It's cheaper than the red one."
+],
+[
+"③",
+"It's too big for me."
+],
+[
+"④",
+"I'll take it."
+],
+[
+"⑤",
+"It is smaller than that one."
+]
+],
+"kb": [
+[
+"환영하기",
+"Welcome to ~!",
+"~에 오신 것을 환영합니다"
+],
+[
+"비교하기",
+"비교급 + than ~",
+"~보다 더 …한"
+],
+[
+"입어 보기",
+"try ~ on",
+"~을 입어[신어] 보다 (대명사는 가운데)"
+],
+[
+"어울림",
+"look great on + 사람",
+"~에게 잘 어울리다"
+],
+[
+"물건 고르기",
+"I'll take ~.",
+"~으로 할게요(살게요)"
+]
+]
+},
+{
+"t": "C",
+"tag": "7과 · 주제",
+"prompt": "위 담화의 주제로 알맞은 것은?",
+"s": [
+"M: Welcome to our bakery! Today we have two special cakes, chocolate cake and strawberry cake. Chocolate cake is our most popular cake. But strawberry cake is cheaper than chocolate cake. And it is sweeter than chocolate cake. So, which do you want to have?"
+],
+"opts": [
+"빵집의 역사",
+"케이크를 만드는 방법",
+"두 가지 케이크 중 고르기",
+"딸기를 기르는 방법",
+"새로 연 빵집의 위치 소개"
+],
+"ans": 3,
+"exp": [
+"빵집의 역사는 나오지 않는다.",
+"만드는 방법은 나오지 않는다.",
+"두 케이크의 특징(인기, 가격, 맛)을 비교한 뒤 ‘어느 것을 드시겠어요?’라고 묻고 있으므로 주제는 두 가지 케이크 중 고르기이다.",
+"딸기 재배 이야기는 없다.",
+"새로 연 빵집이나 위치를 소개하는 내용이 아니다."
+],
+"ev": [
+[
+"근거",
+"two special cakes"
+],
+[
+"근거",
+"which do you want to have?"
+]
+],
+"kb": [
+[
+"환영하기",
+"Welcome to ~!",
+"~에 오신 것을 환영합니다"
+],
+[
+"비교하기",
+"cheaper / sweeter than ~",
+"~보다 더 저렴한 / 더 달콤한"
+],
+[
+"선택 묻기",
+"Which do you want to + 동사원형?",
+"어느 것을 ~하고 싶니?"
+]
+]
+},
+{
+"t": "C",
+"tag": "7과 · 내용일치",
+"prompt": "위 담화의 내용과 일치하는 것은?",
+"s": [
+"M: Welcome to our bakery! Today we have two special cakes, chocolate cake and strawberry cake. Chocolate cake is our most popular cake. But strawberry cake is cheaper than chocolate cake. And it is sweeter than chocolate cake. So, which do you want to have?"
+],
+"opts": [
+"오늘의 특별 케이크는 세 가지이다.",
+"딸기 케이크가 초콜릿 케이크보다 더 달다.",
+"초콜릿 케이크가 딸기 케이크보다 더 저렴하다.",
+"딸기 케이크가 가장 인기 있는 케이크이다.",
+"남자는 손님에게 케이크 만드는 법을 가르쳐 주고 있다."
+],
+"ans": 2,
+"exp": [
+"특별 케이크는 두 가지(two special cakes)이다.",
+"‘it is sweeter than chocolate cake’에서 it은 딸기 케이크이므로 딸기 케이크가 더 달다는 내용과 일치한다.",
+"딸기 케이크가 초콜릿 케이크보다 더 저렴하다(cheaper)고 했다.",
+"가장 인기 있는 것은 초콜릿 케이크(our most popular cake)이다.",
+"만드는 법이 아니라 메뉴를 설명하고 주문을 받는 상황이다."
+],
+"ev": [
+[
+"①",
+"two special cakes"
+],
+[
+"②",
+"it is sweeter than chocolate cake"
+],
+[
+"③",
+"strawberry cake is cheaper than chocolate cake"
+],
+[
+"④",
+"Chocolate cake is our most popular cake"
+],
+[
+"⑤",
+"Welcome to our bakery!"
+]
+],
+"kb": [
+[
+"비교하기",
+"cheaper / sweeter than ~",
+"~보다 더 저렴한 / 더 달콤한"
+],
+[
+"선택 묻기",
+"Which do you want to + 동사원형?",
+"어느 것을 ~하고 싶니?"
+]
+]
+},
+{
+"t": "F",
+"tag": "7과 · 대화흐름",
+"prompt": "다음 대화의 (A)~(E) 중, 주어진 문장이 들어갈 알맞은 곳은?",
+"s": [
+"【주어진 문장】 It is behind the library.",
+"G: Oh, look! We can make paper lanterns at this festival. (A)",
+"B: Cool! I want to make one. Where is it? (B)",
+"G: Let me see. (C)",
+"B: Behind the library? Is it far from here? (D)",
+"G: No. It only takes two minutes from here. (E)",
+"B: Great! Let's go!"
+],
+"opts": [
+"(A)",
+"(B)",
+"(C)",
+"(D)",
+"(E)"
+],
+"ans": 3,
+"exp": [
+"(A)는 아직 위치를 묻기 전이다.",
+"(B)는 B가 질문한 직후 같은 사람의 말이라 스스로 답하는 꼴이 된다.",
+"B가 ‘Where is it?’이라고 물은 뒤 G가 ‘Let me see.’(어디 보자)라고 하고 위치를 알려 줘야 하며, 다음에 B가 ‘Behind the library?’라고 되묻는 것으로 보아 (C)가 알맞다.",
+"(D)는 B가 ‘멀어?’라고 물은 뒤라 거리에 대한 답이 와야 한다.",
+"(E)는 걸리는 시간을 말한 뒤라 위치 설명이 다시 나올 이유가 없다."
+],
+"ev": [
+[
+"근거",
+"Where is it?"
+],
+[
+"근거",
+"Let me see."
+],
+[
+"근거",
+"Behind the library?"
+]
+],
+"kb": [
+[
+"위치 묻기",
+"Where is ~?",
+"~은 어디에 있나요?"
+],
+[
+"위치 말하기",
+"It is behind ~.",
+"그것은 ~ 뒤에 있어"
+],
+[
+"걸리는 시간",
+"It takes + 시간",
+"(시간이) ~ 걸리다"
+]
+]
+},
+{
+"t": "C",
+"tag": "7과 · 내용일치",
+"prompt": "위 대화의 밑줄 친 ⓐthem이 가리키는 것은?",
+"s": [
+"G: Mom, I want to buy new sneakers for the school trip.",
+"W: OK. How about these white sneakers?",
+"G: They are cute. I'll try [[ⓐthem]] on. Hmm... They're a little big for me.",
+"W: Then try these on. They are smaller than those white ones.",
+"G: Oh, they look great on me! I'll take them."
+],
+"opts": [
+"엄마의 신발",
+"하얀 운동화",
+"더 작은 운동화",
+"소녀의 원래 신발",
+"수학여행 가방"
+],
+"ans": 2,
+"exp": [
+"엄마의 신발은 대화에 나오지 않는다.",
+"ⓐ them은 바로 앞에서 엄마가 권한 ‘these white sneakers(하얀 운동화)’를 가리킨다. 신어 보니 조금 크다고 했다.",
+"더 작은 운동화는 그 뒤에 엄마가 다시 권한 것(these)이다.",
+"소녀의 원래 신발 이야기는 없다.",
+"수학여행은 운동화를 사는 이유일 뿐이다."
+],
+"ev": [
+[
+"근거",
+"these white sneakers"
+]
+],
+"kb": [
+[
+"입어 보기",
+"try ~ on",
+"~을 입어[신어] 보다 (대명사는 가운데)"
+],
+[
+"비교하기",
+"비교급 + than ~",
+"~보다 더 …한"
+],
+[
+"어울림",
+"look great on + 사람",
+"~에게 잘 어울리다"
+],
+[
+"물건 고르기",
+"I'll take ~.",
+"~으로 할게요(살게요)"
+]
+]
+},
+{
+"t": "A",
+"tag": "7과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"M: Welcome to our café! We have two kinds of tea, green tea and lemon tea. Lemon tea is sweeter than green tea. ________",
+"G: I'll take the lemon tea, please.",
+"M: Good choice!"
+],
+"opts": [
+"차는 어디에 있나요?",
+"차는 얼마인가요?",
+"언제 차를 마시나요?",
+"차를 좋아하지 않나요?",
+"어느 것을 드시고 싶나요?"
+],
+"ans": 5,
+"exp": [
+"위치를 묻는 말이라 고르는 대답과 맞지 않는다.",
+"가격을 묻는 말이라 답과 맞지 않는다.",
+"시간을 묻는 말이라 답과 맞지 않는다.",
+"좋아하지 않느냐는 말에 ‘레몬차로 할게요’는 어색하다.",
+"두 가지 차를 소개한 뒤 G가 ‘레몬차로 할게요(I'll take ~)’라고 고르므로 빈칸에는 Which do you want to have?(어느 것을 드시고 싶나요?)가 알맞다."
+],
+"ev": [
+[
+"근거",
+"two kinds of tea"
+],
+[
+"근거",
+"I'll take the lemon tea"
+]
+],
+"kb": [
+[
+"환영하기",
+"Welcome to ~!",
+"~에 오신 것을 환영합니다"
+],
+[
+"비교하기",
+"sweeter than ~",
+"~보다 더 달콤한"
+],
+[
+"물건 고르기",
+"I'll take ~.",
+"~으로 할게요(살게요)"
+]
+]
+},
+{
+"t": "C",
+"tag": "7과 · 내용일치",
+"prompt": "위 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"B: Excuse me. Where is the Thai food truck?",
+"W: It is in the middle of the park.",
+"B: In the middle of the park? Is it near the main gate?",
+"W: No, it isn't. It is across from the flower garden.",
+"B: Oh, I see. Is it far from here?",
+"W: No. It only takes ten minutes from here."
+],
+"opts": [
+"태국 음식 트럭은 정문 근처에 있다.",
+"소년은 태국 음식 트럭의 위치를 묻고 있다.",
+"태국 음식 트럭은 공원 중앙에 있다.",
+"태국 음식 트럭은 꽃 정원 맞은편에 있다.",
+"여기서 그곳까지 10분이 걸린다."
+],
+"ans": 1,
+"exp": [
+"W는 정문 근처냐는 질문에 ‘No, it isn't.’라고 했으므로 ‘정문 근처에 있다’는 일치하지 않는다.",
+"‘Where is the Thai food truck?’이라고 물었다.",
+"‘in the middle of the park’라고 했다.",
+"‘across from the flower garden’이라고 했다.",
+"‘It only takes ten minutes from here.’라고 했다."
+],
+"ev": [
+[
+"①",
+"No, it isn't."
+],
+[
+"②",
+"Where is the Thai food truck?"
+],
+[
+"③",
+"It is in the middle of the park."
+],
+[
+"④",
+"It is across from the flower garden."
+],
+[
+"⑤",
+"It only takes ten minutes from here."
+]
+],
+"kb": [
+[
+"위치 묻기",
+"Where is ~?",
+"~은 어디에 있나요?"
+],
+[
+"위치 말하기",
+"in the middle of ~ / near ~",
+"~의 중앙에 / ~ 근처에"
+],
+[
+"위치 말하기",
+"It is across from ~.",
+"그것은 ~ 맞은편에 있어"
+],
+[
+"걸리는 시간",
+"It takes + 시간",
+"(시간이) ~ 걸리다"
+]
+]
+},
+{
+"t": "A",
+"tag": "8과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"B: Oh, I lost my eraser. ________",
+"G: Sure. Here you go.",
+"B: Thanks."
+],
+"opts": [
+"그거 어디서 샀니?",
+"네 것을 빌려 줄 수 있니?",
+"지우개가 몇 개 있니?",
+"너는 무엇을 할 거니?",
+"나를 기다려 줄래?"
+],
+"ans": 2,
+"exp": [
+"장소를 묻는 말에 ‘그래. 여기 있어’는 어색하다.",
+"지우개를 잃어버렸다고 한 뒤 G가 ‘그래. 여기 있어’라며 물건을 건네므로 Can you lend me yours?(네 것을 빌려 줄 수 있니?)가 알맞다.",
+"개수를 묻는 말에 ‘그래’라고 답할 수 없다.",
+"계획을 묻는 말이라 답과 맞지 않는다.",
+"부탁이지만 ‘여기 있어(물건 건네기)’와 맞지 않는다."
+],
+"ev": [
+[
+"근거",
+"I lost my eraser"
+],
+[
+"근거",
+"Here you go"
+]
+],
+"kb": [
+[
+"수락하기",
+"Sure. / Here you go.",
+"그래. / 여기 있어."
+]
+]
+},
+{
+"t": "F",
+"tag": "8과 · 대화흐름",
+"prompt": "다음 대화의 순서를 알맞게 배열한 것은?",
+"s": [
+"W: Hey, Minsu. Can you give me a hand?",
+"(A) Can you carry these boxes to the classroom?",
+"(B) Of course. What can I do for you?",
+"(C) No problem."
+],
+"opts": [
+"(A)-(B)-(C)",
+"(A)-(C)-(B)",
+"(B)-(A)-(C)",
+"(C)-(A)-(B)",
+"(C)-(B)-(A)"
+],
+"ans": 3,
+"exp": [
+"(A)가 먼저 오면 W가 같은 말을 연달아 하는 꼴이 된다. (A)는 무엇을 도울지 물은 (B) 뒤에 와야 한다.",
+"(A)가 먼저 오면 W가 같은 말을 연달아 하는 꼴이 된다. (A)는 무엇을 도울지 물은 (B) 뒤에 와야 한다.",
+"도와 달라는 말에 (B) 물론이지, 무엇을 해 줄까 묻고, (A) 상자를 교실로 옮겨 달라고 부탁하고, (C) 문제없다고 수락하는 (B)-(A)-(C) 순서가 자연스럽다.",
+"(C) ‘문제없어’가 맨 앞에 오면 무엇을 해 줄지 듣기도 전에 수락하고, 다시 무엇을 해 줄지 묻는 꼴이 된다.",
+"(C) ‘문제없어’가 맨 앞에 오면 무엇을 해 줄지 듣기도 전에 수락하고, 다시 무엇을 해 줄지 묻는 꼴이 된다."
+],
+"ev": [
+[
+"근거",
+"Can you give me a hand?"
+],
+[
+"근거",
+"What can I do for you?"
+],
+[
+"근거",
+"No problem."
+]
+],
+"kb": [
+[
+"도움 요청하기",
+"Can you give me a hand?",
+"나를 도와줄 수 있니?"
+],
+[
+"도움 제안하기",
+"What can I do for you?",
+"무엇을 해 드릴까요?"
+],
+[
+"부탁하기",
+"Can you + 동사원형 ~?",
+"~해 줄 수 있니?"
+],
+[
+"수락하기",
+"Of course. / No problem.",
+"물론이지. / 문제없어."
+]
+]
+},
+{
+"t": "A",
+"tag": "8과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"A: Would you mind opening the window?",
+"B: ________ It's hot in here."
+],
+"opts": [
+"응, 꺼려져.",
+"창문이 어디에 있니?",
+"미안하지만 못 해.",
+"아니, 전혀 안 꺼려. (열어 줄게.)",
+"너는 무엇을 열 거니?"
+],
+"ans": 4,
+"exp": [
+"거절의 말이라 ‘여기 덥다’는 이유와 맞지 않는다.",
+"위치를 묻는 말이라 어색하다.",
+"거절이라 ‘여기 덥다’는 말과 이어지지 않는다.",
+"Would you mind -ing?는 ‘~하는 것을 꺼리니?’라는 뜻이라 승낙할 때는 No, not at all.(아니, 전혀 안 꺼려)로 답한다. 여기가 덥다는 말도 창문을 여는 데 찬성하는 이유가 된다.",
+"이미 창문이라고 말했으므로 어색하다."
+],
+"ev": [
+[
+"근거",
+"Would you mind"
+],
+[
+"근거",
+"It's hot in here"
+]
+],
+"kb": [
+[
+"부탁하기",
+"Would you mind -ing?",
+"~해 주시겠어요? (승낙: No, not at all.)"
+]
+]
+},
+{
+"t": "C",
+"tag": "8과 · 주제",
+"prompt": "위 담화의 주제로 알맞은 것은?",
+"s": [
+"M: Good afternoon, everyone. This Saturday, there is a \"Clean Beach Day\" at Haeundae Beach. We are going to pick up trash on the beach. We are also going to make art with the trash. Please bring your own water bottle. Your small actions can make a big difference."
+],
+"opts": [
+"해변 청소 행사 안내",
+"해수욕장 이용 규칙",
+"재활용하는 방법 설명",
+"미술 대회 수상자 발표",
+"물병 판매 안내"
+],
+"ans": 1,
+"exp": [
+"‘Clean Beach Day’ 행사의 날짜, 장소, 할 일(쓰레기 줍기, 쓰레기로 작품 만들기), 준비물을 알려 주고 있으므로 주제는 해변 청소 행사 안내이다.",
+"이용 규칙에 관한 내용은 없다.",
+"재활용 방법을 설명하지 않는다.",
+"쓰레기로 작품을 만든다는 말만 있을 뿐 대회 이야기는 없다.",
+"물병은 각자 가져오라는 것이지 판매 안내가 아니다."
+],
+"ev": [
+[
+"근거",
+"Clean Beach Day"
+],
+[
+"근거",
+"pick up trash on the beach"
+]
+],
+"kb": [
+[
+"계획 말하기",
+"be going to + 동사원형",
+"~할 예정이다"
+]
+]
+},
+{
+"t": "C",
+"tag": "8과 · 내용일치",
+"prompt": "위 담화의 내용과 일치하지 않는 것은?",
+"s": [
+"M: Good afternoon, everyone. This Saturday, there is a \"Clean Beach Day\" at Haeundae Beach. We are going to pick up trash on the beach. We are also going to make art with the trash. Please bring your own water bottle. Your small actions can make a big difference."
+],
+"opts": [
+"행사는 이번 주 토요일에 열린다.",
+"해변에서 쓰레기를 주울 예정이다.",
+"쓰레기로 미술 작품을 만들 것이다.",
+"작은 행동이 큰 변화를 만들 수 있다고 말한다.",
+"물병은 행사장에서 나누어 준다."
+],
+"ans": 5,
+"exp": [
+"‘This Saturday’라고 했다.",
+"‘pick up trash on the beach’라고 했다.",
+"‘make art with the trash’라고 했다.",
+"‘Your small actions can make a big difference.’라고 했다.",
+"‘Please bring your own water bottle.’이라고 했으므로 물병은 각자 가져와야 한다. 행사장에서 나누어 준다는 것은 일치하지 않는다."
+],
+"ev": [
+[
+"①",
+"This Saturday"
+],
+[
+"②",
+"pick up trash on the beach"
+],
+[
+"③",
+"make art with the trash"
+],
+[
+"④",
+"Your small actions can make a big difference."
+],
+[
+"⑤",
+"Please bring your own water bottle."
+]
+],
+"kb": [
+[
+"계획 말하기",
+"be going to + 동사원형",
+"~할 예정이다"
+]
+]
+},
+{
+"t": "A",
+"tag": "8과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"A: I'm going to have a green picnic this Sunday.",
+"B: Sounds great! ________",
+"A: I'm going to bring a reusable lunch box."
+],
+"opts": [
+"너는 어디에 갈 거니?",
+"너는 누구와 갈 거니?",
+"너는 언제 돌아올 거니?",
+"너는 무엇을 가져갈 거니?",
+"너는 왜 소풍을 가니?"
+],
+"ans": 4,
+"exp": [
+"장소를 묻는 말이라 ‘도시락통을 가져갈 거야’와 맞지 않는다.",
+"함께 갈 사람을 묻는 말이라 답과 맞지 않는다.",
+"시간을 묻는 말이라 답과 맞지 않는다.",
+"A가 ‘다시 쓸 수 있는 도시락통을 가져갈 거야(I'm going to bring ~)’라고 답하므로 What are you going to bring?(무엇을 가져갈 거니?)이 알맞다.",
+"이유를 묻는 말이라 답과 맞지 않는다."
+],
+"ev": [
+[
+"근거",
+"I'm going to bring a reusable lunch box."
+]
+],
+"kb": [
+[
+"계획 말하기",
+"be going to + 동사원형",
+"~할 예정이다"
+]
+]
+},
+{
+"t": "F",
+"tag": "8과 · 대화흐름",
+"prompt": "다음 대화의 (A)~(E) 중, 주어진 문장이 들어갈 알맞은 곳은?",
+"s": [
+"【주어진 문장】 I'm thinking of having a green birthday party.",
+"G: Hey, Jiho. Can I ask you a favor? (A)",
+"B: Sure. What is it? (B)",
+"G: (C) Can you give me some ideas?",
+"B: Well, you can use glass cups. They are better than plastic ones. (D)",
+"G: That's a good idea. Thanks for the idea. (E)",
+"B: You're welcome. Have a great one!"
+],
+"opts": [
+"(A)",
+"(B)",
+"(C)",
+"(D)",
+"(E)"
+],
+"ans": 3,
+"exp": [
+"(A)는 G의 말 끝이라, 부탁해도 되냐고 묻고 대답도 듣기 전에 사정을 말하는 꼴이 된다.",
+"(B)는 B의 말 끝이라 B가 파티를 한다는 뜻이 되어 흐름이 어긋난다.",
+"B가 ‘뭔데?(What is it?)’라고 묻자 G가 친환경 생일 파티를 할까 생각 중이라고 사정을 말한 뒤 아이디어를 달라고 부탁해야 하므로 (C)가 알맞다.",
+"(D)는 B가 아이디어를 준 뒤라 B의 말로 어색하다.",
+"(E)는 고맙다고 한 뒤라 파티 계획을 다시 말할 이유가 없다."
+],
+"ev": [
+[
+"근거",
+"What is it?"
+],
+[
+"근거",
+"Can you give me some ideas?"
+]
+],
+"kb": [
+[
+"계획 말하기",
+"I'm thinking of + -ing",
+"나는 ~할까 생각 중이야"
+],
+[
+"부탁하기",
+"Can I ask you a favor?",
+"부탁 하나 해도 될까?"
+],
+[
+"부탁하기",
+"Can you + 동사원형 ~?",
+"~해 줄 수 있니?"
+],
+[
+"감사·인사",
+"Thanks for ~. / You're welcome. / Have a great one!",
+"고마워 / 천만에 / 좋은 시간 보내!"
+]
+]
+},
+{
+"t": "C",
+"tag": "8과 · 내용일치",
+"prompt": "위 대화의 밑줄 친 ⓐone이 가리키는 것은?",
+"s": [
+"G: I'm going to have a birthday party next Saturday. Can you come?",
+"B: Sorry, I can't. I'm going to visit my grandma.",
+"G: That's OK.",
+"B: Have a great [[ⓐone]]!"
+],
+"opts": [
+"주말 여행",
+"생일 파티",
+"할머니 댁 방문",
+"생일 선물",
+"토요일 아침"
+],
+"ans": 2,
+"exp": [
+"여행 이야기는 나오지 않는다.",
+"Have a great one!의 one은 앞에서 말한 G의 a birthday party(생일 파티)를 가리킨다. ‘멋진 생일 파티 보내!’라는 뜻이다.",
+"B의 일정이므로 G에게 ‘좋은 ~ 보내’라고 할 대상이 아니다.",
+"선물 이야기는 나오지 않는다.",
+"특정한 아침을 가리키는 말이 없다."
+],
+"ev": [
+[
+"근거",
+"a birthday party"
+]
+],
+"kb": [
+[
+"계획 말하기",
+"be going to + 동사원형",
+"~할 예정이다"
+],
+[
+"부탁하기",
+"Can you + 동사원형 ~?",
+"~해 줄 수 있니?"
+],
+[
+"거절하기",
+"Sorry, I can't.",
+"미안하지만 못 해"
+]
+]
+},
+{
+"t": "A",
+"tag": "8과 · 빈칸추론",
+"prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+"s": [
+"G: You can bring your own cup. Then, you don't need any paper cups.",
+"B: Good point! ________",
+"G: You're welcome."
+],
+"opts": [
+"컵은 어디에 있니?",
+"미안하지만 못 해.",
+"종이컵을 사 줄래?",
+"다음에 다시 만나자.",
+"아이디어 고마워."
+],
+"ans": 5,
+"exp": [
+"위치를 묻는 말에 ‘천만에’는 어색하다.",
+"거절의 말에 ‘천만에’로 답할 수 없다.",
+"종이컵이 필요 없다는 말과 모순되고, ‘천만에’와도 맞지 않는다.",
+"작별 인사에 ‘천만에’는 어색하다.",
+"G가 You're welcome.(천만에)으로 답하므로 빈칸에는 감사 표현 Thanks for the idea.(아이디어 고마워)가 알맞다."
+],
+"ev": [
+[
+"근거",
+"Good point!"
+],
+[
+"근거",
+"You're welcome."
+]
+],
+"kb": [
+[
+"감사에 답하기",
+"You're welcome.",
+"천만에"
+]
+]
+},
+{
+"t": "C",
+"tag": "8과 · 내용일치",
+"prompt": "위 대화의 내용과 일치하지 않는 것은?",
+"s": [
+"W: Hey, Jack. Can you give me a hand?",
+"B: Of course. What can I do for you?",
+"W: Can you put these cans in the recycling bin?",
+"B: Sure. Where is the bin?",
+"W: It's next to the door.",
+"B: OK. Are you going to clean the classroom?",
+"W: Yes. I'm planning to clean it before lunch."
+],
+"opts": [
+"Jack은 여자의 부탁을 거절했다.",
+"여자는 Jack에게 도움을 요청했다.",
+"여자는 캔을 재활용 통에 넣어 달라고 했다.",
+"재활용 통은 문 옆에 있다.",
+"여자는 점심 전에 교실을 청소할 계획이다."
+],
+"ans": 1,
+"exp": [
+"Jack은 ‘Of course.’, ‘Sure.’라고 하며 부탁을 들어주었으므로 ‘거절했다’는 일치하지 않는다.",
+"‘Can you give me a hand?’라고 했다.",
+"‘put these cans in the recycling bin’이라고 했다.",
+"‘It's next to the door.’라고 했다.",
+"‘I'm planning to clean it before lunch.’라고 했다."
+],
+"ev": [
+[
+"①",
+"Of course."
+],
+[
+"②",
+"Can you give me a hand?"
+],
+[
+"③",
+"Can you put these cans in the recycling bin?"
+],
+[
+"④",
+"It's next to the door."
+],
+[
+"⑤",
+"I'm planning to clean it before lunch."
+]
+],
+"kb": [
+[
+"도움 요청하기",
+"Can you give me a hand?",
+"나를 도와줄 수 있니?"
+],
+[
+"도움 제안하기",
+"What can I do for you?",
+"무엇을 해 드릴까요?"
+],
+[
+"수락하기",
+"Of course. / Sure.",
+"물론이지. / 그래."
+],
+[
+"계획 묻기·말하기",
+"Are you going to ~? / I'm planning to ~",
+"~할 거니? / ~할 계획이야"
+]
+]
+}
+];
+
+const TYPE_NAME={A:"빈칸추론",F:"대화흐름",C:"내용일치·주제"};
+const TYPE_SHORT={A:"빈칸추론",F:"대화흐름",C:"내용일치·주제"};
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_ybmkim1_l578dlg_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(G|B|M|W|A):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" · ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · YBM(김은형) 중1 5·7·8과 대화문</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">YBM(김은형) 중1 5·7·8과 대화문 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"5·7·8과 대화문 결과표",text:S.name+" 5·7·8과 대화문 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_YBM김은형_5_5_7_8과대화문_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy){ (q.ev||[]).forEach(function([lab,ph]){ const t=esc(ph); const i=sh.indexOf(t);
+      if(i<0) return;
+      const hint=arguments[0][2];
+      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
+      sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"파란 부분에 틀린 곳이 있어요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${a.sel?"":"disabled"}>최종선택</button>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; a.sel=+b.dataset.k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!a||!a.sel) return;
+    a.done=true; a.ok=(a.sel===QS[i].ans); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_5_7_8과대화문_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_5_7_8과대화문_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
