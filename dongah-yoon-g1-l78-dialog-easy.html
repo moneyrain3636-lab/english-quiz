@@ -90,6 +90,12 @@ mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
 .kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
 .kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
 .kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
 .easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
 .opts{display:flex;flex-direction:column;gap:6px}
 .opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
@@ -1636,11 +1642,6 @@ function card(q){
       const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
       sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
     h+=`<div class="sent">${sh}</div>`;
-    if(a.easy && q.kb && q.kb.length){
-      h+=`<div class="kbox"><div class="kt">📌 사용된 핵심 표현</div>`;
-      q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kr"><span class="kl">${esc(lab)}</span><span class="ke">${esc(ex)}</span><span class="km">${esc(m)}</span></div>`; });
-      h+=`</div>`;
-    }
     if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"파란 부분에 틀린 곳이 있어요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
   }
   h+=`</div><div class="actions noncap">`;
@@ -1659,6 +1660,11 @@ function card(q){
     h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
   });
   h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
   if(done && S.unlocked && a.open){
     h+=`<div class="expbox">
     <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
