@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동아(윤정미) 중2 8과 핵심본문 SET 2 변형문제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>동아(윤정미) 중2 8과 핵심본문 SET 2</h1>
+  <div class="sub">A Butterfly That Changed the Future 변형문제 SET 2 · 10문항<br>주제찾기 · 내용일치 · 어법추론 · 연결어 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 근거 보기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "dongahyoon2_l8_keypassage_set2_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "동아(윤정미) 중2 8과 핵심본문 SET 2 변형 SET 2";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 글의 주제로 가장 적절한 것은?",
+"s": [
+"Inside the time machine, there were two other travelers. Eckels sat down and closed his eyes. He felt the machine moving under his feet. After only a few minutes, the machine stopped.",
+"“We’ve just arrived in the jungle of 60 million years ago,” Travis explained. “Do you see the path over there? You must not leave it at any time. Do not touch anything. You might kill something by accident. A little change here can cause something unthinkable in the future.”",
+"Slowly, everyone got out of the time machine. The jungle was covered in fog. It was very quiet.",
+"“I’m so excited,” said Eckels.",
+"“Be careful. Some of the dinosaurs are hungry,” said Travis. “Just stay calm. I don’t want you to do anything foolish.”",
+"“Don’t worry. I’m not a fool,” said Eckels.",
+"They all began to walk on the path."
+],
+"opts": [
+"how the time machine took the travelers to the past",
+"Eckels’s fear of the hungry dinosaurs in the jungle",
+"a little change in the jungle that caused something unthinkable",
+"why Travis thought Eckels was a fool",
+"what the travelers must do so that the future does not change"
+],
+"ans": 5,
+"exp": [
+"기계로 이동하는 장면은 첫 단락뿐이다.",
+"Eckels는 이 장면에서 겁을 먹은 것이 아니라 신이 나 있다(I’m so excited).",
+"can cause는 ‘일으킬 수 있다’는 경고이다. 실제로 일어난 일이 아니다.",
+"어리석다고 한 적은 없다. 어리석은 행동을 하지 말라고 당부했을 뿐이다.",
+"Travis가 길을 벗어나지 말고, 아무것도 만지지 말고, 침착하라고 당부한다. 그 이유는 여기서의 작은 변화가 미래에 상상할 수 없는 일을 일으킬 수 있기 때문이다. 지시 내용과 그 이유를 함께 묶은 ⑤가 주제이다."
+],
+"ev": [
+[
+"근거",
+"You must not leave it at any time."
+],
+[
+"근거",
+"Do not touch anything."
+],
+[
+"근거",
+"A little change here can cause something unthinkable in the future."
+],
+[
+"근거",
+"Just stay calm."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "주제찾기",
+"prompt": "다음 글의 주제로 가장 적절한 것은?",
+"s": [
+"After some time, Travis whispered, “Look over there. There is a T. rex.”",
+"One hundred meters away, a T. rex slowly appeared.",
+"“It,” whispered Eckels. “It ...”",
+"“Sh!”",
+"“It ... is huge. I’ve never seen such a huge thing. I’m so scared,” said Eckels.",
+"“Sh ... quiet!” Travis said angrily. “You don’t want it to see you.”",
+"“I can’t breathe,” said Eckels. “Get me out of here!”",
+"“Don’t panic, Eckels,” said Travis. “Turn around, and walk quietly back to the machine.”",
+"Eckels turned around and started to run. He was so terrified that he left the path by accident.",
+"“Eckels!” shouted Travis. “Don’t leave the path!”",
+"The T. rex heard Travis and turned its head toward him and the other travelers. There was a moment of silence. Then, it suddenly started to run toward them with a loud roar.",
+"“Run, everybody! Run!” shouted Travis."
+],
+"opts": [
+"the T. rex’s hunt for Eckels after he left the path",
+"how Travis’s loud voice saved all the travelers",
+"Eckels’s excitement at seeing a huge dinosaur",
+"how a scared traveler’s mistake put everyone in danger",
+"why the travelers decided to walk back to the machine quietly"
+],
+"ans": 4,
+"exp": [
+"티라노사우루스는 Travis의 외침을 듣고 일행 모두(them) 쪽으로 달려왔다. Eckels 한 사람을 쫓은 것이 아니다.",
+"Travis의 큰 소리가 오히려 티라노사우루스의 주의를 끌었다.",
+"excited는 앞 장면의 감정이다. 여기서는 scared, terrified이다.",
+"겁에 질린 Eckels가 길을 벗어나고, Travis가 이를 막으려고 소리치자 그 소리를 들은 티라노사우루스가 일행 전체에게 달려온다. 한 사람의 실수가 모두를 위험에 빠뜨린 과정이다.",
+"조용히 걸어서 돌아가라는 지시가 있었지만 Eckels는 달렸고, 마지막에는 모두 도망친다."
+],
+"ev": [
+[
+"근거",
+"I’m so scared"
+],
+[
+"근거",
+"He was so terrified that he left the path by accident."
+],
+[
+"근거",
+"The T. rex heard Travis"
+],
+[
+"근거",
+"it suddenly started to run toward them"
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 글의 내용과 일치하는 것은?",
+"s": [
+"Inside the time machine, there were two other travelers. Eckels sat down and closed his eyes. He felt the machine moving under his feet. After only a few minutes, the machine stopped.",
+"“We’ve just arrived in the jungle of 60 million years ago,” Travis explained. “Do you see the path over there? You must not leave it at any time. Do not touch anything. You might kill something by accident. A little change here can cause something unthinkable in the future.”",
+"Slowly, everyone got out of the time machine. The jungle was covered in fog. It was very quiet.",
+"“I’m so excited,” said Eckels.",
+"“Be careful. Some of the dinosaurs are hungry,” said Travis. “Just stay calm. I don’t want you to do anything foolish.”",
+"“Don’t worry. I’m not a fool,” said Eckels.",
+"They all began to walk on the path."
+],
+"opts": [
+"Travis는 일행이 기계에서 내리기 전에 주의 사항을 알려 주었다.",
+"Eckels는 기계가 멈추기 전에 이미 눈을 뜨고 있었다.",
+"일행이 정글에 도착하기까지 몇 시간이 걸렸다.",
+"Travis는 공룡이 일행을 해칠까 봐 아무것도 만지지 말라고 했다.",
+"Eckels는 Travis의 경고를 듣고 겁을 먹었다."
+],
+"ans": 1,
+"exp": [
+"기계가 멈춘 뒤 Travis가 길, 만지기 등에 대해 설명하고, 그다음에 ‘Slowly, everyone got out of the time machine.’이 나온다. 내리기 전에 주의 사항을 들었다.",
+"눈을 감았다는 내용만 있고 언제 떴는지는 나오지 않는다.",
+"After only a few minutes. 몇 분이다.",
+"만지지 말라는 이유는 실수로 무언가를 죽여 미래가 바뀔 수 있기 때문이다. 공룡이 배고프다는 말은 나중에 따로 나온다.",
+"경고를 들은 뒤 Eckels는 I’m so excited라고 했다."
+],
+"ev": [
+[
+"①",
+"Slowly, everyone got out of the time machine."
+],
+[
+"②",
+"closed his eyes"
+],
+[
+"③",
+"After only a few minutes"
+],
+[
+"④",
+"You might kill something by accident."
+],
+[
+"⑤",
+"I’m so excited"
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 글의 내용과 일치하지 않는 것은?",
+"s": [
+"Inside the time machine, there were two other travelers. Eckels sat down and closed his eyes. He felt the machine moving under his feet. After only a few minutes, the machine stopped.",
+"“We’ve just arrived in the jungle of 60 million years ago,” Travis explained. “Do you see the path over there? You must not leave it at any time. Do not touch anything. You might kill something by accident. A little change here can cause something unthinkable in the future.”",
+"Slowly, everyone got out of the time machine. The jungle was covered in fog. It was very quiet.",
+"“I’m so excited,” said Eckels.",
+"“Be careful. Some of the dinosaurs are hungry,” said Travis. “Just stay calm. I don’t want you to do anything foolish.”",
+"“Don’t worry. I’m not a fool,” said Eckels.",
+"They all began to walk on the path."
+],
+"opts": [
+"Eckels는 발밑으로 기계가 움직이는 것을 느꼈다.",
+"Travis는 사소한 행동도 미래에 영향을 줄 수 있다고 생각했다.",
+"일행은 안개 때문에 길을 찾지 못하고 헤맸다.",
+"Travis는 Eckels가 어리석은 행동을 할까 봐 걱정했다.",
+"일행이 도착한 곳은 6천만 년 전의 정글이었다."
+],
+"ans": 3,
+"exp": [
+"He felt the machine moving under his feet. — 일치",
+"A little change here can cause something unthinkable in the future. — 일치",
+"정글이 안개로 덮여 있었던 것은 맞지만, 마지막 문장에서 They all began to walk on the path.라고 했다. 길을 따라 걷기 시작했으므로 길을 찾지 못했다는 것은 틀리다.",
+"I don’t want you to do anything foolish. — 걱정이 담긴 말. 일치",
+"the jungle of 60 million years ago. — 일치"
+],
+"ev": [
+[
+"①",
+"He felt the machine moving under his feet."
+],
+[
+"②",
+"A little change here can cause something unthinkable in the future."
+],
+[
+"③",
+"They all began to walk on the path."
+],
+[
+"④",
+"I don’t want you to do anything foolish."
+],
+[
+"⑤",
+"the jungle of 60 million years ago"
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 글의 내용과 일치하는 것은?",
+"s": [
+"After some time, Travis whispered, “Look over there. There is a T. rex.”",
+"One hundred meters away, a T. rex slowly appeared.",
+"“It,” whispered Eckels. “It ...”",
+"“Sh!”",
+"“It ... is huge. I’ve never seen such a huge thing. I’m so scared,” said Eckels.",
+"“Sh ... quiet!” Travis said angrily. “You don’t want it to see you.”",
+"“I can’t breathe,” said Eckels. “Get me out of here!”",
+"“Don’t panic, Eckels,” said Travis. “Turn around, and walk quietly back to the machine.”",
+"Eckels turned around and started to run. He was so terrified that he left the path by accident.",
+"“Eckels!” shouted Travis. “Don’t leave the path!”",
+"The T. rex heard Travis and turned its head toward him and the other travelers. There was a moment of silence. Then, it suddenly started to run toward them with a loud roar.",
+"“Run, everybody! Run!” shouted Travis."
+],
+"opts": [
+"Eckels는 티라노사우루스를 보자마자 큰 소리로 외쳤다.",
+"Travis는 Eckels에게 기계까지 뛰어가라고 했다.",
+"티라노사우루스는 Eckels가 길을 벗어나는 소리를 듣고 고개를 돌렸다.",
+"Eckels는 몸을 숨기려고 일부러 길을 벗어났다.",
+"티라노사우루스가 처음 나타났을 때 일행은 아직 들키지 않은 상태였다."
+],
+"ans": 5,
+"exp": [
+"Eckels는 속삭였다(whispered Eckels).",
+"walk quietly back to the machine. 조용히 걸어가라고 했다.",
+"The T. rex heard Travis. 들은 것은 Travis의 외침이다.",
+"by accident. 실수로 벗어났다.",
+"Travis가 You don’t want it to see you.라고 하며 조용히 시킨 것, 그리고 티라노사우루스가 Travis의 외침을 듣고 나서야 일행 쪽으로 고개를 돌린 것을 함께 보면, 처음에는 일행이 아직 발견되지 않았다."
+],
+"ev": [
+[
+"①",
+"whispered Eckels"
+],
+[
+"②",
+"walk quietly back to the machine."
+],
+[
+"③",
+"The T. rex heard Travis"
+],
+[
+"④",
+"by accident"
+],
+[
+"⑤",
+"You don’t want it to see you."
+]
+],
+"kb": []
+},
+{
+"t": "C",
+"tag": "내용일치",
+"prompt": "다음 글의 내용과 일치하지 않는 것은?",
+"s": [
+"After some time, Travis whispered, “Look over there. There is a T. rex.”",
+"One hundred meters away, a T. rex slowly appeared.",
+"“It,” whispered Eckels. “It ...”",
+"“Sh!”",
+"“It ... is huge. I’ve never seen such a huge thing. I’m so scared,” said Eckels.",
+"“Sh ... quiet!” Travis said angrily. “You don’t want it to see you.”",
+"“I can’t breathe,” said Eckels. “Get me out of here!”",
+"“Don’t panic, Eckels,” said Travis. “Turn around, and walk quietly back to the machine.”",
+"Eckels turned around and started to run. He was so terrified that he left the path by accident.",
+"“Eckels!” shouted Travis. “Don’t leave the path!”",
+"The T. rex heard Travis and turned its head toward him and the other travelers. There was a moment of silence. Then, it suddenly started to run toward them with a loud roar.",
+"“Run, everybody! Run!” shouted Travis."
+],
+"opts": [
+"Travis가 Eckels보다 먼저 티라노사우루스를 보았다.",
+"티라노사우루스는 나타나자마자 일행을 향해 달려왔다.",
+"Travis가 Eckels에게 소리친 것이 오히려 티라노사우루스의 주의를 끌었다.",
+"Eckels는 Travis의 지시 가운데 돌아서라는 것만 따랐다.",
+"Eckels는 그렇게 큰 것을 본 적이 없었다."
+],
+"ans": 2,
+"exp": [
+"Travis가 먼저 Look over there.라고 알려 주었다. — 일치",
+"티라노사우루스는 천천히(slowly) 나타났고, 한참 뒤 Travis의 외침을 듣고 고개를 돌렸다. 잠시 정적이 흐른 다음에(Then) 달려왔으므로 ‘나타나자마자’는 틀리다.",
+"Travis의 외침을 듣고 고개를 돌려 달려왔다. — 일치",
+"Turn around, and walk quietly back. 돌아서기는 했지만(turned around) 걷지 않고 달렸다. — 일치",
+"I’ve never seen such a huge thing. — 일치"
+],
+"ev": [
+[
+"①",
+"Look over there. There is a T. rex."
+],
+[
+"②",
+"There was a moment of silence. Then, it suddenly started to run toward them"
+],
+[
+"③",
+"The T. rex heard Travis and turned its head"
+],
+[
+"④",
+"Eckels turned around and started to run."
+],
+[
+"⑤",
+"I’ve never seen such a huge thing."
+]
+],
+"kb": []
+},
+{
+"t": "G",
+"tag": "어법추론",
+"prompt": "다음 글의 밑줄 친 ⓐ~ⓔ 중, 어법상 틀린 것은?",
+"s": [
+"Inside the time machine, there [[ⓐwere]] two other travelers. Eckels sat down and closed his eyes. He felt the machine [[ⓑmoving]] under his feet. After only a few minutes, the machine stopped.",
+"“We’ve just arrived in the jungle of 60 million years ago,” Travis explained. “Do you see the path over there? You must not leave it at any time. Do not touch anything. You might kill something by accident. A little change here can cause something [[ⓒunthinkable]] in the future.”",
+"Slowly, everyone got out of the time machine. The jungle was covered in fog. It was very [[ⓓquietly]].",
+"“I’m so [[ⓔexcited]],” said Eckels.",
+"“Be careful. Some of the dinosaurs are hungry,” said Travis. “Just stay calm. I don’t want you to do anything foolish.”",
+"“Don’t worry. I’m not a fool,” said Eckels.",
+"They all began to walk on the path."
+],
+"opts": [
+"ⓐ",
+"ⓑ",
+"ⓒ",
+"ⓓ",
+"ⓔ"
+],
+"ans": 4,
+"exp": [
+"there + be동사 뒤 실제 주어 two other travelers가 복수 → were. 맞다.",
+"지각동사 felt + 목적어 + 현재분사 moving (동사원형 move도 가능). 맞다.",
+"-thing으로 끝나는 말은 형용사가 뒤에서 꾸민다. something unthinkable. 맞다.",
+"be동사 was 뒤에서 주어 It의 상태를 설명하는 보어 자리이므로 형용사 quiet이 와야 한다. 부사 quietly는 보어가 될 수 없다. 앞 문장 맨 앞의 Slowly에 끌려 부사로 보면 틀린다.",
+"감정을 느끼는 사람(I)이 주어이므로 excited. 맞다."
+],
+"ev": [
+[
+"근거",
+"It was very"
+],
+[
+"?",
+"quietly"
+]
+],
+"kb": []
+},
+{
+"t": "G",
+"tag": "어법추론",
+"prompt": "다음 글의 밑줄 친 ⓐ~ⓔ 중, 어법상 틀린 것은?",
+"s": [
+"After some time, Travis whispered, “Look over there. [[ⓐThere is]] a T. rex.”",
+"One hundred meters away, a T. rex slowly appeared.",
+"“It,” whispered Eckels. “It ...”",
+"“Sh!”",
+"“It ... is huge. I’ve never seen [[ⓑsuch a huge thing]]. I’m so scared,” said Eckels.",
+"“Sh ... quiet!” Travis said angrily. “You don’t want it [[ⓒsee]] you.”",
+"“I can’t breathe,” said Eckels. “Get me out of here!”",
+"“Don’t panic, Eckels,” said Travis. “Turn around, and walk quietly back to the machine.”",
+"Eckels turned around and started to run. He was so [[ⓓterrified]] that he left the path by accident.",
+"“Eckels!” shouted Travis. “Don’t leave the path!”",
+"The T. rex heard Travis and turned [[ⓔits]] head toward him and the other travelers. There was a moment of silence. Then, it suddenly started to run toward them with a loud roar.",
+"“Run, everybody! Run!” shouted Travis."
+],
+"opts": [
+"ⓐ",
+"ⓑ",
+"ⓒ",
+"ⓓ",
+"ⓔ"
+],
+"ans": 3,
+"exp": [
+"뒤에 단수 a T. rex가 오므로 There is. 맞다.",
+"such + a + 형용사 + 명사 어순. 맞다.",
+"want는 목적어 뒤에 to부정사를 쓴다. want it to see you가 되어야 한다. 사역동사(make, let, have)처럼 동사원형을 쓰면 틀린다.",
+"감정을 느끼는 사람(He)이 주어이므로 과거분사 terrified. so ~ that 구문. 맞다.",
+"소유격 its(그것의). it’s(it is)와 헷갈리게 한 함정이다. 맞다."
+],
+"ev": [
+[
+"근거",
+"want it"
+],
+[
+"?",
+"ⓒsee"
+]
+],
+"kb": []
+},
+{
+"t": "A",
+"tag": "연결어",
+"prompt": "다음 글의 빈칸 (A), (B), (C)에 들어갈 말로 가장 적절한 것은?",
+"s": [
+"Inside the time machine, there were two other travelers. Eckels sat down and closed his eyes. He felt the machine moving under his feet. After only a few minutes, the machine stopped.",
+"“We’ve just arrived in the jungle of 60 million years ago,” Travis explained. “Do you see the path over there? You must not leave it (A)________ any time. Do not touch anything. You might kill something (B)________ accident. A little change here can cause something unthinkable in the future.”",
+"Slowly, everyone got out of the time machine. The jungle was covered in fog. It was very quiet.",
+"“I’m so excited,” said Eckels.",
+"“Be careful. Some of the dinosaurs are hungry,” said Travis. “Just stay calm. I don’t want you to do anything foolish.”",
+"“Don’t worry. I’m not a fool,” said Eckels.",
+"They all began to walk (C)________ the path."
+],
+"opts": [
+"(A) in  ·  (B) by  ·  (C) on",
+"(A) at  ·  (B) with  ·  (C) on",
+"(A) on  ·  (B) by  ·  (C) at",
+"(A) at  ·  (B) by  ·  (C) on",
+"(A) at  ·  (B) by  ·  (C) in"
+],
+"ans": 4,
+"exp": [
+"any time 앞에는 at을 쓴다.",
+"with accident라는 표현은 없다. by accident로 외워 둔다.",
+"on any time이라는 표현은 없다. any time 앞에는 at을 쓴다.",
+"(A) ‘어떤 경우에도, 언제라도’ at any time (B) ‘실수로, 우연히’ by accident (C) 길 위를 따라 걷다 walk on the path",
+"in the path는 ‘길을 막고, 길 안에’라는 뜻이 된다. 길을 따라 걷는 것은 on이다."
+],
+"ev": [
+[
+"근거",
+"any time"
+],
+[
+"근거",
+"kill something"
+],
+[
+"근거",
+"walk (C)"
+]
+],
+"kb": []
+},
+{
+"t": "A",
+"tag": "연결어",
+"prompt": "다음 글의 빈칸 (A), (B), (C)에 들어갈 말로 가장 적절한 것은?",
+"s": [
+"After some time, Travis whispered, “Look over there. There is a T. rex.”",
+"One hundred meters (A)________, a T. rex slowly appeared.",
+"“It,” whispered Eckels. “It ...”",
+"“Sh!”",
+"“It ... is huge. I’ve never seen such a huge thing. I’m so scared,” said Eckels.",
+"“Sh ... quiet!” Travis said angrily. “You don’t want it to see you.”",
+"“I can’t breathe,” said Eckels. “Get me out of here!”",
+"“Don’t panic, Eckels,” said Travis. “Turn around, and walk quietly back to the machine.”",
+"Eckels turned around and started to run. He was so terrified (B)________ he left the path by accident.",
+"“Eckels!” shouted Travis. “Don’t leave the path!”",
+"The T. rex heard Travis and turned its head toward him and the other travelers. There was a moment of silence. (C)________, it suddenly started to run toward them with a loud roar.",
+"“Run, everybody! Run!” shouted Travis."
+],
+"opts": [
+"(A) far  ·  (B) that  ·  (C) Then",
+"(A) away  ·  (B) that  ·  (C) Then",
+"(A) away  ·  (B) because  ·  (C) Then",
+"(A) away  ·  (B) that  ·  (C) Therefore",
+"(A) away  ·  (B) that  ·  (C) Instead"
+],
+"ans": 2,
+"exp": [
+"far는 숫자로 된 거리 뒤에 쓰지 않는다. 100 meters far는 틀린 표현이다.",
+"(A) 거리 + away. One hundred meters away(100미터 떨어진 곳에서) (B) so + 형용사 + that. 너무 겁이 나서 길을 벗어났다 (C) 고개를 돌리고, 잠시 정적이 흐르고, ‘그다음에’ 달려왔다. 시간 순서이므로 Then",
+"so와 짝을 이루는 것은 that이다.",
+"정적이 흐른 것이 달려온 이유는 아니다. Therefore는 쓸 수 없다.",
+"Instead는 앞의 일 대신 다른 일이 일어날 때 쓴다. 고개를 돌린 다음 이어서 달려온 것이다."
+],
+"ev": [
+[
+"근거",
+"One hundred meters"
+],
+[
+"근거",
+"so terrified"
+],
+[
+"근거",
+"There was a moment of silence."
+]
+],
+"kb": []
+}
+];
+
+const TYPE_NAME={C:"주제찾기·내용일치",G:"어법추론",A:"연결어 (빈칸)"};
+const TYPE_SHORT={C:"주제·내용일치",G:"어법",A:"빈칸"};
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_dyoon2_l8kp_set2_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(G|B|M|W|A):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" · ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 동아(윤정미) 중2 8과 핵심본문 SET 2</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">동아(윤정미) 중2 8과 핵심본문 SET 2 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"8과 핵심본문 SET 2 결과표",text:S.name+" 8과 핵심본문 SET 2 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_동아윤정미_중2_8과핵심본문SET2_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy){ (q.ev||[]).forEach(function([lab,ph]){ const t=esc(ph); const i=sh.indexOf(t);
+      if(i<0) return;
+      const hint=arguments[0][2];
+      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
+      sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"물결 밑줄과 ? 표시가 있는 곳을 의심해 보세요. 파란 단어는 힌트예요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${a.sel?"":"disabled"}>최종선택</button>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; a.sel=+b.dataset.k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!a||!a.sel) return;
+    a.done=true; a.ok=(a.sel===QS[i].ans); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_중2_8과핵심본문SET2_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_중2_8과핵심본문SET2_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
