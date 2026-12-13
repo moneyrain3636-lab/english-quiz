@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>동아(윤정미) 2학년 7·8과 영영풀이 · 다의어</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style>
+:root {
+    --primary: #5c73e7; --primary-dark: #4a5fc1; --secondary: #eef1ff;
+    --success: #c8f7c5; --error: #ffc9c9; --bg: #f4f6fb; --card-bg: #ffffff;
+}
+body { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif; background: var(--bg); margin: 0; color: #333; }
+.screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+.card { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 100%; max-width: 580px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center; position: relative; }
+button { padding: 10px 16px; margin: 4px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: all 0.2s; font-family: inherit; }
+.primary { background: var(--primary); color: #fff; }
+.secondary { background: #e5e7eb; color: #4b5563; }
+.progress-wrap { background: #e5e7eb; border-radius: 10px; height: 12px; margin: 15px 0; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 15px 0; }
+.stat-box { padding: 12px 8px; border-radius: 12px; text-align: center; }
+.stat-value { font-size: 1.2rem; font-weight: bold; margin-top: 4px; }
+.fade-in { animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+#hintArea { margin-top: 12px; color: #374151; font-size: 0.92rem; background: #f0f4ff; border-radius: 10px; padding: 10px 14px; border: 1px dashed var(--primary); display: none; text-align: left; line-height: 1.6; }
+#pHintArea { margin-top: 12px; color: #374151; font-size: 0.92rem; background: #f0f4ff; border-radius: 10px; padding: 10px 14px; border: 1px dashed var(--primary); text-align: left; line-height: 1.6; }
+.exit-btn { position: absolute; bottom: 10px; right: 10px; width: 30px; height: 30px; background: #f1f5f9; color: #94a3b8; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; cursor: pointer; border: 1px solid #e2e8f0; margin: 0; padding: 0; }
+.exit-btn:hover { background: #ef4444; color: white; }
+.lesson-btn { display: block; width: 100%; padding: 18px 10px; margin: 10px 0; font-size: 1.05rem; background: var(--secondary); color: #374151; border-radius: 12px; }
+.lesson-btn:hover { background: #d4d9f7; }
+.lesson-btn small { display: block; font-weight: 500; color: #6b7280; margin-top: 4px; font-size: 0.8rem; }
+.name-input { width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1.1rem; text-align: center; margin: 12px 0; outline: none; transition: border-color 0.2s; box-sizing: border-box; font-family: inherit; }
+.name-input:focus { border-color: var(--primary); }
+
+/* ===== 영영풀이: 단계별 등장 블록 ===== */
+.stack { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 10px; text-align: left; }
+.blk { border-radius: 12px; padding: 14px 16px; border: 2px solid transparent; transition: font-size .35s ease, padding .35s ease, background .35s ease, color .35s ease, border-color .35s ease; line-height: 1.5; }
+.blk .lbl { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; margin-bottom: 4px; opacity: .75; }
+.blk.hide { display: none; }
+.blk.show { animation: fadeIn .4s; }
+.blk.big { font-size: 1.3rem; font-weight: 700; }
+.blk.big.def  { background: #eaf7ef; border-color: #86d6a4; color: #14532d; }
+.blk.big.trn  { background: #fff6e2; border-color: #f3c76b; color: #78350f; }
+.blk.big.mean { background: #fdecef; border-color: #f4a3b3; color: #881337; }
+.blk.big.word { background: #e8f0ff; border-color: var(--primary); color: #1e3a8a; font-size: 2.1rem; text-align: center; letter-spacing: .02em; }
+.blk.small { font-weight: 500; background: #f8fafc; color: #94a3b8; border-color: #eef2f7; }
+.blk.small .lbl { display: inline; margin: 0 6px 0 0; font-size: 0.65rem; }
+.blk.small.d1 { font-size: 1.05rem; padding: 10px 14px; color: #64748b; }
+.blk.small.d2 { font-size: 0.9rem; padding: 8px 12px; color: #7c8ba1; }
+.blk.small.d3 { font-size: 0.78rem; padding: 6px 12px; color: #94a3b8; }
+.pos { color: #64748b; font-size: 0.8em; font-weight: 600; margin-right: 6px; }
+.blk.small .pos { color: #94a3b8; }
+.blk.big.word .pos { display: none; }
+.section-title { font-size: 0.8rem; font-weight: 700; color: #9ca3af; letter-spacing: 0.05em; margin: 16px 0 8px; text-align: left; }
+
+/* ===== 다의어 퀴즈 ===== */
+.word-chip { display: inline-block; background: #e8f0ff; color: #1e3a8a; border: 2px solid var(--primary); border-radius: 9999px; padding: 4px 16px; font-weight: 800; font-size: 1.05rem; margin: 6px 0 4px; letter-spacing: .02em; }
+.word-sub { font-size: 0.78rem; color: #94a3b8; margin-bottom: 8px; }
+.sentence { text-align: left; background: #fff6e2; border: 2px solid #f3c76b; color: #78350f; border-radius: 12px; padding: 16px 18px; font-size: 1.22rem; font-weight: 600; line-height: 1.7; margin: 8px 0 14px; }
+.sentence .hl { background: #fde68a; color: #7c2d12; padding: 0 4px; border-radius: 5px; font-weight: 800; }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; text-align: left; background: #f8fafc; border: 2px solid #e5e7eb; color: #334155; padding: 13px 14px; margin: 6px 0; border-radius: 12px; font-size: 1.02rem; font-weight: 600; }
+.opt .num { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; justify-content: center; align-items: center; flex-shrink: 0; font-weight: 800; font-size: 0.95rem; }
+.opt .pos { color: #64748b; font-size: 0.8em; font-weight: 700; margin-right: 6px; }
+.opt:hover:not(:disabled) { border-color: var(--primary); background: var(--secondary); }
+.opt:disabled { cursor: default; }
+.opt.correct { background: #dcfce7; border-color: #4ade80; color: #14532d; }
+.opt.correct .num { background: #16a34a; }
+.opt.correct .pos { color: #166534; }
+.opt.wrong { background: #fee2e2; border-color: #f87171; color: #7f1d1d; }
+.opt.wrong .num { background: #dc2626; }
+.opt.wrong .pos { color: #991b1b; }
+.opt.elim { opacity: .35; text-decoration: line-through; }
+.fb { border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 1.05rem; margin: 10px 0 6px; }
+.fb.ok { background: #dcfce7; color: #166534; }
+.fb.ng { background: #fee2e2; color: #991b1b; }
+.fb small { display: block; font-weight: 500; font-size: 0.8rem; margin-top: 2px; }
+.ko { text-align: left; background: #eaf7ef; border: 2px solid #86d6a4; color: #14532d; border-radius: 12px; padding: 12px 16px; font-size: 1.05rem; font-weight: 600; line-height: 1.6; animation: fadeIn .4s; }
+.ko .lbl { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; margin-bottom: 4px; opacity: .75; }
+.kbd { font-size: 0.72rem; color: #9ca3af; margin-top: 8px; }
+.w-sent { font-size: 0.78rem; color: #64748b; line-height: 1.5; }
+.w-sent .hl { background: #fde68a; color: #7c2d12; padding: 0 3px; border-radius: 4px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   [영영풀이] 데이터: [단어, 품사, 뜻, 영영풀이, 한글 번역]
+   ===================================================================== */
+const LESSONS = {
+  "7과": [
+    ["altar","n.","제단","a type of table used in ceremonies","의식(기념식)에서 사용되는 탁자의 한 종류"],
+    ["burn","v.","태우다","to destroy, damage, injure or kill somebody or something by fire","불로 누군가나 무언가를 파괴하거나, 손상시키거나, 다치게 하거나, 죽이다"],
+    ["celebrate","v.","축하하다, 기념하다","to show that a day or an event is important by doing something special","특별한 무언가를 함으로써 어떤 날이나 행사가 중요하다는 것을 보여주다"],
+    ["costume","n.","의상, 복장","the clothes worn by actors in a play or film, or worn by somebody to make them look like somebody or something else","연극이나 영화에서 배우들이 입는 옷, 또는 다른 누군가나 무언가처럼 보이려고 입는 옷"],
+    ["decorate","v.","장식하다, 꾸미다","to make something look more attractive by putting things on it","무언가 위에 물건들을 올려 더 매력적으로 보이게 만들다"],
+    ["fireworks","n.","불꽃놀이","the pattern of colorful explosions in the air planned as a show","공연으로 계획된, 하늘에서 터지는 다채로운 폭발의 무늬"],
+    ["giant","a.","거대한","very large","매우 큰"],
+    ["matter","v.","중요하다","to be important","중요하다"],
+    ["parade","n.","퍼레이드, 행진","a line of people or vehicles moving together through a public place in order to celebrate an important day or event","중요한 날이나 행사를 기념하기 위해 공공장소를 함께 지나가는 사람들이나 차량의 행렬"],
+    ["participate","v.","참여하다","to take part in or become involved in an activity","어떤 활동에 참가하거나 관여하게 되다"],
+    ["pole","n.","기둥, 막대기","a long, thin stick of wood or metal that is often used to support something","무언가를 지탱하는 데 자주 쓰이는 길고 가는 나무나 금속 막대"],
+    ["possible","a.","가능한","able to be done or achieved","행해지거나 달성될 수 있는"],
+    ["puzzle","n.","퍼즐","a game or problem that you have to think about carefully to solve","풀기 위해 신중하게 생각해야 하는 게임이나 문제"],
+    ["recipe","n.","요리법","directions for cooking food","음식을 요리하는 방법(지시 사항)"],
+    ["reindeer","n.","순록","a type of deer that lives in the northern parts of Europe, Asia, and North America","유럽, 아시아, 북아메리카의 북부 지역에 사는 사슴의 한 종류"],
+    ["skeleton","n.","해골","the structure of bones that support the body of a person or an animal","사람이나 동물의 몸을 지탱하는 뼈의 구조"],
+    ["statue","n.","조각상","a large art object of a person or an animal that is made from a hard material like stone or metal","돌이나 금속 같은 단단한 재료로 만든 사람이나 동물의 큰 예술 작품"],
+    ["symbolize","v.","상징하다","to represent something","무언가를 나타내다"],
+    ["take place","","개최되다, 열리다","to happen","일어나다, 발생하다"]
+  ],
+  "8과": [
+    ["appear","v.","나타나다","to start to be seen","보이기 시작하다"],
+    ["at any time","","아무때나, 언제라도","at a time that is not fixed","정해지지 않은 시간에"],
+    ["be covered in","","~로 덮이다","to have a layer of something on top","위에 무언가의 층이 덮여 있다"],
+    ["breathe","v.","숨을 쉬다, 호흡하다","to take air into your body and let it out again","공기를 몸속으로 들이마셨다가 다시 내보내다"],
+    ["by accident","","우연히","in a way that is not planned","계획되지 않은 방식으로"],
+    ["cause","v.","일으키다, …의 원인이 되다","to make something happen","무언가가 일어나게 만들다"],
+    ["confused","a.","혼란스러워하는","unable to think clearly or to understand something","명확하게 생각하거나 무언가를 이해할 수 없는"],
+    ["dinosaur","n.","공룡","a very big type of animal that lived on Earth millions of years ago","수백만 년 전 지구에 살았던 매우 큰 동물의 한 종류"],
+    ["except","prep.","…을 제외하고는","not including","포함하지 않고"],
+    ["fog","n.","안개","cloudy air near the ground that is difficult to see through","앞을 보기 어려운, 지면 가까이의 뿌연 공기"],
+    ["foolish","a.","어리석은","silly or not showing good sense","바보 같거나 좋은 판단력을 보여주지 않는"],
+    ["founder","n.","설립자, 창립자","a person who starts an organization, institution, etc.","조직, 기관 등을 처음 세우는 사람"],
+    ["instruction","n.","지시","something that somebody tells you to do","누군가가 당신에게 하라고 말하는 것"],
+    ["jungle","n.","정글, 밀림(지대)","an area of tropical forest where trees and plants grow very thickly","나무와 식물이 매우 빽빽하게 자라는 열대 숲 지역"],
+    ["million","n.","100만","the number 1,000,000","숫자 1,000,000"],
+    ["mud","n.","진흙","wet earth that is soft and sticky","부드럽고 끈적끈적한 젖은 흙"],
+    ["panic","v.","겁에 질려 어쩔 줄 모르다","to suddenly feel so frightened and worried","갑자기 매우 겁이 나고 걱정이 되다"],
+    ["path","n.","길","a narrow road for people or animals to walk on","사람이나 동물이 걸어 다니는 좁은 길"],
+    ["present","n.","현재, 지금","the period of time that is happening now","지금 일어나고 있는 시간(기간)"],
+    ["president","n.","대통령","the official leader of a country that does not have a king or queen","왕이나 여왕이 없는 나라의 공식적인 지도자"],
+    ["put ~ in danger","","~을 위험에 빠뜨리다","to put something or someone in a situation where something bad or harmful could happen","무언가나 누군가를 나쁘거나 해로운 일이 일어날 수 있는 상황에 놓다"],
+    ["roar","n.","포효","a loud, deep sound","크고 굵은 소리"],
+    ["scared","a.","무서워하는, 겁먹은","feeling afraid or worried","두렵거나 걱정스러운 기분이 드는"],
+    ["shocked","a.","충격을 받은","feeling very upset or surprised","매우 속상하거나 놀란 기분이 드는"],
+    ["silence","n.","침묵","the state of not speaking or making noise","말하지 않거나 소리를 내지 않는 상태"],
+    ["stare","v.","빤히 쳐다보다, 응시하다","to look directly at someone or something for a long time","누군가나 무언가를 오랫동안 똑바로 바라보다"],
+    ["suddenly","adv.","갑자기","very quickly and unexpectedly","매우 빠르고 예상치 못하게"],
+    ["terrified","a.","무서워하는, 겁이 난","very frightened","매우 겁에 질린"],
+    ["toward","prep.","…을 향하여","in the direction of someone or something","누군가나 무언가가 있는 방향으로"],
+    ["unthinkable","a.","상상도 할 수 없는","impossible to imagine or accept","상상하거나 받아들이는 것이 불가능한"],
+    ["whisper","v.","속삭이다","to speak very quietly so that only the person close to you can hear you","가까이 있는 사람만 들을 수 있도록 매우 조용히 말하다"]
+  ]
+};
+LESSONS["7·8과 전체"] = LESSONS["7과"].concat(LESSONS["8과"]);
+
+/* =====================================================================
+   [다의어] 데이터: [단어, [[품사, 뜻, 영어 예문([[ ]]로 다의어 표시), 한글 해석], ...]]  — 뜻 번호 = 배열 순서
+   ===================================================================== */
+const PW7 = [
+  ["matter", [
+    ["v.","중요하다","It doesn't [[matter]] what other people think about your dream.","다른 사람들이 네 꿈에 대해 어떻게 생각하는지는 중요하지 않다."],
+    ["n.","문제, 일","We need to talk about this [[matter]] with our teacher.","우리는 이 문제에 대해 선생님과 이야기해야 한다."],
+    ["n.","물질","Solids, liquids, and gases are three states of [[matter]].","고체, 액체, 기체는 물질의 세 가지 상태이다."]
+  ]],
+  ["last", [
+    ["v.","지속되다, 계속되다","The festival [[lasts]] for about a month every summer.","그 축제는 매년 여름 약 한 달 동안 계속된다."],
+    ["a.","마지막의","We missed the [[last]] bus, so we had to walk home.","우리는 마지막 버스를 놓쳐서 집까지 걸어가야 했다."],
+    ["a.","지난","I visited my uncle in Busan [[last]] weekend.","나는 지난 주말에 부산에 계신 삼촌을 방문했다."]
+  ]],
+  ["shape", [
+    ["v.","~을 (어떤) 모양으로 만들다","The artists [[shaped]] the snow into a giant dragon.","예술가들은 눈을 거대한 용 모양으로 만들었다."],
+    ["n.","모양, 형태","The cookies came out in the [[shape]] of a star.","쿠키들이 별 모양으로 구워져 나왔다."]
+  ]],
+  ["pile", [
+    ["n.","더미","There was a huge [[pile]] of snow in front of the gate.","대문 앞에 거대한 눈 더미가 있었다."],
+    ["v.","~을 쌓다","Mina [[piled]] the books on her desk before cleaning the room.","미나는 방을 청소하기 전에 책상 위에 책들을 쌓았다."]
+  ]],
+  ["sail", [
+    ["n.","돛","A boat with red [[sails]] slowly moved along the river.","빨간 돛을 단 배 한 척이 강을 따라 천천히 움직였다."],
+    ["v.","항해하다","The ship [[sailed]] across the sea for ten days.","그 배는 열흘 동안 바다를 가로질러 항해했다."]
+  ]],
+  ["fly", [
+    ["v.","날다","We watched the birds [[fly]] over the lake.","우리는 새들이 호수 위를 나는 것을 지켜보았다."],
+    ["v.","비행기를 타고 가다","My family will [[fly]] to Jeju Island next week.","우리 가족은 다음 주에 비행기를 타고 제주도에 갈 것이다."],
+    ["n.","파리","A [[fly]] landed on my sandwich during the picnic.","소풍 중에 파리 한 마리가 내 샌드위치에 앉았다."]
+  ]],
+  ["pole", [
+    ["n.","기둥, 막대기","The workers put a flag on top of the tall [[pole]].","일꾼들은 높은 기둥 꼭대기에 깃발을 달았다."],
+    ["n.","(지구의) 극","Polar bears live near the North [[Pole]].","북극곰은 북극 근처에 산다."]
+  ]],
+  ["puzzle", [
+    ["n.","퍼즐","It took me two hours to finish the 500-piece [[puzzle]].","500조각짜리 퍼즐을 완성하는 데 두 시간이 걸렸다."],
+    ["v.","~을 어리둥절하게 하다","The strange letter [[puzzled]] everyone in the class.","그 이상한 편지는 반 아이들 모두를 어리둥절하게 했다."]
+  ]],
+  ["burn", [
+    ["v.","~을 태우다","People [[burn]] wood to stay warm on cold nights.","사람들은 추운 밤에 따뜻하게 지내려고 나무를 태운다."],
+    ["v.","데다, 화상을 입다","Be careful not to [[burn]] your hand on the hot pan.","뜨거운 팬에 손을 데지 않도록 조심해라."],
+    ["v.","(불이) 타오르다","The candles [[burned]] brightly on the birthday cake.","생일 케이크 위에서 촛불이 밝게 타올랐다."]
+  ]],
+  ["throw", [
+    ["v.","~을 던지다","People [[throw]] colorful powder at each other during the festival.","축제 기간 동안 사람들은 서로에게 형형색색의 가루를 던진다."],
+    ["v.","(파티를) 열다","We're going to [[throw]] a surprise party for Jiho on Friday.","우리는 금요일에 지호를 위해 깜짝 파티를 열 것이다."]
+  ]],
+  ["dark", [
+    ["a.","어두운","The night sky doesn't get completely [[dark]] in summer there.","그곳에서는 여름에 밤하늘이 완전히 어두워지지 않는다."],
+    ["a.","(색이) 짙은","He was wearing a [[dark]] blue coat and a white scarf.","그는 짙은 파란색 코트와 흰 목도리를 하고 있었다."]
+  ]],
+  ["chase", [
+    ["v.","~을 뒤쫓다","The children laughed as they [[chased]] each other in the park.","아이들은 공원에서 서로를 뒤쫓으며 웃었다."],
+    ["n.","추격","The movie ends with an exciting car [[chase]].","그 영화는 흥미진진한 자동차 추격 장면으로 끝난다."]
+  ]],
+  ["ride", [
+    ["n.","(탈것을) 타기","The dog sled [[ride]] was the best part of our trip.","개썰매 타기는 우리 여행의 최고의 순간이었다."],
+    ["v.","(탈것을) 타다","My sister [[rides]] her bike to school every day.","내 여동생은 매일 자전거를 타고 학교에 간다."]
+  ]],
+  ["place", [
+    ["n.","장소","This park is a great [[place]] for a picnic.","이 공원은 소풍하기에 아주 좋은 장소이다."],
+    ["v.","~을 놓다, 두다","She [[placed]] the vase in the middle of the table.","그녀는 꽃병을 탁자 한가운데에 놓았다."],
+    ["n.","(경기 등의) 등위, 순위","Our team won first [[place]] in the snow design contest.","우리 팀은 눈 디자인 대회에서 1등을 차지했다."]
+  ]]
+];
+
+const PW8 = [
+  ["present", [
+    ["n.","현재","When they returned to the [[present]], everything looked different.","그들이 현재로 돌아왔을 때 모든 것이 달라 보였다."],
+    ["n.","선물","I got a nice watch as a birthday [[present]].","나는 생일 선물로 멋진 시계를 받았다."],
+    ["a.","참석한","Only ten students were [[present]] at the meeting this morning.","오늘 아침 회의에는 학생 열 명만 참석해 있었다."]
+  ]],
+  ["cause", [
+    ["v.","~을 일으키다, ~의 원인이 되다","Heavy rain [[caused]] a lot of damage to the village.","폭우는 그 마을에 많은 피해를 일으켰다."],
+    ["n.","원인","Nobody knows the [[cause]] of the fire yet.","아직 아무도 그 화재의 원인을 모른다."]
+  ]],
+  ["roar", [
+    ["n.","포효, 으르렁거리는 소리","We heard the loud [[roar]] of a lion in the distance.","우리는 멀리서 사자의 커다란 포효 소리를 들었다."],
+    ["v.","으르렁거리다, 포효하다","The dinosaur [[roared]] and moved toward the hunters.","공룡은 포효하며 사냥꾼들을 향해 움직였다."]
+  ]],
+  ["whisper", [
+    ["v.","속삭이다","She [[whispered]] the answer into my ear.","그녀는 내 귀에 정답을 속삭였다."],
+    ["n.","속삭임","He spoke in a [[whisper]] so the baby wouldn't wake up.","그는 아기가 깨지 않도록 속삭이듯 말했다."]
+  ]],
+  ["panic", [
+    ["v.","겁에 질려 어쩔 줄 모르다","Don't [[panic]]. Just stay calm and follow the guide.","겁먹지 마. 그냥 침착하게 안내원을 따라가."],
+    ["n.","극심한 공포, 공황","People ran out of the building in [[panic]].","사람들은 공포에 질려 건물 밖으로 뛰쳐나왔다."]
+  ]],
+  ["path", [
+    ["n.","(좁은) 길","Stay on the [[path]] and don't touch anything.","길 위에 머물고 아무것도 만지지 마라."],
+    ["n.","(움직이는) 경로, 진로","The storm changed its [[path]] and moved toward the coast.","태풍은 진로를 바꿔 해안 쪽으로 이동했다."]
+  ]],
+  ["step", [
+    ["v.","발을 내딛다, 걸음을 옮기다","Eckels [[stepped]] off the path by accident.","Eckels는 실수로 길 밖으로 발을 내디뎠다."],
+    ["n.","걸음","The baby took her first [[steps]] yesterday.","그 아기는 어제 첫걸음을 뗐다."],
+    ["n.","단계","The first [[step]] is to read the directions carefully.","첫 번째 단계는 설명을 주의 깊게 읽는 것이다."]
+  ]],
+  ["sign", [
+    ["n.","표지판, 간판","The [[sign]] on the wall had strange spelling.","벽에 있는 표지판의 철자가 이상했다."],
+    ["v.","~에 서명하다","Please [[sign]] your name at the bottom of the paper.","종이 맨 아래에 이름을 서명해 주세요."],
+    ["n.","징후, 조짐","Dark clouds are a [[sign]] of rain.","먹구름은 비가 올 징조이다."]
+  ]],
+  ["leave", [
+    ["v.","떠나다, 출발하다","The time machine will [[leave]] in five minutes.","타임머신은 5분 후에 출발할 것이다."],
+    ["v.","~을 두고 오다, 남기다","I [[left]] my umbrella on the bus this morning.","나는 오늘 아침 버스에 우산을 두고 내렸다."]
+  ]],
+  ["shoot", [
+    ["v.","(총 등을) 쏘다","The hunters were told to [[shoot]] only the marked dinosaur.","사냥꾼들은 표시된 공룡만 쏘라는 말을 들었다."],
+    ["v.","(영화·사진을) 촬영하다","They will [[shoot]] the new movie in Jeju next month.","그들은 다음 달 제주에서 새 영화를 촬영할 것이다."],
+    ["v.","(공을) 차다, 슛하다","He [[shot]] the ball, but it hit the goalpost.","그는 공을 찼지만 골대에 맞았다."]
+  ]],
+  ["safe", [
+    ["a.","안전한","You will be [[safe]] if you follow the rules.","규칙을 따르면 너는 안전할 것이다."],
+    ["n.","금고","The money was kept in a [[safe]] in his office.","그 돈은 그의 사무실 금고 안에 보관되어 있었다."]
+  ]],
+  ["fog", [
+    ["n.","안개","Thick [[fog]] covered the jungle in the early morning.","이른 아침 짙은 안개가 정글을 뒤덮었다."],
+    ["v.","(김이) 서리다, 흐려지다","My glasses [[fogged]] up when I walked into the warm room.","따뜻한 방에 들어가자 내 안경에 김이 서렸다."]
+  ]],
+  ["cover", [
+    ["v.","~을 덮다","Snow [[covered]] the whole mountain overnight.","밤사이 눈이 산 전체를 덮었다."],
+    ["v.","(주제를) 다루다","This chapter [[covers]] the history of dinosaurs.","이 장은 공룡의 역사를 다룬다."],
+    ["n.","(책의) 표지","I like the picture on the [[cover]] of this book.","나는 이 책 표지에 있는 그림이 마음에 든다."]
+  ]]
+];
+const PLESSONS = { "7과": PW7, "8과": PW8 };
+const PLESSON_NAMES = ["7과", "8과", "7·8과 전체"];
+
+/* ===================================================================== */
+const KEY_PREFIX = 'wrongNote_yy_dongA_yoon_2_L78_';          // 영영풀이 오답노트
+const P_PREFIX = 'wrongNote_polysemy_dongA_yoon_2_L78_';       // 다의어 오답노트
+const NAME_KEY = 'dongA_yoon_2_L78_lastName';
+let STUDENT_NAME = '';
+let WRONG_KEY = KEY_PREFIX;
+let P_WRONG_KEY = P_PREFIX;
+
+let state = {
+    screen: 'nameInput',   // nameInput, home | 영영풀이: group, quiz, result, wrong | 다의어: pgroup, pquiz, presult, pwrong
+    currentLesson: null,
+    questions: [],
+    index: 0,
+    stage: 0,        // 0: 영영풀이, 1: +한글번역, 2: +뜻, 3: +단어
+    done: 0,         // 단어까지 끝까지 본 문항 수
+    skip: 0,
+    savedCount: 0,   // 이번 학습에서 오답노트에 저장한 수
+    visited: {},
+    wrongNote: []
+};
+
+// 다의어 퀴즈 상태
+let P = {
+    lesson: '',
+    questions: [],
+    index: 0,
+    answers: {},      // index -> 고른 번호(0부터)
+    hints: {},        // index -> 힌트로 지운 오답 번호
+    hintShown: {},    // index -> 힌트 표시 여부
+    savedCount: 0,
+    opt: { ordered: false, triple: false },
+    wrongNote: []
+};
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hlHtml = s => esc(s).replace(/\[\[(.*?)\]\]/g, '<span class="hl">$1</span>');
+const hlPlain = s => esc(s).replace(/\[\[(.*?)\]\]/g, '<b style="color:#c2410c">$1</b>');
+const pcur = () => P.questions[P.index];
+
+function submitName() {
+    const val = document.getElementById('nameField')?.value?.trim();
+    if (!val) { alert('이름을 입력해주세요!'); return; }
+    STUDENT_NAME = val;
+    try { localStorage.setItem(NAME_KEY, STUDENT_NAME); } catch (e) {}
+    WRONG_KEY = KEY_PREFIX + STUDENT_NAME;
+    P_WRONG_KEY = P_PREFIX + STUDENT_NAME;
+    try { state.wrongNote = JSON.parse(localStorage.getItem(WRONG_KEY) || '[]'); } catch (e) { state.wrongNote = []; }
+    try { P.wrongNote = JSON.parse(localStorage.getItem(P_WRONG_KEY) || '[]'); } catch (e) { P.wrongNote = []; }
+    state.screen = 'home';
+    render();
+}
+
+function persistWrong() {
+    try { localStorage.setItem(WRONG_KEY, JSON.stringify(state.wrongNote)); } catch (e) {}
+}
+function persistPWrong() {
+    try { localStorage.setItem(P_WRONG_KEY, JSON.stringify(P.wrongNote)); } catch (e) {}
+}
+
+function render(noAnim) {
+    app.innerHTML = '';
+    const div = document.createElement('div');
+    div.className = 'screen' + (noAnim ? '' : ' fade-in');
+
+    if (state.screen === 'nameInput') {
+        let last = '';
+        try { last = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+        div.innerHTML = `<div class='card'>
+            <h1 style="color:var(--primary);margin-bottom:6px">📚 영어 마스터</h1>
+            <p style="color:#666;margin-top:0;margin-bottom:18px">동아(윤정미) 2학년 · 7과 · 8과</p>
+            <p style="color:#374151;font-size:0.95rem;margin-bottom:4px">학생 이름을 입력하세요</p>
+            <p style="color:#9ca3af;font-size:0.82rem;margin-bottom:14px">오답노트가 이름별로 저장됩니다</p>
+            <input id="nameField" class="name-input" type="text" placeholder="이름 입력" maxlength="20" value="${esc(last)}"
+              onkeydown="if(event.key==='Enter') submitName()" autofocus />
+            <button class='primary' style="width:100%;padding:14px;margin-top:8px;font-size:1rem" onclick="submitName()">
+              시작하기 🚀
+            </button>
+        </div>`;
+
+    } else if (state.screen === 'home') {
+        div.innerHTML = `<div class='card'>
+            <h1 style="color:var(--primary);margin-bottom:6px">📚 영어 마스터</h1>
+            <p style="color:#666;margin-top:0">동아(윤정미) 2학년 · 7과 · 8과</p>
+            <p style="color:#94a3b8;font-size:0.82rem;margin-top:4px">👤 ${esc(STUDENT_NAME)} 학생</p>
+            <div style="margin-top:24px">
+                <button class="lesson-btn" onclick="goGroup()">📖 영영풀이 플래시<small>영영풀이 → 한글 번역 → 뜻 → 단어</small></button>
+                <button class="lesson-btn" onclick="goPGroup()">🔀 다의어 퀴즈<small>예문을 보고 쓰인 뜻의 번호 고르기</small></button>
+                <div style="display:flex;gap:8px;margin-top:6px">
+                    <button class='secondary' style="flex:1;margin:0" onclick="goWrong()">영영풀이 오답노트 (${state.wrongNote.length})</button>
+                    <button class='secondary' style="flex:1;margin:0" onclick="goPWrong()">다의어 오답노트 (${P.wrongNote.length})</button>
+                </div>
+                <button class='secondary' style="width:80%;margin-top:14px;font-size:0.85rem;color:#94a3b8" onclick="state.screen='nameInput';render()">👤 이름 변경</button>
+            </div></div>`;
+
+    } else if (state.screen === 'group') {
+        let html = `<div class='card'><h2>📖 영영풀이 · 과 선택</h2>
+            <p style="color:#888;font-size:0.85rem;margin-bottom:4px">영영풀이 → 한글 번역 → 뜻 → 단어 순서로 나타납니다</p>`;
+        Object.keys(LESSONS).forEach(name => {
+            html += `<button class="lesson-btn" onclick="startQuiz('${name}')">${name}<small>${LESSONS[name].length}단어</small></button>`;
+        });
+        html += `<button onclick="goHome()" class="secondary" style="margin-top:12px;width:100%">뒤로가기</button></div>`;
+        div.innerHTML = html;
+
+    } else if (state.screen === 'quiz') {
+        const q = state.questions[state.index];
+        const prog = (state.index / state.questions.length) * 100;
+        const posHtml = q.pos ? `<span class="pos">${esc(q.pos)}</span>` : '';
+        div.innerHTML = `<div class='card' id="quizCard">
+            <button class="exit-btn" onclick="exitQuiz()">✕</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-weight:bold;color:var(--primary)">📚 ${esc(state.currentLesson)}</span>
+                <span style="font-size:0.9rem;color:#999">${state.index + 1} / ${state.questions.length}</span>
+            </div>
+            <div class='progress-wrap'><div class='progress-bar' style='width:${prog}%'></div></div>
+            <div class="stack">
+                <div class="blk def"  id="blkDef"><span class="lbl">영영풀이</span>${esc(q.def)}</div>
+                <div class="blk trn"  id="blkTrn"><span class="lbl">영영풀이 번역</span>${esc(q.trn)}</div>
+                <div class="blk mean" id="blkMean"><span class="lbl">뜻</span>${posHtml}${esc(q.mean)}</div>
+                <div class="blk word" id="blkWord"><span class="lbl">단어</span>${esc(q.word)}</div>
+            </div>
+            <div id="hintArea"></div>
+            <div style="margin-top:15px;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;">
+                <button class='secondary' onclick="prevQ()">이전</button>
+                <button class='secondary' onclick="showHint()">힌트 보기</button>
+                <button class='secondary' id='btnSaveWrong' onclick="saveWrong()">오답노트 저장</button>
+                <button class='primary' id='btnMain' onclick="advance()" style="min-width:90px;"></button>
+            </div></div>`;
+
+    } else if (state.screen === 'result') {
+        const total = state.questions.length;
+        div.innerHTML = `<div class='card' style="max-width:600px">
+            <h2 class="animate__animated animate__bounceIn">학습 결과</h2>
+            <p style="color:#888;font-size:0.9rem">${esc(state.currentLesson)} · ${total}단어</p>
+            <div class="stat-grid">
+                <div class="stat-box" style="background:#f0fdf4"><div style="font-size:0.75rem;color:#166534">끝까지 확인</div><div class="stat-value" style="color:#15803d">${state.done}</div></div>
+                <div class="stat-box" style="background:#fef2f2"><div style="font-size:0.75rem;color:#991b1b">오답 저장</div><div class="stat-value" style="color:#b91c1c">${state.savedCount}</div></div>
+                <div class="stat-box" style="background:#f8fafc"><div style="font-size:0.75rem;color:#475569">스킵</div><div class="stat-value" style="color:#334155">${state.skip}</div></div>
+                <div class="stat-box" style="background:#eff6ff"><div style="font-size:0.75rem;color:#1e40af">전체</div><div class="stat-value" style="color:#1d4ed8">${total}</div></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px">
+                <div style="width:170px;height:190px"><canvas id="pieChart"></canvas><p style="font-size:0.7rem;color:#888;text-align:center;margin:4px 0">비율 분석</p></div>
+                <div style="width:200px;height:190px"><canvas id="barChart"></canvas><p style="font-size:0.7rem;color:#888;text-align:center;margin:4px 0">문항 수 분포</p></div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                <button class='primary' onclick="goHome()">홈으로</button>
+                <button class='secondary' onclick="startQuiz(state.currentLesson)">같은 과 다시</button>
+                <button class='secondary' onclick="goGroup()">다른 과 선택</button>
+            </div></div>`;
+        setTimeout(() => renderCharts(state.done, state.savedCount, state.skip), 100);
+
+    } else if (state.screen === 'wrong') {
+        let html = `<div class='card'><h2>📖 영영풀이 오답노트</h2><div style="max-height:400px;overflow-y:auto;text-align:left">`;
+        if (!state.wrongNote.length) {
+            html += `<p style="text-align:center;color:#999">저장된 단어가 없습니다!</p>`;
+        } else {
+            state.wrongNote.forEach((w, i) => {
+                html += `<div style="padding:12px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <span><strong>${esc(w.word)}</strong>: ${esc(w.mean)}<br><span style="font-size:0.78rem;color:#94a3b8">${esc(w.def || '')}</span></span>
+                    <button onclick="deleteWrong(${i})" style="padding:2px 8px;margin:0;background:none;color:#ff4d4d;flex-shrink:0">삭제</button></div>`;
+            });
+        }
+        html += `</div>
+            <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+                <button class='primary' style="flex:1;min-width:80px" onclick="goHome()">홈으로</button>
+                <button id="btnCapture" style="flex:1;min-width:80px;background:#5c73e7;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer" onclick="captureWrongNote()">📸 이미지 저장</button>
+                <button style="flex:1;min-width:80px;background:#fee2e2;color:#b91c1c;border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer" onclick="resetWrong()">오답노트 초기화 🗑️</button>
+            </div></div>`;
+        div.innerHTML = html;
+
+    } else if (state.screen === 'pgroup') {
+        const pill = (on, label, fn) => `<button onclick="${fn}" style="margin:3px;padding:7px 14px;font-size:0.85rem;background:${on ? 'var(--primary)' : '#e5e7eb'};color:${on ? '#fff' : '#4b5563'}">${label}</button>`;
+        let html = `<div class='card'><h2>🔀 다의어 · 과 선택</h2>
+            <p style="color:#888;font-size:0.85rem;margin-bottom:8px">영어 예문을 보고 사용된 뜻 번호를 고르세요 (숫자키 1·2·3 / 클릭)</p>
+            <div>${pill(!P.opt.ordered, '랜덤', "setPOpt('ordered',false)")}${pill(P.opt.ordered, '교재 순서대로', "setPOpt('ordered',true)")}</div>
+            <div style="margin-bottom:6px">${pill(!P.opt.triple, '뜻 전체', "setPOpt('triple',false)")}${pill(P.opt.triple, '뜻 3개짜리만', "setPOpt('triple',true)")}</div>
+            ${PLESSON_NAMES.map(n => `<button class="lesson-btn" onclick="startPQuiz('${n}')">${n}<small>${plessonQs(n).length}문항</small></button>`).join('')}`;
+        if (P.wrongNote.length) {
+            html += `<button class="lesson-btn" style="background:#fee2e2" onclick="startPQuiz('wrong')">오답노트 다시 풀기<small>${P.wrongNote.length}문항</small></button>`;
+        }
+        html += `<button onclick="goHome()" class="secondary" style="margin-top:12px;width:100%">뒤로가기</button></div>`;
+        div.innerHTML = html;
+
+    } else if (state.screen === 'pquiz') {
+        const q = pcur();
+        const ans = P.answers[P.index];
+        const answered = ans !== undefined;
+        const prog = (Object.keys(P.answers).length / P.questions.length) * 100;
+        const elim = P.hints[P.index];
+
+        const optsHtml = q.opts.map((o, i) => {
+            let cls = 'opt';
+            if (answered) { if (i === q.answer) cls += ' correct'; else if (i === ans) cls += ' wrong'; }
+            else if (elim === i) cls += ' elim';
+            const dis = (answered || elim === i) ? 'disabled' : '';
+            return `<button class="${cls}" ${dis} onclick="pChoose(${i})"><span class="num">${i + 1}</span><span><span class="pos">${esc(o.pos)}</span>${esc(o.mean)}</span></button>`;
+        }).join('');
+
+        let fbHtml = '';
+        if (answered) {
+            if (ans === q.answer) {
+                fbHtml = `<div class="fb ok animate__animated animate__bounceIn">⭕ 정답!</div>`;
+            } else {
+                const sv = P.wrongNote.some(w => w.key === q.key);
+                fbHtml = `<div class="fb ng animate__animated animate__headShake">❌ 오답! 정답은 ${q.answer + 1}번<small>${sv ? '오답노트에 저장되었어요' : ''}</small></div>`;
+            }
+            fbHtml += `<div class="ko"><span class="lbl">한글 해석</span>${esc(q.ko)}</div>`;
+        }
+
+        let hintHtml = '';
+        if (P.hintShown[P.index] && !answered) {
+            hintHtml = `<div id="pHintArea">💡 <b>힌트:</b> 정답 뜻은 <b style="color:var(--primary)">'${esc(firstChar(q.opts[q.answer].mean))}'</b> (으)로 시작합니다.${elim !== undefined ? ' (오답 하나를 지웠어요)' : ''}</div>`;
+        }
+
+        const isLast = P.index === P.questions.length - 1;
+        const mainLabel = answered ? (isLast ? '결과 보기' : '다음 ▶') : '건너뛰기';
+        const saved = P.wrongNote.some(w => w.key === q.key);
+
+        div.innerHTML = `<div class='card' id="quizCard">
+            <button class="exit-btn" onclick="exitPQuiz()">✕</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-weight:bold;color:var(--primary)">🔀 ${esc(P.lesson)}</span>
+                <span style="font-size:0.9rem;color:#999">${P.index + 1} / ${P.questions.length}</span>
+            </div>
+            <div class='progress-wrap'><div class='progress-bar' style='width:${prog}%'></div></div>
+            <div class="word-chip">${esc(q.word)}</div>
+            <div class="word-sub">다의어 · 예문에서 쓰인 뜻의 번호를 고르세요</div>
+            <div class="sentence">${hlHtml(q.en)}</div>
+            <div>${optsHtml}</div>
+            ${fbHtml}
+            ${hintHtml}
+            <div style="margin-top:15px;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;">
+                <button class='secondary' onclick="prevPQ()">이전</button>
+                <button class='secondary' onclick="showPHint()" ${answered ? 'disabled style="opacity:.4;cursor:default"' : ''}>힌트 보기</button>
+                <button class='secondary' onclick="savePWrong()" ${saved ? 'style="background:#fde047;color:#854d0e"' : ''}>${saved ? '저장됨 ✓' : '오답노트 저장'}</button>
+                <button class='primary' onclick="pAdvance()" style="min-width:90px;">${mainLabel}</button>
+            </div>
+            <div class="kbd">숫자키 1·2·3 = 답 선택 &nbsp;|&nbsp; Space / Enter = 다음</div>
+            </div>`;
+
+    } else if (state.screen === 'presult') {
+        const total = P.questions.length;
+        let correct = 0, wrong = 0;
+        P.questions.forEach((q, i) => {
+            const a = P.answers[i];
+            if (a === undefined) return;
+            if (a === q.answer) correct++; else wrong++;
+        });
+        const skip = total - correct - wrong;
+        const pct = total ? Math.round(correct / total * 100) : 0;
+        div.innerHTML = `<div class='card' style="max-width:600px">
+            <h2 class="animate__animated animate__bounceIn">학습 결과</h2>
+            <p style="color:#888;font-size:0.9rem">${esc(P.lesson)} · ${total}문항 · 정답률 <b style="color:var(--primary)">${pct}%</b></p>
+            <div class="stat-grid">
+                <div class="stat-box" style="background:#f0fdf4"><div style="font-size:0.75rem;color:#166534">정답</div><div class="stat-value" style="color:#15803d">${correct}</div></div>
+                <div class="stat-box" style="background:#fef2f2"><div style="font-size:0.75rem;color:#991b1b">오답</div><div class="stat-value" style="color:#b91c1c">${wrong}</div></div>
+                <div class="stat-box" style="background:#f8fafc"><div style="font-size:0.75rem;color:#475569">스킵</div><div class="stat-value" style="color:#334155">${skip}</div></div>
+                <div class="stat-box" style="background:#eff6ff"><div style="font-size:0.75rem;color:#1e40af">전체</div><div class="stat-value" style="color:#1d4ed8">${total}</div></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px">
+                <div style="width:170px;height:190px"><canvas id="pieChart"></canvas><p style="font-size:0.7rem;color:#888;text-align:center;margin:4px 0">비율 분석</p></div>
+                <div style="width:200px;height:190px"><canvas id="barChart"></canvas><p style="font-size:0.7rem;color:#888;text-align:center;margin:4px 0">문항 수 분포</p></div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                <button class='primary' onclick="goHome()">홈으로</button>
+                <button class='secondary' onclick="goPGroup()">다른 유형 선택</button>
+                ${P.wrongNote.length ? `<button class='secondary' onclick="goPWrong()">오답노트 (${P.wrongNote.length})</button>` : ''}
+            </div></div>`;
+        if (correct === total && total > 0) setTimeout(() => confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }), 200);
+        setTimeout(() => renderPCharts(correct, wrong, skip), 100);
+
+    } else if (state.screen === 'pwrong') {
+        let html = `<div class='card'><h2>🔀 다의어 오답노트</h2><div style="max-height:420px;overflow-y:auto;text-align:left">`;
+        if (!P.wrongNote.length) {
+            html += `<p style="text-align:center;color:#999">저장된 문제가 없습니다!</p>`;
+        } else {
+            P.wrongNote.forEach((w, i) => {
+                const o = w.opts[w.answer];
+                html += `<div style="padding:12px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                    <span><strong>${esc(w.word)}</strong> <span style="color:#5c73e7;font-weight:700">${w.answer + 1}번</span> : <span style="color:#64748b;font-size:0.85em">${esc(o.pos)}</span> ${esc(o.mean)}<br>
+                    <span class="w-sent">${hlHtml(w.en)}<br>${esc(w.ko)}</span></span>
+                    <button onclick="deletePWrong(${i})" style="padding:2px 8px;margin:0;background:none;color:#ff4d4d;flex-shrink:0">삭제</button></div>`;
+            });
+        }
+        html += `</div>
+            <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+                <button class='primary' style="flex:1;min-width:80px" onclick="goHome()">홈으로</button>
+                ${P.wrongNote.length ? `<button class='primary' style="flex:1;min-width:80px;background:#f59e0b" onclick="startPQuiz('wrong')">다시 풀기</button>` : ''}
+                <button id="btnCapture" style="flex:1;min-width:80px;background:#5c73e7;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer" onclick="capturePWrong()">📸 이미지 저장</button>
+                <button style="flex:1;min-width:80px;background:#fee2e2;color:#b91c1c;border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer" onclick="resetPWrong()">오답노트 초기화 🗑️</button>
+            </div></div>`;
+        div.innerHTML = html;
+    }
+
+    app.appendChild(div);
+    if (state.screen === 'quiz') applyStage(false);
+}
+
+/* =====================================================================
+   영영풀이 플래시 동작
+   ===================================================================== */
+const BLOCK_IDS = ['blkDef', 'blkTrn', 'blkMean', 'blkWord'];
+const BLOCK_TYPES = ['def', 'trn', 'mean', 'word'];
+
+function applyStage(animateNew) {
+    BLOCK_IDS.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const type = BLOCK_TYPES[i];
+        el.className = 'blk ' + type;
+        if (i > state.stage) {
+            el.classList.add('hide');
+        } else if (i === state.stage) {
+            el.classList.add('big');
+            if (animateNew && i > 0) el.classList.add('show');
+        } else {
+            el.classList.add('small', 'd' + Math.min(state.stage - i, 3));
+        }
+    });
+    const btn = document.getElementById('btnMain');
+    if (btn) btn.textContent = state.stage >= 3 ? '다음 ▶' : '확인';
+}
+
+function advance() {
+    if (state.stage < 3) {
+        state.stage++;
+        applyStage(true);
+        if (state.stage === 3) {
+            const key = state.index;
+            if (!state.visited[key]) { state.visited[key] = true; state.done++; }
+            confetti({ particleCount: 20, spread: 40, origin: { y: 0.7 } });
+        }
+    } else {
+        nextQ();
+    }
+}
+
+function showHint() {
+    const q = state.questions[state.index];
+    const area = document.getElementById('hintArea');
+    area.style.display = 'block';
+    const w = q.word;
+    const masked = w.split(' ').map(t => t.charAt(0) + t.slice(1).replace(/[^~\[\]]/g, '_').split('').join(' ')).join('  ');
+    area.innerHTML = '💡 <b>힌트:</b> 단어는 <b style="color:var(--primary)">' + esc(w.charAt(0)) + '</b> 로 시작합니다. &nbsp;<span style="letter-spacing:.1em">' + esc(masked) + '</span>';
+}
+
+function saveWrong() {
+    const q = state.questions[state.index];
+    const btn = document.getElementById('btnSaveWrong');
+    if (!state.wrongNote.some(w => w.word === q.word)) {
+        state.wrongNote.push({ word: q.word, pos: q.pos, mean: q.mean, def: q.def, trn: q.trn });
+        persistWrong();
+        state.savedCount++;
+    }
+    btn.style.background = '#fde047'; btn.style.color = '#854d0e';
+    btn.innerHTML = 'Okay!'; btn.disabled = true;
+    setTimeout(() => {
+        btn.style.background = ''; btn.style.color = '';
+        btn.innerHTML = '오답노트 저장'; btn.disabled = false;
+    }, 1000);
+}
+
+function nextQ() {
+    if (state.stage < 3 && !state.visited[state.index]) state.skip++;
+    if (state.index < state.questions.length - 1) {
+        state.index++; state.stage = 0; render();
+    } else {
+        state.screen = 'result'; render();
+    }
+}
+
+function prevQ() {
+    if (state.index > 0) { state.index--; state.stage = 0; render(); }
+}
+
+function startQuiz(lesson) {
+    state.currentLesson = lesson;
+    state.questions = LESSONS[lesson].map(r => ({ word: r[0], pos: r[1], mean: r[2], def: r[3], trn: r[4] }));
+    state.index = 0; state.stage = 0;
+    state.done = 0; state.skip = 0; state.savedCount = 0; state.visited = {};
+    state.screen = 'quiz';
+    render();
+}
+
+function renderCharts(c, w, s) {
+    new Chart(document.getElementById('pieChart'), {
+        type: 'doughnut',
+        data: { labels: ['끝까지 확인', '오답 저장', '스킵'], datasets: [{ data: [c, w, s], backgroundColor: ['#4ade80', '#f87171', '#cbd5e1'], borderWidth: 0 }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } }, cutout: '65%', maintainAspectRatio: false }
+    });
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: { labels: ['확인', '오답', '스킵'], datasets: [{ data: [c, w, s], backgroundColor: ['#4ade80', '#f87171', '#cbd5e1'], borderRadius: 8, barThickness: 30 }] },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } }, maintainAspectRatio: false }
+    });
+}
+
+function exitQuiz() { state.screen = 'home'; render(); }
+function goHome() { state.screen = 'home'; render(); }
+function goGroup() { state.screen = 'group'; render(); }
+function goWrong() { state.screen = 'wrong'; render(); }
+function deleteWrong(i) {
+    state.wrongNote.splice(i, 1);
+    persistWrong();
+    render();
+}
+function resetWrong() {
+    state.wrongNote = [];
+    persistWrong();
+    render();
+}
+
+/* =====================================================================
+   다의어 퀴즈 동작
+   ===================================================================== */
+function buildPLesson(name) {
+    const qs = [];
+    PLESSONS[name].forEach(([word, senses]) => {
+        const opts = senses.map(s => ({ pos: s[0], mean: s[1] }));
+        senses.forEach((s, i) => qs.push({ key: word + '|' + (i + 1), word, opts, answer: i, en: s[2], ko: s[3] }));
+    });
+    return qs;
+}
+function plessonQs(name) {
+    const names = name === '7·8과 전체' ? ['7과', '8과'] : [name];
+    let qs = [];
+    names.forEach(n => { qs = qs.concat(buildPLesson(n)); });
+    if (P.opt.triple) qs = qs.filter(q => q.opts.length >= 3);
+    return qs;
+}
+function setPOpt(k, v) { P.opt[k] = v; render(true); }
+function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+}
+function firstChar(mean) {
+    const t = mean.replace(/^(\([^)]*\)\s*)+/, '').replace(/^~[을를에]?\s*/, '');
+    return t.charAt(0) || mean.charAt(0);
+}
+
+function addPWrong(q) {
+    if (P.wrongNote.some(w => w.key === q.key)) return false;
+    P.wrongNote.push({ key: q.key, word: q.word, opts: q.opts, answer: q.answer, en: q.en, ko: q.ko });
+    persistPWrong();
+    P.savedCount++;
+    return true;
+}
+
+function pChoose(i) {
+    if (state.screen !== 'pquiz') return;
+    const q = pcur();
+    if (P.answers[P.index] !== undefined) return;
+    if (i < 0 || i >= q.opts.length) return;
+    if (P.hints[P.index] === i) return;
+    P.answers[P.index] = i;
+    if (i === q.answer) {
+        confetti({ particleCount: 25, spread: 45, origin: { y: 0.7 } });
+    } else {
+        addPWrong(q);
+    }
+    render(true);
+}
+
+function pAdvance() {
+    if (state.screen !== 'pquiz') return;
+    nextPQ();
+}
+
+function nextPQ() {
+    if (P.index < P.questions.length - 1) {
+        P.index++; render();
+    } else {
+        state.screen = 'presult'; render();
+    }
+}
+
+function prevPQ() {
+    if (P.index > 0) { P.index--; render(); }
+}
+
+function showPHint() {
+    const q = pcur();
+    if (P.answers[P.index] !== undefined) return;
+    if (q.opts.length >= 3 && P.hints[P.index] === undefined) {
+        const wrongs = q.opts.map((_, i) => i).filter(i => i !== q.answer);
+        P.hints[P.index] = wrongs[Math.floor(Math.random() * wrongs.length)];
+    }
+    P.hintShown[P.index] = true;
+    render(true);
+}
+
+function savePWrong() {
+    addPWrong(pcur());
+    render(true);
+}
+
+function startPQuiz(arg) {
+    let qs;
+    if (arg === 'wrong') {
+        qs = P.wrongNote.map(w => ({ key: w.key, word: w.word, opts: w.opts, answer: w.answer, en: w.en, ko: w.ko }));
+        P.lesson = '다의어 오답노트 복습';
+        shuffle(qs);
+    } else {
+        qs = plessonQs(arg);
+        P.lesson = '다의어 ' + arg + (P.opt.triple ? ' · 뜻 3개' : '') + (P.opt.ordered ? ' · 순서대로' : ' · 랜덤');
+        if (!P.opt.ordered) shuffle(qs);
+    }
+    if (!qs.length) return;
+    P.questions = qs;
+    P.index = 0; P.answers = {}; P.hints = {}; P.hintShown = {};
+    P.savedCount = 0;
+    state.screen = 'pquiz';
+    render();
+}
+
+function renderPCharts(c, w, s) {
+    new Chart(document.getElementById('pieChart'), {
+        type: 'doughnut',
+        data: { labels: ['정답', '오답', '스킵'], datasets: [{ data: [c, w, s], backgroundColor: ['#4ade80', '#f87171', '#cbd5e1'], borderWidth: 0 }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } }, cutout: '65%', maintainAspectRatio: false }
+    });
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: { labels: ['정답', '오답', '스킵'], datasets: [{ data: [c, w, s], backgroundColor: ['#4ade80', '#f87171', '#cbd5e1'], borderRadius: 8, barThickness: 30 }] },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } }, maintainAspectRatio: false }
+    });
+}
+
+function exitPQuiz() { state.screen = 'home'; render(); }
+function goPGroup() { state.screen = 'pgroup'; render(); }
+function goPWrong() { state.screen = 'pwrong'; render(); }
+function deletePWrong(i) {
+    P.wrongNote.splice(i, 1);
+    persistPWrong();
+    render(true);
+}
+function resetPWrong() {
+    P.wrongNote = [];
+    persistPWrong();
+    render(true);
+}
+
+/* =====================================================================
+   키보드
+   ===================================================================== */
+document.addEventListener('keydown', (e) => {
+    if (state.screen === 'quiz') {
+        // 영영풀이: 스페이스바 / 엔터 = 다음 단계 보기 / 다음 문제
+        if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            advance();
+        }
+    } else if (state.screen === 'pquiz') {
+        // 다의어: 숫자키(1~9)로 답 선택 / Space·Enter 로 다음 문제
+        if (/^[1-9]$/.test(e.key)) {
+            e.preventDefault();
+            pChoose(parseInt(e.key, 10) - 1);
+        } else if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            if (P.answers[P.index] !== undefined) nextPQ();
+        } else if (e.key === 'ArrowLeft') {
+            prevPQ();
+        }
+    }
+});
+
+/* =====================================================================
+   오답노트 이미지 저장
+   ===================================================================== */
+function makeCaptureContainer(width) {
+    const container = document.createElement('div');
+    container.style.position = 'absolute';
+    container.style.left = '-9999px';
+    container.style.top = '-9999px';
+    container.style.width = width + 'px';
+    container.style.padding = '35px';
+    container.style.borderRadius = '24px';
+    container.style.backgroundColor = '#ffffff';
+    container.style.color = '#1e293b';
+    container.style.fontFamily = "'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif";
+    return container;
+}
+
+function runCapture(container, fileLabel) {
+    const btn = document.getElementById('btnCapture');
+    const displayName = STUDENT_NAME || '학생';
+    document.body.appendChild(container);
+    html2canvas(container, { useCORS: true, scale: 2.2, backgroundColor: '#ffffff', logging: false })
+    .then(canvas => {
+        const link = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        link.download = `${displayName}_${fileLabel}_오답노트_${dateStr}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        document.body.removeChild(container);
+        if (btn) { btn.disabled = false; btn.textContent = '📸 이미지 저장'; }
+    }).catch(err => {
+        console.error('캡처 오류:', err);
+        document.body.removeChild(container);
+        if (btn) { btn.disabled = false; btn.textContent = '📸 이미지 저장'; }
+        alert('이미지 저장 중 오류가 발생했습니다.');
+    });
+}
+
+function captureWrongNote() {
+    if (!state.wrongNote.length) return;
+
+    const btn = document.getElementById('btnCapture');
+    if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
+
+    const container = makeCaptureContainer(700);
+
+    const timeStr = new Date().toLocaleString('ko-KR', {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+    });
+    const displayName = STUDENT_NAME || '학생';
+
+    container.innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #f1f5f9;padding-bottom:24px;margin-bottom:24px">
+            <div style="display:inline-block;background-color:#eef1ff;color:#5c73e7;font-weight:800;font-size:0.8rem;padding:6px 14px;border-radius:9999px;margin-bottom:12px;letter-spacing:0.05em">WRONG VOCABULARY NOTES</div>
+            <h1 style="color:#4f46e5;margin:0 0 8px 0;font-size:1.85rem;font-weight:800">📝 ${esc(displayName)} 학생의 오답노트</h1>
+            <p style="color:#64748b;margin:0;font-size:0.95rem;font-weight:500">동아(윤정미) 2학년 7·8과 영영풀이</p>
+            <p style="color:#94a3b8;margin:6px 0 0 0;font-size:0.8rem">캡처 일시: ${timeStr}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;background-color:#faf5ff;border:1px solid #f3e8ff;padding:12px 18px;border-radius:12px">
+            <span style="font-weight:700;color:#6b21a8;font-size:0.95rem">오답노트 단어 개수</span>
+            <span style="font-weight:800;color:#7e22ce;font-size:1.25rem">${state.wrongNote.length} 개</span>
+        </div>
+        <div style="border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;background-color:#ffffff">
+            <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.95rem">
+                <thead>
+                    <tr style="background-color:#f8fafc;border-bottom:1px solid #e2e8f0">
+                        <th style="padding:12px 16px;font-weight:700;color:#334155;font-size:0.85rem;width:22%">단어</th>
+                        <th style="padding:12px 16px;font-weight:700;color:#334155;font-size:0.85rem;width:23%">뜻</th>
+                        <th style="padding:12px 16px;font-weight:700;color:#334155;font-size:0.85rem;width:55%">영영풀이</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${state.wrongNote.map((item, idx) => `
+                        <tr style="border-bottom:1px solid #f1f5f9;background-color:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'}">
+                            <td style="padding:10px 16px;font-weight:800;color:#0f172a;font-size:1rem">${esc(item.word)}</td>
+                            <td style="padding:10px 16px;color:#334155;font-weight:600;font-size:0.9rem">${esc(item.mean)}</td>
+                            <td style="padding:10px 16px;color:#64748b;font-size:0.8rem;line-height:1.45">${esc(item.def || '')}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top:28px;text-align:center;color:#94a3b8;font-size:0.8rem;border-top:2px dashed #f1f5f9;padding-top:18px;font-weight:500">
+            📖 동아(윤정미) 2학년 영영풀이 • 스스로 학습하는 똑똑한 영어 퀴즈
+        </div>
+    `;
+    runCapture(container, '영영풀이_7_8과');
+}
+
+function capturePWrong() {
+    if (!P.wrongNote.length) return;
+
+    const btn = document.getElementById('btnCapture');
+    if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
+
+    const container = makeCaptureContainer(760);
+
+    const timeStr = new Date().toLocaleString('ko-KR', {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+    });
+    const displayName = STUDENT_NAME || '학생';
+
+    container.innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #f1f5f9;padding-bottom:24px;margin-bottom:24px">
+            <div style="display:inline-block;background-color:#eef1ff;color:#5c73e7;font-weight:800;font-size:0.8rem;padding:6px 14px;border-radius:9999px;margin-bottom:12px;letter-spacing:0.05em">WRONG POLYSEMY NOTES</div>
+            <h1 style="color:#4f46e5;margin:0 0 8px 0;font-size:1.85rem;font-weight:800">📝 ${esc(displayName)} 학생의 오답노트</h1>
+            <p style="color:#64748b;margin:0;font-size:0.95rem;font-weight:500">동아(윤정미) 2학년 7·8과 다의어</p>
+            <p style="color:#94a3b8;margin:6px 0 0 0;font-size:0.8rem">캡처 일시: ${timeStr}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;background-color:#faf5ff;border:1px solid #f3e8ff;padding:12px 18px;border-radius:12px">
+            <span style="font-weight:700;color:#6b21a8;font-size:0.95rem">오답노트 문제 개수</span>
+            <span style="font-weight:800;color:#7e22ce;font-size:1.25rem">${P.wrongNote.length} 개</span>
+        </div>
+        <div style="border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;background-color:#ffffff">
+            <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.95rem">
+                <thead>
+                    <tr style="background-color:#f8fafc;border-bottom:1px solid #e2e8f0">
+                        <th style="padding:12px 16px;font-weight:700;color:#334155;font-size:0.85rem;width:16%">단어</th>
+                        <th style="padding:12px 16px;font-weight:700;color:#334155;font-size:0.85rem;width:26%">정답 뜻</th>
+                        <th style="padding:12px 16px;font-weight:700;color:#334155;font-size:0.85rem;width:58%">예문 / 해석</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${P.wrongNote.map((item, idx) => {
+                        const o = item.opts[item.answer];
+                        return `
+                        <tr style="border-bottom:1px solid #f1f5f9;background-color:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'}">
+                            <td style="padding:10px 16px;font-weight:800;color:#0f172a;font-size:1rem;vertical-align:top">${esc(item.word)}</td>
+                            <td style="padding:10px 16px;color:#334155;font-weight:600;font-size:0.88rem;vertical-align:top"><span style="color:#5c73e7">${item.answer + 1}번</span> ${esc(o.pos)} ${esc(o.mean)}</td>
+                            <td style="padding:10px 16px;color:#64748b;font-size:0.8rem;line-height:1.5;vertical-align:top">${hlPlain(item.en)}<br><span style="color:#94a3b8">${esc(item.ko)}</span></td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top:28px;text-align:center;color:#94a3b8;font-size:0.8rem;border-top:2px dashed #f1f5f9;padding-top:18px;font-weight:500">
+            🔀 동아(윤정미) 2학년 다의어 • 스스로 학습하는 똑똑한 영어 퀴즈
+        </div>
+    `;
+    runCapture(container, '다의어_7_8과');
+}
+
+render();
+</script>
+</body>
+</html>
