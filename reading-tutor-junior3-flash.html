@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리딩튜터 주니어 3 플래시카드</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style>
+:root {
+  --primary: #5c73e7; --primary-dark: #4a5fc1; --secondary: #eef1ff;
+  --success: #c8f7c5; --error: #ffc9c9; --bg: #f4f6fb; --card-bg: #ffffff;
+  --know: #22c55e; --know-dark: #16a34a;
+  --dunno: #f87171; --dunno-dark: #ef4444;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Pretendard', 'Noto Sans KR', sans-serif; background: var(--bg); margin: 0; color: #333; }
+.screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+.card { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 100%; max-width: 540px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center; position: relative; }
+button { padding: 10px 16px; margin: 4px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: #e5e7eb; color: #4b5563; }
+.btn-secondary:hover { background: #d1d5db; }
+.progress-wrap { background: #e5e7eb; border-radius: 10px; height: 12px; margin: 15px 0; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.stat-box { padding: 14px 8px; border-radius: 14px; text-align: center; }
+.stat-label { font-size: 0.78rem; color: #6b7280; }
+.stat-value { font-size: 1.5rem; font-weight: bold; margin-top: 4px; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation: fadeIn 0.35s; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 0.72rem; background: #ffedd5; color: #9a3412; margin-left: 6px; vertical-align: middle; }
+.exit-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; background: #f1f5f9; color: #94a3b8; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 15px; cursor: pointer; border: 1px solid #e2e8f0; margin: 0; padding: 0; line-height: 1; }
+.exit-btn:hover { background: #ef4444; color: white; }
+.lesson-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.lesson-card { padding: 18px 14px; border-radius: 14px; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; text-align: center; }
+.lesson-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.lesson-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.lesson-card p { margin: 0; font-size: 0.82rem; color: #6b7280; }
+.group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.group-btn { padding: 14px 8px; font-size: 0.88rem; border-radius: 12px; cursor: pointer; border: 2px solid transparent; font-weight: 600; transition: all 0.2s; text-align: center; }
+.group-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.group-btn.has-score { border-color: #4ade80; background: #f0fdf4 !important; color: #166534 !important; }
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.mode-btn { padding: 16px 8px; font-size: 0.92rem; border-radius: 12px; cursor: pointer; border: 2px solid #e5e7eb; font-weight: 600; background: #fff; transition: all 0.2s; }
+.mode-btn.selected { border-color: var(--primary); background: var(--secondary); color: var(--primary); }
+.mode-btn:hover { border-color: var(--primary); }
+.section-label { font-size: 0.8rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; margin: 18px 0 8px; text-align: left; }
+.qnum { font-size: 0.85rem; color: #9ca3af; margin-bottom: 6px; }
+
+/* ===== FLASHCARD ===== */
+.flashcard-scene { perspective: 1000px; width: 100%; margin: 16px 0; cursor: pointer; }
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  transition: transform 0.55s cubic-bezier(0.4,0.2,0.2,1);
+  transform-style: preserve-3d;
+}
+.flashcard-inner.flipped { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; width: 100%; min-height: 200px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 28px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.flashcard-front { background: var(--secondary); border: 2px solid #c7d2fe; }
+.flashcard-back { background: #fff7ed; border: 2px solid #fed7aa; transform: rotateY(180deg); }
+.flashcard-word { font-size: 2.2rem; font-weight: 800; color: #2d3748; letter-spacing: 0.02em; margin-bottom: 8px; }
+.flashcard-type { font-size: 0.82rem; color: #9ca3af; }
+.flashcard-meaning { font-size: 1.6rem; font-weight: 700; color: #c2410c; }
+.flashcard-en-back { font-size: 1rem; color: #6b7280; margin-top: 10px; }
+.tap-hint { font-size: 0.78rem; color: #a5b4fc; margin-top: 16px; }
+.flashcard-actions { display: flex; gap: 12px; margin-top: 14px; }
+.btn-know { flex: 1; padding: 14px; background: var(--know); color: #fff; border-radius: 14px; font-size: 1rem; font-weight: 700; }
+.btn-know:hover { background: var(--know-dark); }
+.btn-dunno { flex: 1; padding: 14px; background: var(--dunno); color: #fff; border-radius: 14px; font-size: 1rem; font-weight: 700; }
+.btn-dunno:hover { background: var(--dunno-dark); }
+.flip-btn { width: 100%; padding: 12px; background: var(--secondary); color: var(--primary); border-radius: 12px; font-size: 0.95rem; border: 2px solid #c7d2fe; margin-top: 6px; }
+.flip-btn:hover { background: #e0e5ff; }
+.wrong-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #fef9ec; border-radius: 10px; margin: 6px 0; text-align: left; font-size: 0.92rem; }
+.wrong-item .wd { font-weight: 700; color: #374151; }
+.wrong-item .mn { color: #6b7280; font-size: 0.85rem; }
+.wrong-item button { padding: 4px 10px; font-size: 0.78rem; background: #fee2e2; color: #ef4444; border-radius: 8px; margin: 0; }
+.wrong-item .wrong-item-actions { display: flex; align-items: center; gap: 6px; }
+.speak-btn { background: none; border: none; cursor: pointer; font-size: 1.7rem; padding: 6px 10px; margin: 0; color: #6b7280; vertical-align: middle; line-height: 1; }
+.speak-btn:hover { color: var(--primary); }
+.speak-btn.small { font-size: 0.9rem; padding: 2px; }
+.flashcard-word-row, .flashcard-meaning-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Section color palette */
+.s1  { background: #eef1ff; } .s1h  { color: #3730a3; }
+.s2  { background: #fff7ed; } .s2h  { color: #9a3412; }
+.s3  { background: #f0fdf4; } .s3h  { color: #166534; }
+.s4  { background: #fdf4ff; } .s4h  { color: #7e22ce; }
+.s5  { background: #fff1f2; } .s5h  { color: #be123c; }
+.s6  { background: #f0f9ff; } .s6h  { color: #0369a1; }
+.s7  { background: #fefce8; } .s7h  { color: #854d0e; }
+.s8  { background: #f0fdfa; } .s8h  { color: #065f46; }
+.s9  { background: #faf5ff; } .s9h  { color: #6b21a8; }
+.s10 { background: #fff8f1; } .s10h { color: #9a3412; }
+
+@keyframes slideRight { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+@keyframes slideLeft  { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:translateX(0)} }
+.slide-right { animation: slideRight 0.3s ease; }
+.slide-left  { animation: slideLeft 0.3s ease; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ===================== WORD DATA =====================
+const SECTIONS = {
+  "섹션 1": {
+    colorClass: "s1", headColor: "s1h",
+    words: [
+      {en:"childhood",ko:"어린시절"},{en:"obesity",ko:"비만"},{en:"serious",ko:"심각한"},{en:"government",ko:"정부"},{en:"address",ko:"주소를 쓰다; (문제를) 고심하다[다루다]"},{en:"serve",ko:"제공하다"},{en:"roasted",ko:"구운"},{en:"beef",ko:"쇠고기"},{en:"treat",ko:"간식"},{en:"ban",ko:"금지하다"},{en:"occasionally",ko:"가끔"},{en:"fried",ko:"튀긴"},{en:"contain",ko:"함유하다"},{en:"amount",ko:"양"},{en:"allow",ko:"허락하다, 용납하다"},{en:"rarely",ko:"좀처럼 ~하지 않는, 드물게"},{en:"content",ko:"속에 든 것들; 함유량"},{en:"limit",ko:"제한하다"},{en:"access",ko:"접근"},{en:"vending machine",ko:"자동판매기"},{en:"strict",ko:"엄격한"},{en:"meal",ko:"식사"},{en:"encourage",ko:"격려[장려]하다"},{en:"develop",ko:"발달시키다, 개발하다"},{en:"pick up",ko:"~을 집다[들어올리다]"},{en:"create",ko:"창조하다"},{en:"inspire",ko:"영감을 주다"},{en:"cheer up",ko:"~을 격려하다"},{en:"proper",ko:"적절한"},{en:"education",ko:"교육"},{en:"come up with",ko:"~을 생각해 내다"},{en:"various",ko:"다양한"},{en:"supportive",ko:"힘을 주는"},{en:"frustrated",ko:"좌절감을 느끼는"},{en:"press",ko:"누르다"},{en:"encouragement",ko:"격려"},{en:"countless",ko:"셀 수 없이 많은"},{en:"improve",ko:"개선하다, 향상시키다"},{en:"fascinating",ko:"대단히 흥미로운, 매력적인"},{en:"century-long",ko:"한 세기동안 지속되는"},{en:"throughout",ko:"~ 동안 쭉, 내내"},{en:"well-respected",ko:"존경을 받는, 높이 평가되는"},{en:"author",ko:"작가"},{en:"unread",ko:"읽지 않은"},{en:"manuscript",ko:"(책·악보 등의) 원고"},{en:"outstanding",ko:"뛰어난"},{en:"participate in",ko:"~에 참가[참여]하다"},{en:"annually",ko:"매년"},{en:"submit",ko:"제출하다"},{en:"reveal",ko:"드러내다[밝히다]"},{en:"be up to",ko:"~에 달려 있다"},{en:"nearby",ko:"인근에, 가까운 곳에"},{en:"provide B for A",ko:"A에게 B를 제공하다"},{en:"eventually",ko:"결국, 마침내"},{en:"society",ko:"사회"},{en:"exist",ko:"존재하다"},{en:"generation",ko:"세대"},{en:"editor",ko:"편집자"},{en:"restrict",ko:"제한하다"},{en:"in advance",ko:"미리"},{en:"participant",ko:"참가자"},{en:"common",ko:"흔한; 공통의"},{en:"citizen",ko:"시민"},{en:"official",ko:"공식적인"},{en:"ministry",ko:"(정부의) 부처"},{en:"prime minister",ko:"수상"},{en:"minister",ko:"장관"},{en:"slightly",ko:"약간, 조금"},{en:"approach",ko:"접근법"},{en:"rather than",ko:"~보다는[대신에]"},{en:"promote",ko:"촉진[고취]하다"},{en:"note",ko:"주목하다"},{en:"affect",ko:"~에 영향을 미치다"},{en:"reach out",ko:"접근하다"},{en:"elderly",ko:"나이가 지긋한"},{en:"high-tech",ko:"최첨단의"},{en:"lead to",ko:"~로 이어지다; ~에 이르다"},{en:"face-to-face",ko:"대면하는"},{en:"contact",ko:"연락, 접촉"},{en:"threaten",ko:"위협하다"},{en:"get involved in",ko:"~에 관여하다"},{en:"politics",ko:"정치"},{en:"definition",ko:"정의"},{en:"in contrast",ko:"그에 반해"},{en:"deal with",ko:"대처하다, 처리하다"},
+    ]
+  },
+  "섹션 2": {
+    colorClass: "s2", headColor: "s2h",
+    words: [
+      {en:"be about to-v",ko:"막 ~하려고 하다"},{en:"strange",ko:"이상한"},{en:"feeling",ko:"느낌"},{en:"lump",ko:"덩어리"},{en:"throat",ko:"목구멍, 목"},{en:"flight",ko:"비행; 탈출, 도피"},{en:"response",ko:"반응"},{en:"activate",ko:"작동시키다, 활성화시키다"},{en:"extreme",ko:"극도의, 극심한"},{en:"sadness",ko:"슬픔"},{en:"run away",ko:"도망치다"},{en:"oxygen",ko:"산소"},{en:"muscle",ko:"근육"},{en:"sense",ko:"감지하다, 느끼다"},{en:"sensation",ko:"느낌"},{en:"occur",ko:"일어나다, 발생하다"},{en:"odd",ko:"이상한"},{en:"method",ko:"방법"},{en:"heal",ko:"치유하다"},{en:"sore throat",ko:"인후염"},{en:"go away",ko:"(떠나) 가다; 없어지다"},{en:"enter",ko:"들어오다"},{en:"calm down",ko:"진정하다"},{en:"strengthen",ko:"강화하다"},{en:"bone",ko:"뼈"},{en:"teenager",ko:"십 대"},{en:"be born",ko:"태어나다"},{en:"newborn",ko:"갓 태어난"},{en:"join together",ko:"합치다, 결합되다"},{en:"press",ko:"누르다, 밀어 넣다"},{en:"squeeze",ko:"짜다; (좁은 곳에) 밀어 넣다"},{en:"childbirth",ko:"출산"},{en:"over time",ko:"시간이 흐르면서"},{en:"grow together",ko:"자라서 하나로 되다"},{en:"continue",ko:"계속하다"},{en:"decrease",ko:"줄다, 감소하다"},{en:"characteristic",ko:"특징"},{en:"thick",ko:"두꺼운"},{en:"feather",ko:"털, 깃털"},{en:"flamingo",ko:"홍학, 플라밍고"},{en:"recognizable",ko:"쉽게 알아볼 수 있는"},{en:"adult",ko:"다 자란, 성인의"},{en:"depending on",ko:"~에 따라"},{en:"creature",ko:"생물"},{en:"shrimp",ko:"새우"},{en:"seaweed",ko:"해초"},{en:"store",ko:"저장하다"},{en:"bill",ko:"청구서; (새의) 부리"},{en:"relief",ko:"안심"},{en:"current",ko:"현재의"},{en:"deeply",ko:"깊게; (색이) 짙게"},{en:"color",ko:"~에 염색하다"},{en:"bodyguard",ko:"경호원"},{en:"notice",ko:"알아채다"},{en:"focus",ko:"초점"},{en:"lie",ko:"눕다; 놓여 있다"},{en:"movement",ko:"움직임"},{en:"point",ko:"향하다"},{en:"guess",ko:"추측하다"},{en:"human",ko:"사람의; 사람"},{en:"evolve",ko:"진화하다"},{en:"communicate",ko:"의사소통하다"},{en:"cooperate",ko:"협력하다"},{en:"tell",ko:"말하다; 알다"},
+    ]
+  },
+  "섹션 3": {
+    colorClass: "s3", headColor: "s3h",
+    words: [
+      {en:"vibrate",ko:"떨다, 진동하다"},{en:"vibration",ko:"진동"},{en:"pocket",ko:"주머니"},{en:"reach",ko:"이르다; (손 등을) 뻗다"},{en:"take out",ko:"꺼내다"},{en:"screen",ko:"화면"},{en:"notification",ko:"알림, 통지"},{en:"phantom",ko:"유령"},{en:"syndrome",ko:"증후군"},{en:"illusion",ko:"오해[착각]"},{en:"fool",ko:"속이다"},{en:"theory",ko:"이론"},{en:"miss",ko:"놓치다"},{en:"text message",ko:"문자 메시지"},{en:"respond",ko:"대답[응답]하다"},{en:"once in a while",ko:"가끔"},{en:"disappear",ko:"사라지다"},{en:"annoyance",ko:"짜증; 골치거리"},{en:"regular",ko:"규칙적인, 정기적인"},{en:"mysterious",ko:"이해[설명]하기 힘든, 불가사의한"},{en:"attention",ko:"주의; 관심"},{en:"casual",ko:"격식을 차리지 않는"},{en:"excessive",ko:"과도한"},{en:"occasional",ko:"가끔의"},{en:"unclear",ko:"명확하지 않은"},{en:"beauty product",ko:"미용 제품"},{en:"signal",ko:"신호"},{en:"airline",ko:"항공사"},{en:"passenger",ko:"승객"},{en:"engineer",ko:"기술자"},{en:"run",ko:"달리다; (검사 등을) 하다"},{en:"absorb",ko:"흡수하다"},{en:"reflect",ko:"반사하다"},{en:"seat",ko:"앉히다; ~개의 좌석이 있다; 좌석"},{en:"similar to",ko:"~와 비슷한"},{en:"fill A with B",ko:"A를 B로 채우다"},{en:"patient",ko:"참을성 있는"},{en:"discover",ko:"발견하다"},{en:"provide",ko:"제공하다, 주다"},{en:"harm",ko:"해를 끼치다"},{en:"flying",ko:"비행기 여행"},{en:"attach to",ko:"~에 붙이다"},{en:"power line",ko:"송전선"},{en:"notice",ko:"의식하다, 알다"},{en:"highway",ko:"고속도로"},{en:"valley",ko:"계곡"},{en:"marker",ko:"표시, 표지물"},{en:"purpose",ko:"목적"},{en:"pilot",ko:"비행사"},{en:"spot",ko:"발견하다"},{en:"hit",ko:"치다; 부딪치다"},{en:"invisible",ko:"보이지 않는"},{en:"low-flying",ko:"저공비행의"},{en:"run into",ko:"부딪치다"},{en:"frequently",ko:"자주"},{en:"stand out",ko:"눈에 띄다"},{en:"landscape",ko:"풍경"},{en:"empty",ko:"빈"},{en:"nest",ko:"(새의) 둥지"},{en:"eyesight",ko:"시력"},{en:"process",ko:"과정"},{en:"habitat",ko:"서식지"},{en:"sunset",ko:"일몰"},{en:"shade",ko:"그늘; 색조"},{en:"lie",ko:"누워있다; 있다"},{en:"atmosphere",ko:"(지구의) 대기"},{en:"particle",ko:"(아주 작은) 입자"},{en:"tiny",ko:"아주 작은"},{en:"spread out",ko:"몸을 뻗다; 넓게 퍼지다"},{en:"dust",ko:"먼지"},{en:"similarity",ko:"유사점"},{en:"chemical",ko:"화학물질"},{en:"set",ko:"놓다; 지다"},{en:"soil",ko:"토양, 흙"},{en:"substance",ko:"물질"},
+    ]
+  },
+  "섹션 4": {
+    colorClass: "s4", headColor: "s4h",
+    words: [
+      {en:"for centuries",ko:"수 세기 동안"},{en:"display",ko:"전시하다"},{en:"mannequin",ko:"(의류) 모델; (상점의) 마네킹"},{en:"actual",ko:"실제의"},{en:"organize",ko:"준비[조직]하다"},{en:"parade",ko:"퍼레이드"},{en:"past",ko:"~을 지나서"},{en:"audience",ko:"청중, 시청자"},{en:"fancy",ko:"화려한"},{en:"stage",ko:"무대"},{en:"special effect",ko:"특수 효과"},{en:"private",ko:"개인 소유의; 사적인"},{en:"gathering",ko:"(특정 목적을 위한) 모임"},{en:"photographer",ko:"사진작가"},{en:"attend",ko:"참석하다"},{en:"steal",ko:"훔치다"},{en:"lower",ko:"~을 내리다[낮추다]"},{en:"try on",ko:"~을 입어보다"},{en:"demonstrate",ko:"입증하다; 보여주다"},{en:"resemble",ko:"닮다, 비슷하다"},{en:"destroy",ko:"파괴하다"},{en:"director",ko:"임원; 책임자"},{en:"historian",ko:"역사가"},{en:"historic",ko:"역사적으로 중요한"},{en:"architect",ko:"건축가"},{en:"form",ko:"형성하[되]다; 결성하다"},{en:"artistic",ko:"예술적인"},{en:"value",ko:"가치"},{en:"basic",ko:"기본적인"},{en:"military",ko:"군사의"},{en:"training",ko:"훈련"},{en:"perform",ko:"수행하다"},{en:"duty",ko:"의무; 임무"},{en:"belief",ko:"신념"},{en:"strong",ko:"강한; 확고한"},{en:"evidence",ko:"증거"},{en:"preserve",ko:"지키다, 보호하다"},{en:"cultural",ko:"문화적인"},{en:"fisherman",ko:"어부"},{en:"wool",ko:"털, 양털"},{en:"tight",ko:"단단히 고정된; (옷이 몸에) 딱 붙는"},{en:"fit",ko:"(옷 등의) 맞음새"},{en:"knit",ko:"(실로 옷 등을) 뜨다, 짜다"},{en:"hand-knitted",ko:"사람 손으로 뜬"},{en:"comfortable",ko:"편안한"},{en:"splash",ko:"후두둑 떨어지다, (액체가) 튀다"},{en:"waterproof",ko:"방수의"},{en:"merely",ko:"단지"},{en:"wash",ko:"씻다; 밀려오다"},{en:"shore",ko:"해변"},{en:"identify",ko:"(신원 등을) 확인하다"},{en:"performance",ko:"공연, 연주"},{en:"performer",ko:"연주자"},{en:"afterward",ko:"후에, 나중에"},{en:"bow",ko:"(허리를 굽혀) 절하다"},{en:"piece",ko:"조각; 작품"},{en:"compose",ko:"구성하다; 작곡하다"},{en:"go wrong",ko:"(일이) 잘못되다"},{en:"impress",ko:"감명을 주다"},{en:"whisper",ko:"속삭임"},{en:"beat",ko:"이기다; (심장이) 뛰다"},{en:"be famous for",ko:"~로 유명하다"},{en:"challenge",ko:"도전하다, 이의를 제기하다"},{en:"last",ko:"계속되다"},{en:"entire",ko:"전체의"},{en:"instrument",ko:"기구; 악기"},
+    ]
+  },
+  "섹션 5": {
+    colorClass: "s5", headColor: "s5h",
+    words: [
+      {en:"spill",ko:"흘리다, 쏟다"},{en:"origin",ko:"기원, 근원"},{en:"phrase",ko:"구; 관용구"},{en:"exactly",ko:"정확히"},{en:"clear",ko:"분명한"},{en:"refer to",ko:"나타내다, 지칭하다"},{en:"ancient",ko:"고대의"},{en:"Greek",ko:"그리스의"},{en:"voting",ko:"투표, 선거"},{en:"vote",ko:"투표하다; (선거 등에서의) 표"},{en:"jar",ko:"병; 항아리"},{en:"process",ko:"과정"},{en:"no longer",ko:"더 이상 ~ 아닌"},{en:"hide",ko:"숨기다"},{en:"discover",ko:"발견하다"},{en:"expression",ko:"표현"},{en:"related to",ko:"~에 관련 있는"},{en:"idiom",ko:"관용구"},{en:"commonly",ko:"일반적으로"},{en:"influence",ko:"영향을 끼치다"},{en:"break a promise",ko:"약속을 어기다"},{en:"turn out",ko:"~인 것으로 드러나다[밝혀지다]"},{en:"reveal",ko:"드러내다"},{en:"be supposed to-v",ko:"~하기로 되어 있다, ~해야 한다"},{en:"unusual",ko:"특이한"},{en:"opportunity",ko:"기회"},{en:"myth",ko:"신화"},{en:"completely",ko:"완전히"},{en:"bald",ko:"대머리의"},{en:"approach",ko:"다가가다[오다]"},{en:"grab",ko:"붙잡다"},{en:"hold on to",ko:"~를 꼭 잡다"},{en:"wing",ko:"날개"},{en:"right away",ko:"즉시"},{en:"hesitate",ko:"망설이다, 주저하다"},{en:"personality",ko:"성격"},{en:"appearance",ko:"외모"},{en:"facial expression",ko:"표정"},{en:"shut",ko:"닫다[닫히다]"},{en:"knock",ko:"두드리다"},{en:"preparation",ko:"준비"},{en:"once",ko:"한 번; 한때"},{en:"rare",ko:"희귀한"},{en:"spice",ko:"양념; 향신료"},{en:"insect",ko:"곤충"},{en:"solution",ko:"해법, 해결책"},{en:"fail",ko:"실패하다"},{en:"invent",ko:"발명하다"},{en:"method",ko:"방법"},{en:"slave",ko:"노예"},{en:"own",ko:"소유하다"},{en:"explain",ko:"설명하다"},{en:"thumb",ko:"엄지손가락"},{en:"stick",ko:"막대기"},{en:"amazed",ko:"놀란"},{en:"eventually",ko:"결국"},{en:"common",ko:"흔한"},{en:"British",ko:"영국의"},{en:"goal",ko:"목표"},{en:"particular",ko:"특정한"},{en:"community",ko:"지역 사회"},{en:"develop",ko:"발달시키다; 발전하다"},{en:"form",ko:"종류; 방식"},{en:"be divided into",ko:"~로 나누다"},{en:"major",ko:"주요한"},{en:"category",ko:"범주"},{en:"introduce",ko:"소개하다; 도입하다"},{en:"as time goes by",ko:"시간이 지남에 따라"},{en:"originate from",ko:"~에서 비롯되다"},{en:"limited",ko:"제한된"},
+    ]
+  },
+  "섹션 6": {
+    colorClass: "s6", headColor: "s6h",
+    words: [
+      {en:"respond",ko:"반응하다"},{en:"recent",ko:"최근의"},{en:"discovery",ko:"발견"},{en:"discover",ko:"발견하다"},{en:"microphone",ko:"마이크"},{en:"resemble",ko:"닮다"},{en:"click",ko:"찰칵[딸깍]하는 소리를 내다"},{en:"pop",ko:"펑하는 소리가 나다"},{en:"stem",ko:"줄기"},{en:"cut off",ko:"~을 잘라 내다"},{en:"plenty of",ko:"많은"},{en:"hardly",ko:"거의 ~ 않다"},{en:"factor",ko:"요소"},{en:"involve",ko:"수반[포함]하다"},{en:"stress",ko:"스트레스; 강조하다; 스트레스를 주다"},{en:"design",ko:"디자인[설계]하다; 만들다[고안하다]"},{en:"daytime",ko:"낮(시간)"},{en:"sunlight",ko:"햇빛"},{en:"be about to-v",ko:"막 ~하려던 참이다"},{en:"imagine",ko:"상상하다"},{en:"hell",ko:"지옥"},{en:"tourist attraction",ko:"관광 명소"},{en:"dig for",ko:"~를 찾아 땅을 파다"},{en:"natural gas",ko:"천연가스"},{en:"site",ko:"위치, 장소"},{en:"collapse",ko:"붕괴되다, 무너지다"},{en:"huge",ko:"거대한"},{en:"poisonous",ko:"유독성의, 독이 있는"},{en:"escape",ko:"달아나다; 새어 나가다"},{en:"burn off",ko:"(가스)를 태워서 없애다; 다 타(버리)다"},{en:"damage",ko:"손상, 피해"},{en:"endless",ko:"무한한, 끝없는"},{en:"decade",ko:"10년"},{en:"predict",ko:"예측하다"},{en:"sight",ko:"시력, 시야; 광경"},{en:"lunar",ko:"달의"},{en:"be known as",ko:"~로 알려지다"},{en:"principle",ko:"원칙; (물리·자연의) 법칙"},{en:"colored",ko:"색깔이 있는, 유색의"},{en:"moisture",ko:"수분, 습기"},{en:"waterfall",ko:"폭포"},{en:"necessary",ko:"필요한"},{en:"viewer",ko:"시청자; 보는 사람"},{en:"requirement",ko:"필요(한 것); 필요조건, 요건"},{en:"require",ko:"요구하다, 필요로 하다"},{en:"unfortunately",ko:"유감스럽게도, 안타깝게도"},{en:"specific",ko:"구체적인"},{en:"condition",ko:"상태; 조건"},{en:"appear",ko:"나타나다"},{en:"earthquake",ko:"지진"},{en:"volcano",ko:"화산"},{en:"volcanic",ko:"화산의, 화산 작용에 의한"},{en:"existing",ko:"기존의"},{en:"landscape",ko:"풍경"},{en:"form",ko:"형성하다"},{en:"formation",ko:"형성"},{en:"lava",ko:"용암"},{en:"surface",ko:"표면"},{en:"activity",ko:"활동"},{en:"be named after",ko:"~의 이름을 따서 (이름) 지어지다"},{en:"Nordic",ko:"북유럽 (국가)의"},{en:"birth",ko:"출생; 출현, 발생"},{en:"settle",ko:"해결하다; 정착하다"},{en:"name",ko:"이름을 지어주다; 지정하다"},{en:"location",ko:"위치"},{en:"examine",ko:"조사하다"},
+    ]
+  },
+  "섹션 7": {
+    colorClass: "s7", headColor: "s7h",
+    words: [
+      {en:"squeeze",ko:"꼭 짜다[쥐다]"},{en:"paw",ko:"(동물의) 발"},{en:"aggression",ko:"공격성"},{en:"normal",ko:"보통의, 평범한"},{en:"harmless",ko:"해가 없는"},{en:"common",ko:"흔한"},{en:"reaction",ko:"반응"},{en:"adorable",ko:"사랑스러운"},{en:"emotion",ko:"감정"},{en:"emotional",ko:"감정의, 정서적인"},{en:"balanced",ko:"균형 잡힌"},{en:"balance",ko:"균형을 잡다; 균형"},{en:"at all times",ko:"항상"},{en:"intense",ko:"강렬한; (감정·행위가) 격렬한"},{en:"express",ko:"표현하다"},{en:"opposite",ko:"반대의"},{en:"unhealthy",ko:"건강에 해로운"},{en:"hide",ko:"감추다"},{en:"burst into",ko:"~을 터뜨리다"},{en:"nervous",ko:"불안해하는, 긴장한"},{en:"laughter",ko:"웃음"},{en:"extremely",ko:"극도로"},{en:"prevent",ko:"막다, 예방하다"},{en:"overwhelm",ko:"(격한 감정이) 싸다[압도하다]"},{en:"pinch",ko:"꼬집다"},{en:"depending on",ko:"~에 따라"},{en:"situation",ko:"상황"},{en:"attract",ko:"마음을 끌다, 유혹하다"},{en:"mate",ko:"(새·동물의) 짝"},{en:"mating",ko:"짝짓기"},{en:"feather",ko:"털, 깃털"},{en:"decorate",ko:"장식하다, 꾸미다"},{en:"decoration",ko:"장식"},{en:"structure",ko:"구조(물)"},{en:"male",ko:"남성의; 수컷의"},{en:"gather",ko:"모으다"},{en:"arrange",ko:"(일을) 처리하다; 배열하다"},{en:"path",ko:"길"},{en:"lead (up) to",ko:"~로 이어지다"},{en:"chew",ko:"(음식을) 씹다"},{en:"charcoal",ko:"숯"},{en:"mixture",ko:"혼합물"},{en:"object",ko:"물건, 물체"},{en:"female",ko:"여성의; 암컷의"},{en:"wander around",ko:"이리저리 돌아다니다"},{en:"steal",ko:"훔치다"},{en:"proper",ko:"적절한, 적합한"},{en:"body",ko:"몸, 신체; 사체"},{en:"complain",ko:"불평하다"},{en:"waste",ko:"낭비; 배설물, 쓰레기"},{en:"except for",ko:"~를 제외하고"},{en:"remove A from B",ko:"B에서 A를 제거하다"},{en:"muscle",ko:"근육"},{en:"damage",ko:"손상시키다"},{en:"undamaged",ko:"손상되지 않은"},{en:"untouched",ko:"훼손되지 않은"},{en:"predator",ko:"포식자"},{en:"dramatically",ko:"극적으로"},{en:"mimic",ko:"흉내쟁이; 흉내를 내다"},{en:"shell",ko:"껍데기"},{en:"sudden",ko:"갑작스러운"},{en:"attack",ko:"공격; 공격하다"},{en:"stay",ko:"머무르다; 계속 ~하게 있다"},{en:"nickname",ko:"별명"},{en:"treasure",ko:"보물"},{en:"magician",ko:"마술사"},{en:"master",ko:"주인; 달인, 대가"},{en:"transformation",ko:"변화, 변신"},
+    ]
+  },
+  "섹션 8": {
+    colorClass: "s8", headColor: "s8h",
+    words: [
+      {en:"northwest",ko:"북서부의"},{en:"horseback",ko:"말을 타고 하는"},{en:"fishing",ko:"낚시"},{en:"fisher",ko:"어부"},{en:"practice",ko:"관습; 실행하다"},{en:"coast",ko:"해안"},{en:"gather",ko:"모이다"},{en:"rubber",ko:"고무"},{en:"waterproof",ko:"방수의"},{en:"chest",ko:"가슴"},{en:"ideal",ko:"이상적인"},{en:"calm",ko:"침착한, 차분한"},{en:"pull",ko:"끌다"},{en:"net",ko:"망사; 그물"},{en:"take place",ko:"개최되다[일어나다]"},{en:"hold",ko:"(회의·시합 등을) 열다"},{en:"competition",ko:"경쟁; 대회"},{en:"participant",ko:"참가자"},{en:"lead",ko:"이끌다"},{en:"parade",ko:"퍼레이드"},{en:"hook",ko:"고리; 낚싯바늘"},{en:"joyful",ko:"기쁜"},{en:"holiday",ko:"휴일, 명절"},{en:"remember",ko:"기억하다; 추모하다"},{en:"relative",ko:"친척"},{en:"celebrate",ko:"기념하다"},{en:"set up",ko:"~를 놓다, 마련하다"},{en:"spirit",ko:"영혼, 정신"},{en:"loved one",ko:"(종종 pl.) 사랑하는 사람, (특히) 가족, 친척"},{en:"skull",ko:"두개골, 해골"},{en:"loaf",ko:"빵 한 덩이"},{en:"unlock",ko:"(잠긴 것을) 열다"},{en:"prayer",ko:"기도"},{en:"look forward to",ko:"~을 기대하다"},{en:"tie",ko:"묶다"},{en:"charm",ko:"매력; 부적"},{en:"well-being",ko:"행복, 웰빙"},{en:"hang",ko:"걸다"},{en:"metal",ko:"금속"},{en:"nightmare",ko:"악몽"},{en:"crowded",ko:"붐비는"},{en:"crowd",ko:"사람들, 군중"},{en:"shoot",ko:"쏘다"},{en:"celebration",ko:"기념[축하] 행사"},{en:"calendar",ko:"달력"},{en:"statue",ko:"조각상"},{en:"(the) Buddha",ko:"부처님"},{en:"pour",ko:"(물을) 붓다"},{en:"respect",ko:"존경"},{en:"evolve",ko:"발전하다, 발달하다"},{en:"splash",ko:"(물을) 끼얹다"},{en:"head",ko:"향하다"},{en:"be supposed to-v",ko:"~해야 한다; ~인 것으로 여겨지다"},{en:"chase away",ko:"~를 쫓아내다"},{en:"a variety of",ko:"다양한"},{en:"get rid of",ko:"~을 없애다[제거하다]"},
+    ]
+  },
+  "섹션 9": {
+    colorClass: "s9", headColor: "s9h",
+    words: [
+      {en:"used",ko:"사용된"},{en:"material",ko:"직물; 재료"},{en:"mine",ko:"(광물질을) 캐다, 채굴하다"},{en:"loss",ko:"손실"},{en:"habitat",ko:"서식지"},{en:"creative",ko:"창의적인"},{en:"diaper",ko:"기저귀"},{en:"safety",ko:"안전(성)"},{en:"strength",ko:"힘; 세기[강도]"},{en:"basically",ko:"근본적으로"},{en:"block out",ko:"(빛·소리를) 가리다[차단하다]"},{en:"recycle",ko:"재활용하다"},{en:"unexpected",ko:"예상치 못한"},{en:"replace",ko:"대체하다"},{en:"have an effect on",ko:"~에 영향을 미치다"},{en:"advantage",ko:"유리한 점, 이점"},{en:"waste",ko:"낭비; 쓰레기, 폐기물"},{en:"break down",ko:"분해되다[하다]"},{en:"by accident",ko:"우연히"},{en:"beekeeper",ko:"양봉가"},{en:"beehive",ko:"벌집"},{en:"wax",ko:"밀랍, 왁스"},{en:"plastic bag",ko:"비닐봉지"},{en:"conduct",ko:"(특정한 활동을) 하다"},{en:"experiment",ko:"실험"},{en:"work",ko:"일하다; (특정한) 작용을 하다[영향을 미치다]"},{en:"release",ko:"방출하다"},{en:"make a decision",ko:"결정[판단]하다"},{en:"direction",ko:"방향"},{en:"flow",ko:"흐르다"},{en:"cotton",ko:"목화"},{en:"shrink",ko:"줄어들다"},{en:"original",ko:"원[본]래의"},{en:"region",ko:"지역"},{en:"destruction",ko:"파괴"},{en:"leave behind",ko:"남기다"},{en:"pick up",ko:"~를 집어 올리다[주워 모으다]"},{en:"ruin",ko:"망치다"},{en:"consider",ko:"숙고하다; 여기다"},{en:"tragic",ko:"비극적인"},{en:"disaster",ko:"참사, 재해"},{en:"remind",ko:"상기시키다"},{en:"gain",ko:"이득"},{en:"indirect",ko:"간접적인"},{en:"positive",ko:"긍정적인"},{en:"impressive",ko:"인상적인"},{en:"meaningless",ko:"의미 없는"},{en:"seed",ko:"씨앗, 종자"},{en:"valuable",ko:"귀중한"},{en:"resource",ko:"자원"},{en:"crop",ko:"작물"},{en:"unknown",ko:"알려지지 않은; 발생한 적이 없는"},{en:"lack",ko:"부족"},{en:"icy",ko:"얼음같이 찬; 얼음에 뒤덮인"},{en:"renovate",ko:"개조하다"},{en:"withstand",ko:"견뎌내다"},{en:"climate",ko:"기후"},{en:"nuclear",ko:"핵의"},{en:"explosion",ko:"폭발"},{en:"be free of",ko:"~가 없다"},{en:"nickname",ko:"별명을 붙이다; 별명"},{en:"be located",ko:"위치하다"},{en:"store",ko:"저장[보관]하다"},
+    ]
+  },
+  "섹션 10": {
+    colorClass: "s10", headColor: "s10h",
+    words: [
+      {en:"resident",ko:"거주자"},{en:"narrow",ko:"좁은"},{en:"valley",ko:"계곡"},{en:"architectural",ko:"건축의"},{en:"be based on",ko:"~에 기초를 두다"},{en:"Arabic",ko:"아랍의"},{en:"establish",ko:"설립하다"},{en:"complete",ko:"완전한"},{en:"offer",ko:"제공하다"},{en:"earthquake",ko:"지진"},{en:"shade",ko:"그늘"},{en:"attract",ko:"끌어들이다, 끌어 모으다"},{en:"take a photo of",ko:"~의 사진을 찍다"},{en:"bury",ko:"묻다[매장하다]"},{en:"alive",ko:"살아있는"},{en:"found",ko:"설립하다"},{en:"risk",ko:"위험"},{en:"challenge",ko:"도전"},{en:"take apart",ko:"분해하다"},{en:"put together",ko:"합하다, 조립하다"},{en:"hold together",ko:"결합하다, 접합하다"},{en:"tax",ko:"세금"},{en:"common people",ko:"일반인, 서민"},{en:"afford",ko:"~를 살[감당할] 여유가 있다"},{en:"trick",ko:"속이다"},{en:"preserved",ko:"보존된"},{en:"designate",ko:"지정하다"},{en:"fool",ko:"바보; 속이다"},{en:"beneath",ko:"아래에"},{en:"discovery",ko:"발견"},{en:"underground",ko:"지하의"},{en:"depth",ko:"깊이"},{en:"hold",ko:"잡다; 수용하다"},{en:"enemy",ko:"적"},{en:"roll",ko:"굴리다"},{en:"wheel",ko:"바퀴"},{en:"seal",ko:"봉하다; 봉쇄하다"},{en:"quite",ko:"꽤, 상당히"},{en:"tunnel",ko:"터널, 굴"},{en:"space",ko:"우주; 공간"},{en:"farm animal",ko:"가축"},{en:"archaeologist",ko:"고고학자"},{en:"column",ko:"기둥"},{en:"cliff",ko:"절벽"},{en:"legend",ko:"전설"},{en:"defeat",ko:"패배시키다"},{en:"dress",ko:"옷을 입히다"},{en:"lay",ko:"놓다, 눕히다"},{en:"cradle",ko:"요람, 아기 침대"},{en:"gigantic",ko:"거대한"},{en:"enormous",ko:"거대한"},{en:"remain",ko:"계속[여전히] ~이다; 남다"},{en:"cleverly",ko:"영리하게"},{en:"foolishly",ko:"어리석게도"},
+    ]
+  },
+};
+
+// ===================== STATE =====================
+const APP_ID = 'rt_junior3';
+const savedName = localStorage.getItem('studentName_' + APP_ID) || '';
+
+function wrongKey(name)  { return 'wrongNote_' + APP_ID + '_' + name; }
+function scoreKey(name)  { return 'scores_'    + APP_ID + '_' + name; }
+
+const state = {
+  screen: savedName ? 'home' : 'nameInput',
+  studentName: savedName,
+  selectedSection: null,
+  mode: 'en2ko',
+  cards: [],
+  index: 0,
+  flipped: false,
+  know: 0,
+  dunno: 0,
+  direction: 'right',
+  wrongNote: [],
+  scores: {},
+};
+
+function loadUserData() {
+  state.wrongNote = tryParse(localStorage.getItem(wrongKey(state.studentName)), []);
+  state.scores    = tryParse(localStorage.getItem(scoreKey(state.studentName)), {});
+}
+
+function tryParse(str, fallback) {
+  try { return JSON.parse(str) || fallback; } catch(e) { return fallback; }
+}
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+// ===================== PRONUNCIATION (TTS) =====================
+function cleanWordForTTS(word) {
+  return word.split(/[;,(]/)[0].replace(/-v$/i, '').trim();
+}
+
+let currentAudio = null;
+let playToken = 0;
+
+function stopAudio() {
+  playToken++;
+  if (currentAudio) {
+    currentAudio.onerror = null;
+    currentAudio.onended = null;
+    try { currentAudio.pause(); } catch(e) {}
+    currentAudio = null;
+  }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+function speakFallback(word, token) {
+  if (token !== playToken) return;
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(word);
+    utter.lang = 'en-US';
+    utter.rate = 0.9;
+    speechSynthesis.speak(utter);
+  }
+}
+
+function tryDictionaryAudio(word, token) {
+  if (token !== playToken) return;
+  fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`)
+    .then(res => { if (!res.ok) throw new Error('not found'); return res.json(); })
+    .then(data => {
+      if (token !== playToken) return;
+      const entry = Array.isArray(data) ? data.find(d => d.phonetics && d.phonetics.some(p => p.audio)) : null;
+      const audioUrl = entry ? entry.phonetics.find(p => p.audio).audio : null;
+      if (audioUrl) {
+        const src = audioUrl.startsWith('http') ? audioUrl : ('https:' + audioUrl);
+        const audio = new Audio(src);
+        currentAudio = audio;
+        audio.play().catch(() => speakFallback(word, token));
+      } else {
+        speakFallback(word, token);
+      }
+    })
+    .catch(() => speakFallback(word, token));
+}
+
+function playPronunciation(word, event) {
+  if (event) event.stopPropagation();
+  const clean = cleanWordForTTS(word);
+  if (!clean) return;
+  stopAudio();
+  const token = playToken;
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || token !== playToken) return;
+    fellBack = true;
+    tryDictionaryAudio(clean, token);
+  };
+  const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(clean)}&tl=en&client=tw-ob`);
+  currentAudio = audio;
+  audio.onerror = fallback;
+  audio.play().catch(fallback);
+}
+
+// ===================== RENDER =====================
+let lastViewKey = '';
+function render() {
+  const viewKey = state.screen + '|' + state.index + '|' + (state.cards && state.cards[state.index] ? state.cards[state.index].en : '');
+  if (viewKey !== lastViewKey) { stopAudio(); lastViewKey = viewKey; }
+  const app = document.getElementById('app');
+  if      (state.screen === 'nameInput')  app.innerHTML = renderNameInput();
+  else if (state.screen === 'home')       app.innerHTML = renderHome();
+  else if (state.screen === 'modeSelect') app.innerHTML = renderModeSelect();
+  else if (state.screen === 'flashcard')  app.innerHTML = renderFlashcard();
+  else if (state.screen === 'result')     app.innerHTML = renderResult();
+  else if (state.screen === 'wrong')      app.innerHTML = renderWrong();
+  if (state.screen === 'nameInput') {
+    setTimeout(() => { document.getElementById('nameInputField')?.focus(); }, 50);
+  }
+}
+
+function renderNameInput() {
+  return `<div class="screen"><div class="card fade-in" style="max-width:400px;text-align:center">
+    <h2 style="margin-top:0;color:var(--primary)">📖 리딩튜터 주니어 3</h2>
+    <p style="color:#6b7280;margin-bottom:24px">이름을 입력하면 오답노트가 저장됩니다</p>
+    <input id="nameInputField" type="text" placeholder="이름 입력 (예: 홍길동)"
+      style="width:85%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:12px;font-size:1rem;outline:none;text-align:center;display:block;margin:0 auto"
+      value="${state.studentName}"
+      onkeydown="if(event.key==='Enter')confirmName()"
+      oninput="this.style.borderColor='var(--primary)'" />
+    <br>
+    <button class="btn-primary" style="width:85%;padding:13px;font-size:1rem" onclick="confirmName()">시작하기 ▶</button>
+  </div></div>`;
+}
+
+function renderHome() {
+  const wrongCount = state.wrongNote.length;
+  const sectionCards = Object.entries(SECTIONS).map(([name, data]) => {
+    const key = name;
+    const sc = state.scores[key];
+    const hasScore = sc !== undefined;
+    return `<div class="lesson-card ${data.colorClass}" onclick="selectSection('${name}')">
+      <h3 class="${data.headColor}">📚 ${name}</h3>
+      <p>${data.words.length}개 단어${hasScore ? ` · <strong>${sc}%</strong> 완료` : ''}</p>
+    </div>`;
+  }).join('');
+  return `<div class="screen"><div class="card fade-in">
+    <h2 style="margin-top:0">📖 리딩튜터 주니어 3<br><span style="font-size:1rem;font-weight:500;color:#6b7280">플래시카드 단어 학습</span></h2>
+    <p style="color:var(--primary);font-weight:600;margin:0 0 12px">👤 ${state.studentName}</p>
+    <p style="color:#6b7280;font-size:0.9rem;margin-bottom:14px">섹션을 선택하세요</p>
+    <div class="lesson-grid">${sectionCards}</div>
+    <hr style="border:none;border-top:1px solid #e5e7eb;margin:18px 0">
+    <div style="display:flex;gap:10px">
+      <button class="btn-secondary" style="flex:1" onclick="state.screen='wrong';render()">
+        📝 오답노트 <span class="badge">${wrongCount}</span>
+      </button>
+      <button class="btn-secondary" style="flex:1" onclick="resetAllScores()">🔄 점수 초기화</button>
+    </div>
+    <button onclick="state.screen='nameInput';render()" style="width:100%;margin-top:8px;background:none;border:1px solid #e2e8f0;border-radius:10px;padding:8px;cursor:pointer;color:#9ca3af;font-size:0.82rem">이름 변경</button>
+  </div></div>`;
+}
+
+function renderModeSelect() {
+  const sec = SECTIONS[state.selectedSection];
+  return `<div class="screen"><div class="card fade-in">
+    <button class="exit-btn" onclick="state.screen='home';render()">✕</button>
+    <h3 style="margin-top:0">${state.selectedSection}</h3>
+    <p style="color:#6b7280;font-size:0.9rem">단어 ${sec.words.length}개 · 카드 방향을 선택하세요</p>
+    <div class="section-label">카드 방향</div>
+    <div class="mode-grid">
+      <button class="mode-btn ${state.mode==='en2ko'?'selected':''}" onclick="state.mode='en2ko';render()">
+        🇺🇸 앞 / 🇰🇷 뒤<br><span style="font-size:0.8rem;font-weight:400">영어 → 한국어</span>
+      </button>
+      <button class="mode-btn ${state.mode==='ko2en'?'selected':''}" onclick="state.mode='ko2en';render()">
+        🇰🇷 앞 / 🇺🇸 뒤<br><span style="font-size:0.8rem;font-weight:400">한국어 → 영어</span>
+      </button>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:14px;margin-top:14px;font-size:1rem" onclick="startFlashcards()">
+      🃏 플래시카드 시작!
+    </button>
+    <button class="btn-secondary" style="width:100%;margin-top:8px" onclick="state.screen='home';render()">← 홈으로</button>
+  </div></div>`;
+}
+
+function renderFlashcard() {
+  const word = state.cards[state.index];
+  const total = state.cards.length;
+  const pct = Math.round((state.index / total) * 100);
+  const front = state.mode === 'en2ko' ? word.en : word.ko;
+  const back  = state.mode === 'en2ko' ? word.ko : word.en;
+  const backSub = state.mode === 'en2ko' ? word.en : word.ko;
+  const animClass = state.direction === 'right' ? 'slide-right' : 'slide-left';
+
+  return `<div class="screen"><div class="card fade-in" id="fcCard">
+    <button class="exit-btn" onclick="exitCards()">✕</button>
+    <div class="qnum">${state.selectedSection} &nbsp;|&nbsp; ${state.index+1} / ${total}</div>
+    <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:#9ca3af;margin-bottom:4px">
+      <span>✅ 알아요 ${state.know} &nbsp; ❌ 모르겠어요 ${state.dunno}</span>
+      <span>${pct}%</span>
+    </div>
+
+    <div class="flashcard-scene" onclick="flipCard()">
+      <div class="flashcard-inner ${animClass} ${state.flipped ? 'flipped' : ''}" id="fcInner">
+        <div class="flashcard-face flashcard-front">
+          <div class="flashcard-word-row">
+            <div class="flashcard-word">${front}</div>
+            ${state.mode === 'en2ko' ? `<button class="speak-btn" onclick="playPronunciation('${word.en.replace(/'/g,"\\'")}', event)" title="발음 듣기">🔊</button>` : ''}
+          </div>
+          <div class="tap-hint">👆 탭하면 뜻이 나와요</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="flashcard-meaning-row">
+            <div class="flashcard-meaning">${back}</div>
+            ${state.mode === 'ko2en' ? `<button class="speak-btn" onclick="playPronunciation('${word.en.replace(/'/g,"\\'")}', event)" title="발음 듣기">🔊</button>` : ''}
+          </div>
+          <div class="flashcard-en-back">${backSub}</div>
+        </div>
+      </div>
+    </div>
+
+    ${state.flipped
+      ? `<div class="flashcard-actions">
+          <button class="btn-dunno" onclick="markDunno()">❌ 모르겠어요</button>
+          <button class="btn-know"  onclick="markKnow()">✅ 알아요!</button>
+        </div>`
+      : `<button class="flip-btn" onclick="flipCard()">🔄 뒤집기</button>`
+    }
+
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn-secondary" style="flex:1;font-size:0.85rem" onclick="prevCard()" ${state.index===0?'disabled':''}>◀ 이전</button>
+      <button class="btn-secondary" style="flex:1;font-size:0.85rem" onclick="skipCard()">⏭ 넘어가기</button>
+    </div>
+  </div></div>`;
+}
+
+function renderResult() {
+  const total = state.cards.length;
+  const pct = state.know + state.dunno > 0
+    ? Math.round((state.know / (state.know + state.dunno)) * 100) : 0;
+  let grade = pct >= 90 ? '🏆 완벽해요!' : pct >= 70 ? '👍 잘했어요!' : pct >= 50 ? '📚 조금 더 연습해요' : '💪 다시 도전해봐요';
+  return `<div class="screen"><div class="card fade-in">
+    <h3 style="margin-top:0">플래시카드 완료! ${grade}</h3>
+    <div class="stat-grid">
+      <div class="stat-box" style="background:#f0fdf4">
+        <div class="stat-label">알아요</div>
+        <div class="stat-value" style="color:#16a34a">${state.know}</div>
+      </div>
+      <div class="stat-box" style="background:#fef2f2">
+        <div class="stat-label">몰라요</div>
+        <div class="stat-value" style="color:#ef4444">${state.dunno}</div>
+      </div>
+      <div class="stat-box" style="background:#f8fafc">
+        <div class="stat-label">전체</div>
+        <div class="stat-value" style="color:#64748b">${total}</div>
+      </div>
+    </div>
+    <div style="font-size:2.5rem;font-weight:900;color:var(--primary);margin:10px 0">${pct}%</div>
+    <div style="background:#eef1ff;border-radius:12px;padding:14px;margin:12px 0;font-size:0.9rem;color:#374151">
+      ${state.selectedSection}<br>
+      <span style="font-size:0.82rem;color:#6b7280">총 ${total}장 · ${state.mode === 'en2ko' ? '영어→한국어' : '한국어→영어'} 모드</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+      <button class="btn-primary" onclick="startFlashcards()">🔁 전체 다시 보기</button>
+      <button class="btn-secondary" onclick="retryDunno()" ${state.dunno===0?'disabled':''}>❌ 모르는 카드만 다시 (${state.dunno}장)</button>
+      <button class="btn-secondary" onclick="state.screen='modeSelect';render()">← 섹션 선택으로</button>
+      <button class="btn-secondary" onclick="state.screen='home';render()">🏠 홈으로</button>
+    </div>
+  </div></div>`;
+}
+
+function renderWrong() {
+  const items = state.wrongNote.length === 0
+    ? '<p style="color:#9ca3af;margin:20px 0">오답 노트가 비어있어요! 카드를 공부해보세요 😊</p>'
+    : state.wrongNote.map((w, i) => `<div class="wrong-item">
+        <div>
+          <div class="wd">${w.en}</div>
+          <div class="mn">${w.ko}</div>
+        </div>
+        <div class="wrong-item-actions">
+          <button class="speak-btn small" onclick="playPronunciation('${w.en.replace(/'/g,"\\'")}', event)" title="발음 듣기">🔊</button>
+          <button onclick="deleteWrong(${i})">삭제</button>
+        </div>
+      </div>`).join('');
+  return `<div class="screen"><div class="card fade-in">
+    <h3 style="margin-top:0">📝 오답 노트 (${state.wrongNote.length}개)</h3>
+    <div style="max-height:60vh;overflow-y:auto">${items}</div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      ${state.wrongNote.length > 0 ? `<button class="btn-primary" style="flex:1" onclick="flashFromWrong()">오답 카드 학습</button>` : ''}
+      <button class="btn-secondary" style="flex:1" onclick="resetWrong()">전체 초기화</button>
+      <button class="btn-secondary" style="flex:1" onclick="state.screen='home';render()">홈으로</button>
+    </div>
+    ${state.wrongNote.length > 0 ? `<button id="btnCapture" class="btn-primary" style="width:100%;margin:8px 0 0" onclick="captureWrongNote()">📸 이미지 저장</button>` : ''}
+  </div></div>`;
+}
+
+// ===================== ACTIONS =====================
+function selectSection(name) {
+  state.selectedSection = name;
+  state.screen = 'modeSelect';
+  render();
+}
+
+function startFlashcards() {
+  const words = SECTIONS[state.selectedSection].words;
+  state.cards = shuffle(words);
+  state.index = 0; state.know = 0; state.dunno = 0;
+  state.flipped = false; state.direction = 'right';
+  state.screen = 'flashcard'; render();
+}
+
+function flipCard() {
+  state.flipped = !state.flipped;
+  render();
+}
+
+function markKnow() {
+  state.know++;
+  confetti({ particleCount: 50, spread: 55, origin: { y: 0.65 }, colors: ['#22c55e','#86efac','#fff'] });
+  nextCard('right');
+}
+
+function markDunno() {
+  state.dunno++;
+  addToWrong(state.cards[state.index]);
+  nextCard('right');
+}
+
+function skipCard() {
+  nextCard('right');
+}
+
+function prevCard() {
+  if (state.index === 0) return;
+  state.index--;
+  state.flipped = false;
+  state.direction = 'left';
+  render();
+}
+
+function nextCard(dir) {
+  state.direction = dir || 'right';
+  if (state.index < state.cards.length - 1) {
+    state.index++;
+    state.flipped = false;
+    render();
+  } else {
+    // save score
+    const sc = state.know + state.dunno > 0
+      ? Math.round((state.know / (state.know + state.dunno)) * 100) : 0;
+    state.scores[state.selectedSection] = sc;
+    localStorage.setItem(scoreKey(state.studentName), JSON.stringify(state.scores));
+    state.screen = 'result'; render();
+  }
+}
+
+function retryDunno() {
+  // retry only dunno cards (those in wrongNote that belong to this section)
+  const secWords = SECTIONS[state.selectedSection].words;
+  const dunnoCards = state.wrongNote.filter(w => secWords.some(sw => sw.en === w.en));
+  if (dunnoCards.length === 0) { startFlashcards(); return; }
+  state.cards = shuffle(dunnoCards);
+  state.index = 0; state.know = 0; state.dunno = 0;
+  state.flipped = false; state.direction = 'right';
+  state.screen = 'flashcard'; render();
+}
+
+function flashFromWrong() {
+  if (state.wrongNote.length === 0) return;
+  state.selectedSection = '오답노트';
+  state.cards = shuffle([...state.wrongNote]);
+  state.index = 0; state.know = 0; state.dunno = 0;
+  state.flipped = false; state.direction = 'right';
+  state.screen = 'flashcard'; render();
+}
+
+function exitCards() { state.screen = 'home'; render(); }
+
+function addToWrong(word) {
+  if (!state.wrongNote.find(w => w.en === word.en)) {
+    state.wrongNote.push(word);
+    localStorage.setItem(wrongKey(state.studentName), JSON.stringify(state.wrongNote));
+  }
+}
+function deleteWrong(i) {
+  state.wrongNote.splice(i, 1);
+  localStorage.setItem(wrongKey(state.studentName), JSON.stringify(state.wrongNote));
+  render();
+}
+function resetWrong() {
+  state.wrongNote = [];
+  localStorage.setItem(wrongKey(state.studentName), JSON.stringify([]));
+  render();
+}
+function resetAllScores() {
+  if (confirm('모든 학습 기록을 초기화할까요?')) {
+    state.scores = {};
+    localStorage.setItem(scoreKey(state.studentName), JSON.stringify({}));
+    render();
+  }
+}
+
+function confirmName() {
+  const inp  = document.getElementById('nameInputField');
+  const name = inp ? inp.value.trim() : state.studentName;
+  if (!name) { if (inp) inp.style.borderColor = '#ef4444'; return; }
+  state.studentName = name;
+  localStorage.setItem('studentName_' + APP_ID, name);
+  loadUserData();
+  state.screen = 'home';
+  render();
+}
+
+// ===================== CAPTURE =====================
+function captureWrongNote() {
+    if (!state.wrongNote.length) return;
+
+    const btn = document.getElementById('btnCapture');
+    if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
+
+    const container = document.createElement('div');
+    container.style.position = 'absolute';
+    container.style.left = '-9999px';
+    container.style.top = '-9999px';
+    container.style.width = '600px';
+    container.style.padding = '35px';
+    container.style.borderRadius = '24px';
+    container.style.backgroundColor = '#ffffff';
+    container.style.color = '#1e293b';
+    container.style.fontFamily = 'ui-sans-serif, system-ui, -apple-system, sans-serif';
+    container.style.boxShadow = '0 20px 25px -5px rgb(0 0 0 / 0.1)';
+
+    const timeStr = new Date().toLocaleString('ko-KR', {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+    });
+    const displayName = state.studentName || '학생';
+
+    container.innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #f1f5f9;padding-bottom:24px;margin-bottom:24px">
+            <div style="display:inline-block;background-color:#eef1ff;color:#5c73e7;font-weight:800;font-size:0.8rem;padding:6px 14px;border-radius:9999px;margin-bottom:12px;letter-spacing:0.05em;text-transform:uppercase">WRONG VOCABULARY NOTES</div>
+            <h1 style="color:#4f46e5;margin:0 0 8px 0;font-size:1.85rem;font-weight:800;letter-spacing:-0.025em">📝 ${displayName} 학생의 오답노트</h1>
+            <p style="color:#64748b;margin:0;font-size:0.95rem;font-weight:500">리딩튜터 주니어 3 (섹션 1-10)</p>
+            <p style="color:#94a3b8;margin:6px 0 0 0;font-size:0.8rem;font-weight:400">캡처 일시: ${timeStr}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;background-color:#faf5ff;border:1px solid #f3e8ff;padding:12px 18px;border-radius:12px">
+            <span style="font-weight:700;color:#6b21a8;font-size:0.95rem">총 학습 누적 오답 개수</span>
+            <span style="font-weight:800;color:#7e22ce;font-size:1.25rem">${state.wrongNote.length} 개</span>
+        </div>
+        <div style="border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;background-color:#ffffff">
+            <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.95rem">
+                <thead>
+                    <tr style="background-color:#f8fafc;border-bottom:1px solid #e2e8f0">
+                        <th style="padding:14px 20px;font-weight:700;color:#334155;font-size:0.9rem;width:45%;text-transform:uppercase;letter-spacing:0.05em">단어 (ENGLISH)</th>
+                        <th style="padding:14px 20px;font-weight:700;color:#334155;font-size:0.9rem;width:55%;text-transform:uppercase;letter-spacing:0.05em">의미 (KOREAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${state.wrongNote.map((item, idx) => `
+                        <tr style="border-bottom:1px solid #f1f5f9;background-color:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'}">
+                            <td style="padding:12px 20px;font-weight:800;color:#0f172a;font-size:1.05rem">${item.en}</td>
+                            <td style="padding:12px 20px;color:#334155;font-weight:600;font-size:0.95rem">${item.ko}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top:32px;text-align:center;color:#94a3b8;font-size:0.8rem;border-top:2px dashed #f1f5f9;padding-top:20px;font-weight:500">
+            📖 리딩튜터 주니어 3 • 플래시카드 단어 학습
+        </div>
+    `;
+
+    document.body.appendChild(container);
+
+    html2canvas(container, {
+        useCORS: true,
+        scale: Math.min(2.2, Math.sqrt(16000000 / (container.offsetWidth * container.offsetHeight))),
+        backgroundColor: '#ffffff',
+        logging: false
+    }).then(canvas => {
+        const link = document.createElement('a');
+        const dateStr = new Date().toLocaleDateString('sv-SE');
+        link.download = `${displayName}_리딩튜터주니어3_오답노트_${dateStr}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        document.body.removeChild(container);
+        if (btn) { btn.disabled = false; btn.textContent = '📸 이미지 저장'; }
+    }).catch(err => {
+        console.error('캡처 오류:', err);
+        document.body.removeChild(container);
+        if (btn) { btn.disabled = false; btn.textContent = '📸 이미지 저장'; }
+        alert('이미지 저장 중 오류가 발생했습니다.');
+    });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (state.screen !== 'flashcard') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'Alt') {
+    e.preventDefault();
+    const word = state.cards[state.index];
+    if (word) playPronunciation(word.en, e);
+    return;
+  }
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (!state.flipped) {
+      flipCard();
+    } else {
+      skipCard();
+    }
+  }
+});
+
+loadUserData();
+render();
+</script>
+</body>
+</html>
