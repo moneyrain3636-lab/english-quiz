@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YBM(박준언) 중2 7과 변형문제 [고난도 SET]</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+ruby.evh{ruby-position:under;ruby-align:center;margin:0 3px}
+ruby.evh rt{font-size:12.5px;line-height:1.3;padding-top:2px;white-space:nowrap}
+.opt ruby.evh rt{font-size:12px}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>YBM(박준언) 중2 7과 [고난도 SET]</h1>
+  <div class="sub">중2 내신 · 7과 Taxes · 고난도 변형<br>20문항 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 힌트 보기<br>막히면 <b>Easy 모드</b>로 근거 보기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "ybm_g2_l7_tax_hard_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "YBM(박준언) 중2 7과 변형문제 [고난도 SET]";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+ {
+  "t": "T1",
+  "tag": "[주제찾기] 1",
+  "prompt": "다음 글의 주제로 가장 적절한 것은?",
+  "s": [
+   "Roads are built and schools are run with a lot of money, and taxes are where that money comes from. Some teenagers say taxes have nothing to do with them. They have no jobs, so they think they pay nothing. But that idea leaves out one fact: teenagers are already among the people who pay."
+  ],
+  "opts": [
+   "how teenagers can stop paying taxes until they get jobs",
+   "why teenagers should get jobs so that they can pay income tax",
+   "how money paid only by teenagers is used to build roads and run schools",
+   "that teenagers, too, already pay taxes that help run the country",
+   "why running schools needs more money than building roads"
+  ],
+  "ans": 4,
+  "exp": [
+   "세금을 멈추는 방법은 나오지 않는다. 오히려 이미 내고 있다고 한다.",
+   "일자리를 얻어야 한다는 내용은 없다. 십 대가 이미 낸다는 것이 핵심이다.",
+   "only가 틀리다. 세금은 모든 사람이 조금씩 내는 돈이다.",
+   "십 대는 세금과 무관하다는 생각을 뒤집어, 십 대도 이미 세금을 내는 사람들 중 하나라고 말한다. 정답.",
+   "도로와 학교 중 어느 쪽에 돈이 더 드는지는 비교하지 않는다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "already among the people who pay",
+    "이미 내는 사람들 중 하나",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "주제 찾기",
+    "반박되는 생각 뒤의 핵심 문장",
+    "But 뒤를 본다"
+   ]
+  ]
+ },
+ {
+  "t": "T1",
+  "tag": "[주제찾기] 2",
+  "prompt": "다음 글의 주제로 가장 적절한 것은?",
+  "s": [
+   "Long ago, taxes were already collected so that people could be kept safe and land could be managed. In 1696, England needed a lot of money after fighting France for a long time. Windows were then chosen as a way to make rich people pay more, because the large houses they lived in usually had many windows."
+  ],
+  "opts": [
+   "why England used windows to collect more money from rich people in 1696",
+   "how rich people in England avoided paying taxes after the war",
+   "why countries today collect taxes only to manage land",
+   "a long war that was started because England taxed windows",
+   "a tax made to count the windows of every house in France"
+  ],
+  "ans": 1,
+  "exp": [
+   "전쟁 뒤 돈이 필요했던 영국이 부자에게 더 걷으려고 창문을 택한 이유를 설명한다. 정답.",
+   "부자가 세금을 피한 것이 아니라 더 내게 하려고 만든 세금이다.",
+   "today와 only가 틀리다. 옛날 이야기이며 목적도 안전과 땅 관리 두 가지이다.",
+   "인과가 반대이다. 긴 전쟁 뒤에 돈이 필요해 창문세를 만들었다.",
+   "프랑스의 집이 아니라 영국의 창문에 세금을 매겼다. every도 본문과 다르다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "make rich people pay more",
+    "부자에게 더 걷기 위해",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "함정",
+    "주체·시기·인과 바꾸기",
+    "France/England, today, because 확인"
+   ]
+  ]
+ },
+ {
+  "t": "T2",
+  "tag": "[내용일치] 3",
+  "prompt": "다음 글의 내용과 일치하지 않는 것은?",
+  "s": [
+   "A person who earns money by working pays income tax. Sales tax is paid by everyone on things that are bought; bread is one example of such a thing. Property tax is paid by people who own a house or land."
+  ],
+  "opts": [
+   "소득세는 일해서 돈을 버는 사람과 관련이 있다.",
+   "판매세는 물건을 사는 모든 사람이 낸다.",
+   "빵을 사는 경우에도 판매세가 붙는다.",
+   "재산세는 집을 소유한 사람뿐 아니라 땅을 소유한 사람도 낸다.",
+   "소득세를 내는 사람은 판매세를 내지 않는다."
+  ],
+  "ans": 5,
+  "exp": [
+   "earn money by working과 일치한다.",
+   "everyone on things that are bought와 일치한다.",
+   "bread is one example과 일치한다.",
+   "own a house or land와 일치한다. or를 '뿐 아니라 ~도'로 읽어야 한다.",
+   "판매세는 모든 사람이 낸다고 했으므로, 소득세를 내는 사람이 판매세를 내지 않는다는 말은 틀리다. 정답."
+  ],
+  "ev": [
+   [
+    "근거",
+    "paid by everyone",
+    "모든 사람이 낸다",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "범위 함정",
+    "everyone / only / or",
+    "범위 단어를 먼저 본다"
+   ]
+  ]
+ },
+ {
+  "t": "T2",
+  "tag": "[내용일치] 4",
+  "prompt": "다음 글의 내용과 일치하지 않는 것은?",
+  "s": [
+   "After a long war with France, England needed a lot of money in 1696. To make rich people pay more, a tax was put on windows. Rich people usually lived in large houses, and such houses had many windows, so a house with more windows brought more tax."
+  ],
+  "opts": [
+   "1696년에 영국은 많은 돈이 필요했다.",
+   "창문세는 프랑스와의 긴 전쟁 뒤에 만들어졌다.",
+   "영국은 부유한 사람들이 더 많이 내도록 하려고 했다.",
+   "부유한 사람들은 예외 없이 창문이 많은 큰 집에 살았다.",
+   "창문이 더 많은 집은 더 많은 세금을 냈다."
+  ],
+  "ans": 4,
+  "exp": [
+   "needed a lot of money in 1696과 일치한다.",
+   "after a long war with France와 일치한다.",
+   "to make rich people pay more와 일치한다.",
+   "본문은 usually(대체로)라고 했을 뿐이다. '예외 없이'는 범위를 넓힌 함정이다. 정답.",
+   "more windows brought more tax와 일치한다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "usually",
+    "대체로 ≠ 예외 없이",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "범위 함정",
+    "usually → 항상/예외 없이 ✕",
+    "정도 표현 확인"
+   ]
+  ]
+ },
+ {
+  "t": "T3",
+  "tag": "[괄호의미] 5",
+  "prompt": "다음 글의 밑줄 친 문장이 의미하는 바로 가장 적절한 것은?",
+  "s": [
+   "A family needs money to run its home, and a country is no different. [[Taxes are like money in a piggy bank for a country.]] A little is put in by everyone, and what is collected is then used for public things such as roads and schools."
+  ],
+  "opts": [
+   "도로와 학교를 만드는 사람들만 내는 돈과 같다.",
+   "국가가 모든 사람에게서 조금씩 모아 공공의 일에 쓰는 돈과 같다.",
+   "국가가 부유한 사람에게서만 모아 두었다가 쓰지 않는 돈과 같다.",
+   "각 가정이 자기 집을 운영하기 위해 모아 두는 돈과 같다.",
+   "모든 사람이 같은 금액을 내고 각자 그대로 돌려받는 돈과 같다."
+  ],
+  "ans": 2,
+  "exp": [
+   "내는 사람은 도로·학교를 만드는 사람이 아니라 모든 사람이다.",
+   "everyone이 조금씩 넣고 공공의 일에 쓰인다는 뒤 문장이 비유를 풀어 준다. 정답.",
+   "only에 해당하는 내용이 없고, 모아 둔 돈은 실제로 쓰인다.",
+   "저금통은 가정이 아니라 국가를 위한 것이다.",
+   "같은 금액이라는 말도, 돌려받는다는 말도 없다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "A little is put in by everyone",
+    "모든 사람이 조금씩",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "비유 해석",
+    "비유 뒤의 설명 문장",
+    "뒤 문장이 뜻을 푼다"
+   ]
+  ]
+ },
+ {
+  "t": "T3",
+  "tag": "[괄호의미] 6",
+  "prompt": "다음 글의 밑줄 친 문장이 의미하는 바로 가장 적절한 것은?",
+  "s": [
+   "Taxes are all around us and pay for things used every day. Life can be made better by them, but needed services cannot be received if they are wasted. That is why they must be used wisely. [[We need to see that taxes are used the right way.]]"
+  ],
+  "opts": [
+   "세금이 낭비되지 않고 필요한 서비스를 위해 쓰이는지 살펴야 한다.",
+   "세금을 내는 날짜가 올바른지 확인해야 한다.",
+   "세금이 쓰이는 길을 우리가 직접 만들어야 한다.",
+   "세금이 올바른 사람에게서만 걷히는지 살펴야 한다.",
+   "세금이 더 많이 걷히는지 확인해야 한다."
+  ],
+  "ans": 1,
+  "exp": [
+   "see that은 '~인지 확인하다', the right way는 '올바른 방식'이다. 앞의 낭비 이야기와 연결된다. 정답.",
+   "right way는 날짜가 아니라 방식이다.",
+   "way를 '길'로 직역한 함정이다.",
+   "걷히는 대상이 아니라 쓰이는 방식을 말하고 있다.",
+   "초점은 걷는 양이 아니라 쓰이는 방식이다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "must be used wisely",
+    "현명하게 쓰여야 한다",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "표현 해석",
+    "see that ~ / the right way",
+    "확인하다 / 올바른 방식"
+   ]
+  ]
+ },
+ {
+  "t": "T4",
+  "tag": "[어휘추론] 7",
+  "prompt": "다음 글의 (A), (B), (C)의 각 네모 안에서 문맥에 맞는 낱말로 가장 적절한 것은?",
+  "s": [
+   "Life can be made (A) [ better / worse ] by taxes. But the services we need may not reach us if taxes are (B) [ wasted / saved ]. That is why taxes have to be used (C) [ wisely / carelessly ]."
+  ],
+  "opts": [
+   "(A) worse - (B) wasted - (C) wisely",
+   "(A) better - (B) wasted - (C) carelessly",
+   "(A) worse - (B) saved - (C) wisely",
+   "(A) better - (B) wasted - (C) wisely",
+   "(A) better - (B) saved - (C) carelessly"
+  ],
+  "ans": 4,
+  "exp": [
+   "(A)가 틀리다. 세금은 삶을 더 좋게 만들 수 있다.",
+   "(C)가 틀리다. 낭비를 막으려면 현명하게 써야 한다.",
+   "(A)와 (B)가 틀리다.",
+   "삶이 더 좋아지고, 낭비되면 서비스를 못 받으므로 현명하게 써야 한다. 정답.",
+   "(B)와 (C)가 틀리다. 아끼면 서비스를 못 받는 것이 아니다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "may not reach us if",
+    "~하면 닿지 않을 수 있다",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "어휘 추론",
+    "But / That is why",
+    "연결어가 방향을 정한다"
+   ]
+  ]
+ },
+ {
+  "t": "T4",
+  "tag": "[어휘추론] 8",
+  "prompt": "다음 글의 (A), (B), (C)의 각 네모 안에서 문맥에 맞는 낱말로 가장 적절한 것은?",
+  "s": [
+   "It was not poor people that England wanted to make pay (A) [ more / less ] in 1696. The houses of (B) [ rich / poor ] people were usually large and had (C) [ many / few ] windows, so windows were taxed."
+  ],
+  "opts": [
+   "(A) more - (B) rich - (C) few",
+   "(A) more - (B) rich - (C) many",
+   "(A) less - (B) poor - (C) few",
+   "(A) more - (B) poor - (C) many",
+   "(A) less - (B) rich - (C) many"
+  ],
+  "ans": 2,
+  "exp": [
+   "(C)가 틀리다. 큰 집에는 창문이 많았다.",
+   "가난한 사람이 아니므로 부자에게 더 걷으려 했고, 그 집에는 창문이 많았다. 정답.",
+   "(A), (B), (C) 모두 틀리다.",
+   "(B)가 틀리다. 큰 집에 사는 쪽은 부유한 사람들이다.",
+   "(A)가 틀리다. not poor people이므로 더 내게 하려는 쪽은 부자이고, 양은 more이다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "not poor people",
+    "가난한 사람이 아니다",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "부정 함정",
+    "It was not A that ~",
+    "A가 아님을 먼저 확정"
+   ]
+  ]
+ },
+ {
+  "t": "T5",
+  "tag": "[어법추론] 9",
+  "prompt": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+  "s": [
+   "[[① Building roads and running schools]] [[② needs]] a lot of money. The money [[③ is collected]] from everyone and used for public things. Teenagers may think they pay nothing, but they [[④ do pay]] taxes. Let's [[⑤ to learn]] how taxes are used."
+  ],
+  "opts": [
+   "①",
+   "②",
+   "③",
+   "④",
+   "⑤"
+  ],
+  "ans": 5,
+  "exp": [
+   "동명사구가 주어이므로 바르다.",
+   "동명사구 주어는 단수 취급하므로 needs가 맞다. 복수 명사에 속으면 안 된다.",
+   "돈이 걷히는 대상이므로 수동태가 맞다.",
+   "do는 동사를 강조하는 조동사로 바르다.",
+   "Let's 뒤에는 동사원형이 와야 한다. to learn → learn. 정답."
+  ],
+  "ev": [
+   [
+    "?",
+    "to learn",
+    "Let's 뒤에는?",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "어법",
+    "동명사구 주어 단수 · Let's + 동사원형",
+    "겉모습에 속지 않기"
+   ]
+  ]
+ },
+ {
+  "t": "T5",
+  "tag": "[어법추론] 10",
+  "prompt": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+  "s": [
+   "[[① Thanks to]] taxes, free education [[② is given]] at middle school. The clean air and water [[③ which we need]] are paid for by taxes. People can ask the country [[④ to put]] more streetlights in dark places. If taxes are wasted, they must [[⑤ used]] wisely from now on."
+  ],
+  "opts": [
+   "①",
+   "②",
+   "③",
+   "④",
+   "⑤"
+  ],
+  "ans": 5,
+  "exp": [
+   "Thanks to는 '~ 덕분에'로 바르다.",
+   "교육이 주어지는 대상이므로 수동태가 맞다.",
+   "which we need는 목적격 관계대명사절로 바르다.",
+   "ask + 목적어 + to부정사로 바르다.",
+   "must 뒤에는 동사원형 be가 필요하고, 세금은 쓰이는 대상이므로 must be used가 되어야 한다. 정답."
+  ],
+  "ev": [
+   [
+    "?",
+    "must used",
+    "must 뒤에는?",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "어법",
+    "must be used",
+    "조동사 + be + 과거분사"
+   ]
+  ]
+ },
+ {
+  "t": "T6",
+  "tag": "[빈칸추론] 11",
+  "prompt": "다음 빈칸에 들어갈 말로 가장 적절한 것은?",
+  "s": [
+   "A family needs money to run its home. In just the same way, ______. A little is put in by everyone, and what is collected is used for roads and schools."
+  ],
+  "opts": [
+   "a country also needs money to be run",
+   "a country needs money only from rich families",
+   "every family must run a country",
+   "roads and schools run a family",
+   "a piggy bank needs a country to run it"
+  ],
+  "ans": 1,
+  "exp": [
+   "In just the same way가 가정과 국가를 같은 관계로 잇는다. 정답.",
+   "only from rich families가 뒤의 everyone과 충돌한다.",
+   "가족과 국가의 역할을 뒤바꾼 함정이다.",
+   "주어와 목적어가 뒤바뀌었다.",
+   "저금통 비유는 뒤에 나오며, 빈칸은 국가도 돈이 필요하다는 자리이다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "In just the same way",
+    "마찬가지로",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "빈칸 추론",
+    "연결어 + 뒤 문장의 everyone",
+    "앞뒤를 함께 본다"
+   ]
+  ]
+ },
+ {
+  "t": "T6",
+  "tag": "[빈칸추론] 12",
+  "prompt": "다음 빈칸에 들어갈 말로 가장 적절한 것은?",
+  "s": [
+   "Taxes pay for things that are used every day, and life can be made better by them. But if they are wasted, ______. So they must be used wisely, and we need to see that they are used the right way."
+  ],
+  "opts": [
+   "we must waste them more wisely",
+   "services will pay taxes for us",
+   "our lives will be made better by the waste",
+   "we may not get the services that we need",
+   "we will get more services than we need"
+  ],
+  "ans": 4,
+  "exp": [
+   "waste와 wisely를 억지로 붙인 함정이다. 현명하게 '사용'해야 한다.",
+   "서비스가 세금을 내는 것이 아니다. 주체가 뒤바뀌었다.",
+   "낭비가 삶을 좋게 만든다는 말은 앞 내용과 반대이다.",
+   "But 뒤에는 낭비의 나쁜 결과가 와야 하고, So의 결론과도 이어진다. 정답.",
+   "낭비의 결과와 반대이다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "But if they are wasted",
+    "그러나 낭비되면",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "빈칸 추론",
+    "But의 대조 + So의 결론",
+    "빈칸은 원인이 되는 결과"
+   ]
+  ]
+ },
+ {
+  "t": "T7",
+  "tag": "[무관문장] 13",
+  "prompt": "다음 글에서 전체 흐름과 관계없는 문장은?",
+  "s": [
+   "Taxes do a lot of good things for us. ① Free education at middle school is given thanks to taxes. ② The clean air and water that we need are also paid for by taxes. ③ Many students like to eat bread near their schools every day. ④ Taxes also pay for streetlights, which are used for our safety. ⑤ So people can ask the country to put more streetlights in dark places."
+  ],
+  "opts": [
+   "①",
+   "②",
+   "③",
+   "④",
+   "⑤"
+  ],
+  "ans": 3,
+  "exp": [
+   "세금이 하는 좋은 일의 첫 번째 예시이다.",
+   "환경에 쓰인다는 두 번째 예시이다.",
+   "학교·빵이라는 단어는 본문 소재와 겹치지만, 세금이 하는 일과는 관계가 없다. 정답.",
+   "also로 이어지는 안전의 예시이다.",
+   "④의 가로등을 받아 So로 결론을 맺는다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "good things for us",
+    "우리를 위한 좋은 일",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "무관문장",
+    "단어가 겹쳐도 흐름이 다르면 무관",
+    "소재가 아니라 기능을 본다"
+   ]
+  ]
+ },
+ {
+  "t": "T7",
+  "tag": "[무관문장] 14",
+  "prompt": "다음 글에서 전체 흐름과 관계없는 문장은?",
+  "s": [
+   "Taxes have a long history. ① Even long ago, they were collected to keep people safe and manage land. ② In 1696, after a long war with France, England needed a lot of money. ③ Some old houses with many windows are still loved by people who visit England today. ④ England wanted rich people to pay more taxes. ⑤ So a tax was put on windows, and more windows meant more tax."
+  ],
+  "opts": [
+   "①",
+   "②",
+   "③",
+   "④",
+   "⑤"
+  ],
+  "ans": 3,
+  "exp": [
+   "오랜 역사를 뒷받침한다.",
+   "창문세가 생긴 배경이다.",
+   "창문·영국이라는 단어는 겹치지만 오늘날 방문객 이야기는 세금의 역사 흐름과 무관하다. 정답.",
+   "②의 돈이 필요한 상황에서 이어지는 목적이다.",
+   "So로 결과를 말하며 글을 맺는다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "long history",
+    "오랜 역사",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "무관문장",
+    "today가 만드는 시간 이탈",
+    "시간 흐름도 확인"
+   ]
+  ]
+ },
+ {
+  "t": "T8",
+  "tag": "[문장순서] 15",
+  "prompt": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+  "s": [
+   "Taxes have been collected since long ago to keep people safe and manage land.",
+   "(A) So a tax was put on windows.",
+   "(B) In 1696, after a long war with France, England needed a lot of money and wanted rich people to pay more.",
+   "(C) Their large houses usually had many windows, and more windows meant more tax."
+  ],
+  "opts": [
+   "(C) - (A) - (B)",
+   "(C) - (B) - (A)",
+   "(A) - (C) - (B)",
+   "(B) - (C) - (A)",
+   "(B) - (A) - (C)"
+  ],
+  "ans": 5,
+  "exp": [
+   "(C)의 Their가 가리킬 대상이 앞에 없다.",
+   "(C)가 처음에 올 수 없는 이유는 위와 같다.",
+   "(A)의 So가 받을 원인이 앞에 없다.",
+   "(C)의 Their가 가리킬 rich people은 (B)에 있지만, 창문세(A)가 소개되기 전에 창문 이야기가 나온다.",
+   "배경(B) → 결과(A) → 그 이유 설명(C)의 순서이다. 정답."
+  ],
+  "ev": [
+   [
+    "근거",
+    "Their large houses",
+    "Their = rich people",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "문장순서",
+    "대명사 Their · 연결어 So",
+    "가리키는 대상을 찾는다"
+   ]
+  ]
+ },
+ {
+  "t": "T8",
+  "tag": "[문장순서] 16",
+  "prompt": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+  "s": [
+   "Your family needs money to run your home.",
+   "(A) In just the same way, countries need money, too.",
+   "(B) Everyone puts a little money into it, and then that money is used for public things like roads and schools.",
+   "(C) Taxes are like money in a piggy bank for a country."
+  ],
+  "opts": [
+   "(A) - (C) - (B)",
+   "(B) - (A) - (C)",
+   "(B) - (C) - (A)",
+   "(C) - (A) - (B)",
+   "(C) - (B) - (A)"
+  ],
+  "ans": 1,
+  "exp": [
+   "비유 연결(A) → 저금통 비유(C) → it을 받아 설명(B)의 순서이다. 정답.",
+   "(B)의 it이 가리킬 piggy bank가 앞에 없다.",
+   "(B)가 처음에 올 수 없고, (A)의 In just the same way도 마지막에 오면 연결이 끊긴다.",
+   "(C)가 먼저 오면 가족 이야기에서 국가의 저금통으로 건너뛴다.",
+   "(C)가 먼저 오는 순서는 같은 이유로 어색하다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "into it",
+    "it = piggy bank",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "문장순서",
+    "it의 선행사 찾기",
+    "대명사가 순서를 정한다"
+   ]
+  ]
+ },
+ {
+  "t": "T9",
+  "tag": "[문장삽입] 17",
+  "prompt": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?",
+  "s": [
+   "[주어진 문장] Taxes are used for our environment.",
+   "Taxes do a lot of good things for us! ( ① ) Thanks to taxes, we get free education at middle school. ( ② ) They pay for the clean air and water which we need. ( ③ ) Taxes also pay for our safety, like streetlights by roads. ( ④ ) So, you can ask the country to put more streetlights in dark places. ( ⑤ )"
+  ],
+  "opts": [
+   "①",
+   "②",
+   "③",
+   "④",
+   "⑤"
+  ],
+  "ans": 2,
+  "exp": [
+   "①에 넣으면 교육 문장이 환경의 일반 진술과 구체적 설명 사이에 낀다.",
+   "환경이라는 일반 진술 뒤에 깨끗한 공기와 물이라는 구체적 설명이 이어진다. 정답.",
+   "구체적 설명이 일반 진술보다 먼저 나온다.",
+   "also가 받을 앞의 예시가 없어진다.",
+   "So 결론 뒤에 환경 이야기가 갑자기 나온다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "clean air and water",
+    "환경의 구체적 예",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "문장삽입",
+    "일반 진술 → 구체적 설명",
+    "also의 앞 예시 확인"
+   ]
+  ]
+ },
+ {
+  "t": "T9",
+  "tag": "[문장삽입] 18",
+  "prompt": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?",
+  "s": [
+   "[주어진 문장] But if they are wasted, we can't get the services that we need.",
+   "Taxes are all around us. ( ① ) They pay for things that we use every day. ( ② ) They can make our lives better. ( ③ ) So, taxes must be used wisely. ( ④ ) We need to see that taxes are used the right way. ( ⑤ )"
+  ],
+  "opts": [
+   "①",
+   "②",
+   "③",
+   "④",
+   "⑤"
+  ],
+  "ans": 3,
+  "exp": [
+   "But이 대조할 긍정 내용이 아직 없다.",
+   "낭비 이야기 뒤에 삶을 좋게 만든다는 긍정 내용이 이어져 대조가 깨진다.",
+   "긍정 내용 뒤에 But으로 위험을 말하고, So 결론으로 이어진다. 정답.",
+   "So 결론이 원인보다 앞에 놓인다.",
+   "결론 뒤에 다시 문제를 꺼내는 흐름이 된다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "So, taxes must be used wisely",
+    "결론 앞에는 원인이",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "문장삽입",
+    "But의 대조 · So의 결과",
+    "연결어 앞뒤를 본다"
+   ]
+  ]
+ },
+ {
+  "t": "T10",
+  "tag": "[문단요약] 19",
+  "prompt": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+  "s": [
+   "Taxes do a lot of good things for us. Free education at middle school is given thanks to taxes, and the clean air and water that we need are paid for by them. Streetlights for our safety are also paid for by taxes. But if taxes are wasted, the services that we need cannot be received, so they must be used wisely.",
+   "▶ 요약문 Taxes (A) our lives in many ways, but they can help us only when they are (B) wisely."
+  ],
+  "opts": [
+   "(A) limit - (B) used",
+   "(A) improve - (B) used",
+   "(A) ignore - (B) collected",
+   "(A) harm - (B) saved",
+   "(A) improve - (B) wasted"
+  ],
+  "ans": 2,
+  "exp": [
+   "limit이 틀리다. 세금은 삶을 제한하지 않는다.",
+   "삶을 좋게 만들고(improve), 현명하게 사용될(used) 때만 도움이 된다. only when에 주목한다. 정답.",
+   "ignore와 collected 모두 핵심과 다르다. 걷는 것이 아니라 쓰는 것이 핵심이다.",
+   "harm은 본문과 반대이고 saved는 나오지 않는다.",
+   "wasted는 정반대이다. 낭비되면 서비스를 못 받는다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "only when",
+    "~할 때만",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "요약",
+    "only when의 조건",
+    "조건을 뒤집는 오답 주의"
+   ]
+  ]
+ },
+ {
+  "t": "T10",
+  "tag": "[문단요약] 20",
+  "prompt": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+  "s": [
+   "A family needs money to run its home, and a country is no different. A little money is put in by everyone, and what is collected is used for public things. In 1696, England needed a lot of money after a long war with France, so windows were taxed to make rich people pay more.",
+   "▶ 요약문 Countries collect a little money from (A) to run the country, and in 1696 England taxed windows because it wanted (B) people to pay more."
+  ],
+  "opts": [
+   "(A) rich people only - (B) poor",
+   "(A) a few people - (B) rich",
+   "(A) everyone - (B) rich",
+   "(A) everyone - (B) poor",
+   "(A) teenagers only - (B) rich"
+  ],
+  "ans": 3,
+  "exp": [
+   "rich people only와 poor 모두 틀리다.",
+   "a few people이 틀리다. 모든 사람이 조금씩 낸다.",
+   "모든 사람(everyone)에게서 걷고, 부유한(rich) 사람들이 더 내게 하려 했다. 정답.",
+   "poor가 틀리다. 창문세는 부자를 겨냥했다.",
+   "teenagers only가 틀리다. 십 대도 낸다는 것이지 십 대만 내는 것이 아니다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "by everyone",
+    "모든 사람이 낸다",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "요약",
+    "everyone ≠ only",
+    "범위 함정 최종 확인"
+   ]
+  ]
+ }
+];
+
+const TYPE_NAME={T1:"[주제찾기]",T2:"[내용일치]",T3:"[괄호의미]",T4:"[어휘추론]",T5:"[어법추론]",T6:"[빈칸추론]",T7:"[무관문장]",T8:"[문장순서]",T9:"[문장삽입]",T10:"[문단요약]"};
+const TYPE_SHORT={T1:"주제찾기",T2:"내용일치",T3:"괄호의미",T4:"어휘추론",T5:"어법추론",T6:"빈칸추론",T7:"무관문장",T8:"문장순서",T9:"문장삽입",T10:"문단요약"};
+const ansArr=q=>Array.isArray(q.ans)?q.ans:[q.ans];
+const isMulti=q=>Array.isArray(q.ans);
+const selArr=(q,a)=>isMulti(q)?((a.sels||[]).slice().sort()):(a.sel?[a.sel]:[]);
+const ansTxt=q=>ansArr(q).map(n=>CIRC[n-1]).join(", ");
+const selTxt=(q,a)=>selArr(q,a).map(n=>CIRC[n-1]).join(", ");
+const hasSel=(q,a)=>selArr(q,a).length===ansArr(q).length;
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_ybmg2l7hard_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(G|B|M|W|A):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" · ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · YBM(박준언) 중2 7과 [고난도 SET]</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">YBM(박준언) 중2 7과 [고난도 SET] · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${selTxt(q,a)}</td><td class="ans">${ansTxt(q)}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+selTxt(q,a)+"→"+ansTxt(q)+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"YBM 중2 7과 고난도 결과표",text:S.name+" YBM 중2 7과 고난도 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_YBM중2_7과_고난도_변형_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function applyEv(html,evs){
+  const reps=[];
+  evs.forEach(([lab,ph,hint])=>{ const t=esc(ph); const i=html.indexOf(t); if(i<0) return;
+    const rep=hint?`<ruby class="evh"><mark class="ev${lab==="?"?" x":""}">${t}</mark><rt>${esc(hint)}</rt></ruby>`
+      :lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab&&lab!=="근거"?`<sup>${lab}</sup>`:""}</mark>`;
+    html=html.slice(0,i)+"\u0001"+reps.length+"\u0002"+html.slice(i+t.length); reps.push(rep); });
+  return html.replace(/\u0001(\d+)\u0002/g,(m,d)=>reps[+d]);
+}
+function easyNote(q){
+  const ev=q.ev||[]; const parts=[];
+  if(ev.some(x=>x[0]==="?")) parts.push("물결 밑줄과 <b>?</b> 표시는 의심스러운 곳이에요.");
+  if(ev.some(x=>x[2])) parts.push("단어 아래 파란 글씨가 힌트예요.");
+  if(ev.some(x=>x[0]!=="?"&&!x[2])) parts.push("파란 형광펜은 단서가 되는 말이에요.");
+  return `<div class="easynote noncap">🔵 Easy 모드: ${parts.join(" ")}</div>`;
+}
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy) sh=applyEv(sh,(q.ev||[]).filter(x=>!x[3]));
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=easyNote(q);
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${hasSel(q,a)?"":"disabled"}>최종선택</button>`;
+    if(isMulti(q)) h+=`<div class="lockmsg">정답 ${ansArr(q).length}개를<br>모두 고르세요</div>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  const sels=selArr(q,a);
+  q.opts.forEach((o,k)=>{
+    const sel=sels.includes(k+1);
+    let oh=fmt(o); if(a.easy) oh=applyEv(oh,(q.ev||[]).filter(x=>x[3]===k+1));
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${oh}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${ansTxt(q)}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${selTxt(q,a)}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=ansArr(q).includes(k+1);
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e).replace(/\n/g,"<br>")}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; const k=+b.dataset.k, q=QS[i];
+    if(isMulti(q)){ let s=a.sels||[]; s=s.includes(k)?s.filter(x=>x!==k):[...s,k]; if(s.length>ansArr(q).length) s=s.slice(1); a.sels=s; }
+    else a.sel=k;
+    save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; const q=QS[i]; if(!a||!hasSel(q,a)) return;
+    a.done=true; a.ok=(selArr(q,a).join()===ansArr(q).slice().sort().join()); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_YBM중2_7과_고난도_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_YBM중2_7과_고난도_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
