@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>형용사 · 부사 대표문제 20제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u,.prompt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+ruby.evh{ruby-position:under;ruby-align:center;margin:0 3px}
+ruby.evh rt{font-size:12.5px;line-height:1.3;padding-top:2px;white-space:nowrap}
+.opt ruby.evh rt{font-size:12px}
+.opt span:last-child{flex:1;min-width:0}
+.sent:has(ruby){line-height:2.8}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>형용사 · 부사<br>대표문제 20제</h1>
+  <div class="sub">형용사 10 · 부사 10<br>20문항 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 힌트 보기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "adjadv20v1_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "형용사 부사 대표문제 20제";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+ {
+  "t": "P1",
+  "tag": "명사 수식",
+  "prompt": "다음 빈칸에 들어갈 말로 알맞지 [[않은]] 것은?",
+  "s": [
+   "Mina has a ______ brother."
+  ],
+  "opts": [
+   "smart",
+   "funny",
+   "happily",
+   "friendly",
+   "young"
+  ],
+  "ans": 3,
+  "exp": [
+   "형용사 '똑똑한'.",
+   "형용사 '재미있는'.",
+   "명사 brother를 앞에서 꾸미는 말은 형용사이다. happily는 부사이므로 명사를 꾸밀 수 없다. 정답.",
+   "-ly로 끝나지만 형용사 '상냥한'.",
+   "형용사 '어린'."
+  ],
+  "ev": [
+   [
+    "",
+    "brother",
+    "명사 → 앞에서 꾸미는 말은?",
+    0
+   ],
+   [
+    "",
+    "smart",
+    "똑똑한",
+    1
+   ],
+   [
+    "",
+    "funny",
+    "재미있는",
+    2
+   ],
+   [
+    "",
+    "happily",
+    "행복하게",
+    3
+   ],
+   [
+    "",
+    "friendly",
+    "상냥한",
+    4
+   ],
+   [
+    "",
+    "young",
+    "어린",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명사 수식",
+    "형용사 + 명사 / -thing · -body · -one + 형용사",
+    "small house, something cold"
+   ],
+   [
+    "-ly로 끝나는 형용사",
+    "friendly, lovely, lonely, lively",
+    "명사 + -ly는 형용사"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "-thing + 형용사",
+  "prompt": "다음 중 어법상 [[어색한]] 것은?",
+  "s": [],
+  "opts": [
+   "We live in a small house.",
+   "She met someone famous.",
+   "I don't need anything special.",
+   "There is important something in the box.",
+   "He told us a funny story."
+  ],
+  "ans": 4,
+  "exp": [
+   "형용사 + 명사. 바르다.",
+   "someone + 형용사. 바르다.",
+   "anything + 형용사. 바르다.",
+   "-thing, -body, -one으로 끝나는 대명사는 형용사가 뒤에서 꾸민다. → There is something important in the box. 정답.",
+   "형용사 + 명사. 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "small house",
+    "형용사 + 명사",
+    1
+   ],
+   [
+    "",
+    "someone famous",
+    "-one + 형용사",
+    2
+   ],
+   [
+    "",
+    "anything special",
+    "-thing + 형용사",
+    3
+   ],
+   [
+    "",
+    "important something",
+    "형용사의 자리는?",
+    4
+   ],
+   [
+    "",
+    "funny story",
+    "형용사 + 명사",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명사 수식",
+    "형용사 + 명사 / -thing · -body · -one + 형용사",
+    "small house, something cold"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "-thing + 형용사",
+  "prompt": "다음 우리말을 바르게 영작한 것은?",
+  "s": [
+   "시원한 마실 것 좀 드릴까요?"
+  ],
+  "opts": [
+   "Would you like cold something to drink?",
+   "Would you like something cold to drink?",
+   "Would you like something to drink cold?",
+   "Would you like something coldly to drink?",
+   "Would you like to drink cold something?"
+  ],
+  "ans": 2,
+  "exp": [
+   "형용사가 something 앞에 왔다.",
+   "something은 형용사가 뒤에서 꾸미고, to부정사는 그 뒤에 온다. → something + 형용사 + to부정사 정답.",
+   "형용사는 something 바로 뒤에 쓴다.",
+   "coldly는 부사 → 형용사 cold.",
+   "형용사가 something 앞에 왔다."
+  ],
+  "ev": [
+   [
+    "",
+    "시원한",
+    "형용사 cold",
+    0
+   ],
+   [
+    "",
+    "마실 것",
+    "something to drink",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "명사 수식",
+    "형용사 + 명사 / -thing · -body · -one + 형용사",
+    "small house, something cold"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "수식 vs. 보어",
+  "prompt": "다음 중 밑줄 친 형용사의 쓰임이 나머지 넷과 [[다른]] 것은?",
+  "s": [],
+  "opts": [
+   "This bag is [[heavy]].",
+   "The news made him [[happy]].",
+   "Your brother looks [[tired]].",
+   "These gloves keep me [[warm]].",
+   "She drives a [[red]] car."
+  ],
+  "ans": 5,
+  "exp": [
+   "주어 This bag을 설명 → 보어.",
+   "목적어 him을 설명 → 보어.",
+   "주어 Your brother를 설명 → 보어.",
+   "목적어 me를 설명 → 보어.",
+   "⑤는 뒤의 명사 car를 꾸미는 수식 역할이고, 나머지는 주어나 목적어를 설명하는 보어 역할이다. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "This bag",
+    "주어",
+    1
+   ],
+   [
+    "",
+    "him",
+    "목적어",
+    2
+   ],
+   [
+    "",
+    "Your brother",
+    "주어",
+    3
+   ],
+   [
+    "",
+    "me",
+    "목적어",
+    4
+   ],
+   [
+    "",
+    "car",
+    "명사",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명사 수식",
+    "형용사 + 명사 / -thing · -body · -one + 형용사",
+    "small house, something cold"
+   ],
+   [
+    "보어",
+    "주어 + 동사 + 형용사 / 주어 + 동사 + 목적어 + 형용사",
+    "주어나 목적어를 보충 설명, 부사 ×"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "보어 자리의 형용사",
+  "prompt": "다음 괄호 안에서 알맞은 말이 바르게 짝지어진 것은?",
+  "s": [
+   "• The soup is too (A) (salty / saltily).",
+   "• The movie made us (B) (sad / sadly).",
+   "• Please keep the room (C) (quiet / quietly)."
+  ],
+  "opts": [
+   "salty – sad – quiet",
+   "salty – sadly – quiet",
+   "salty – sad – quietly",
+   "saltily – sad – quietly",
+   "saltily – sadly – quiet"
+  ],
+  "ans": 1,
+  "exp": [
+   "(A)는 주어를, (B)와 (C)는 목적어를 설명하는 보어 자리이다. 보어 자리에는 부사가 아니라 형용사를 쓴다. 정답.",
+   "(B) sadly → sad.",
+   "(C) quietly → quiet.",
+   "(A) saltily → salty, (C) quietly → quiet.",
+   "(A) saltily → salty, (B) sadly → sad."
+  ],
+  "ev": [
+   [
+    "",
+    "The soup is",
+    "주어의 상태",
+    0
+   ],
+   [
+    "",
+    "us",
+    "목적어의 상태",
+    0
+   ],
+   [
+    "",
+    "the room",
+    "목적어의 상태",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "보어",
+    "주어 + 동사 + 형용사 / 주어 + 동사 + 목적어 + 형용사",
+    "주어나 목적어를 보충 설명, 부사 ×"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "a lot of",
+  "prompt": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?",
+  "s": [
+   "• Jimin has ______ friends.",
+   "• We have ______ homework today."
+  ],
+  "opts": [
+   "many",
+   "much",
+   "a lot of",
+   "a few",
+   "a little"
+  ],
+  "ans": 3,
+  "exp": [
+   "homework 앞에 쓸 수 없다.",
+   "friends 앞에 쓸 수 없다.",
+   "friends는 셀 수 있는 명사의 복수형, homework는 셀 수 없는 명사이다. 두 가지 모두와 쓸 수 있는 것은 a lot of이다. 정답.",
+   "homework 앞에 쓸 수 없다.",
+   "friends 앞에 쓸 수 없다."
+  ],
+  "ev": [
+   [
+    "",
+    "friends",
+    "셀 수 있는 명사(복수)",
+    0
+   ],
+   [
+    "",
+    "homework",
+    "셀 수 없는 명사",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "많은",
+    "many + 셀 수 있는 명사의 복수형, much + 셀 수 없는 명사",
+    "a lot of[lots of]는 둘 다 가능"
+   ],
+   [
+    "조금 있는 / 거의 없는",
+    "a few / few + 복수형, a little / little + 셀 수 없는 명사",
+    "a가 있으면 약간 있다는 뜻"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "many vs. much",
+  "prompt": "다음 중 어법상 [[어색한]] 문장의 개수는?",
+  "s": [
+   "ⓐ I don't have much time.",
+   "ⓑ He heard many news today.",
+   "ⓒ There are lots of people in the park.",
+   "ⓓ We need many information.",
+   "ⓔ She bought much books.",
+   "ⓕ How many money do you have?"
+  ],
+  "opts": [
+   "1개",
+   "2개",
+   "3개",
+   "4개",
+   "5개"
+  ],
+  "ans": 4,
+  "exp": [
+   "ⓑ 외에도 틀린 문장이 있다.",
+   "ⓑ, ⓓ 외에도 틀린 문장이 있다.",
+   "ⓑ, ⓓ, ⓔ 외에 ⓕ도 틀렸다.",
+   "ⓑ, ⓓ, ⓕ의 news, information, money는 셀 수 없는 명사 → much, ⓔ books는 셀 수 있는 명사의 복수형 → many. 어색한 문장은 4개이다. 정답.",
+   "ⓐ와 ⓒ는 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "much time",
+    "time은 셀 수 있나?",
+    0
+   ],
+   [
+    "",
+    "many news",
+    "news는 셀 수 있나?",
+    0
+   ],
+   [
+    "",
+    "lots of people",
+    "둘 다 가능",
+    0
+   ],
+   [
+    "",
+    "many information",
+    "information은 셀 수 있나?",
+    0
+   ],
+   [
+    "",
+    "much books",
+    "books는 셀 수 있나?",
+    0
+   ],
+   [
+    "",
+    "many money",
+    "money는 셀 수 있나?",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "많은",
+    "many + 셀 수 있는 명사의 복수형, much + 셀 수 없는 명사",
+    "a lot of[lots of]는 둘 다 가능"
+   ],
+   [
+    "셀 수 없는 명사",
+    "news, bread, information, time, money",
+    "many · a few · few ×"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "a few vs. a little",
+  "prompt": "다음 우리말과 같도록 할 때, 빈칸 (A)~(C)에 들어갈 말로 바르게 짝지어진 것은?",
+  "s": [
+   "• I bought (A)______ books yesterday. (몇 권의)",
+   "• She put (B)______ milk in her tea. (약간의)",
+   "• (C)______ plants can grow in this desert. (거의 없는)"
+  ],
+  "opts": [
+   "a little – a few – Few",
+   "a few – a little – Few",
+   "a few – a little – Little",
+   "few – little – A few",
+   "a few – little – Few"
+  ],
+  "ans": 2,
+  "exp": [
+   "(A)와 (B)가 바뀌었다.",
+   "(A) 셀 수 있는 명사 + '몇 권의' → a few, (B) 셀 수 없는 명사 + '약간의' → a little, (C) 셀 수 있는 명사 + '거의 없는' → Few. 정답.",
+   "(C) plants는 셀 수 있는 명사 → Few.",
+   "(A), (B)는 a가 필요하고, (C)는 a가 없어야 한다.",
+   "(B) '약간의' → a little."
+  ],
+  "ev": [
+   [
+    "",
+    "books",
+    "셀 수 있는 명사",
+    0
+   ],
+   [
+    "",
+    "milk",
+    "셀 수 없는 명사",
+    0
+   ],
+   [
+    "",
+    "plants",
+    "셀 수 있는 명사",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "조금 있는 / 거의 없는",
+    "a few / few + 복수형, a little / little + 셀 수 없는 명사",
+    "a가 있으면 약간 있다는 뜻"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "little",
+  "prompt": "다음 우리말과 같도록 할 때, 빈칸에 알맞은 것은?",
+  "s": [
+   "지난겨울에는 눈이 거의 오지 않았다.",
+   "→ We had ______ snow last winter."
+  ],
+  "opts": [
+   "little",
+   "a little",
+   "few",
+   "a few",
+   "much"
+  ],
+  "ans": 1,
+  "exp": [
+   "snow는 셀 수 없는 명사이고 '거의 없는'이라는 뜻이므로 little을 쓴다. 정답.",
+   "'약간 있는'이라는 뜻이다.",
+   "셀 수 있는 명사의 복수형 앞에 쓴다.",
+   "셀 수 있는 명사의 복수형 앞에 쓴다.",
+   "'많은'이라는 뜻이다."
+  ],
+  "ev": [
+   [
+    "",
+    "거의 오지 않았다",
+    "거의 없는",
+    0
+   ],
+   [
+    "",
+    "snow",
+    "셀 수 없는 명사",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "조금 있는 / 거의 없는",
+    "a few / few + 복수형, a little / little + 셀 수 없는 명사",
+    "a가 있으면 약간 있다는 뜻"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "수량 형용사 종합",
+  "prompt": "다음 중 어법상 바른 것은?",
+  "s": [],
+  "opts": [
+   "Can I have a few bread?",
+   "She has much cousins.",
+   "There are a little apples on the table.",
+   "We have few water in the bottle.",
+   "I have a little money in my pocket."
+  ],
+  "ans": 5,
+  "exp": [
+   "bread는 셀 수 없다 → a little bread.",
+   "cousins는 셀 수 있다 → many cousins.",
+   "apples는 셀 수 있다 → a few apples.",
+   "water는 셀 수 없다 → little water.",
+   "money는 셀 수 없는 명사이므로 a little과 함께 쓸 수 있다. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "bread",
+    "셀 수 있나?",
+    1
+   ],
+   [
+    "",
+    "cousins",
+    "셀 수 있나?",
+    2
+   ],
+   [
+    "",
+    "apples",
+    "셀 수 있나?",
+    3
+   ],
+   [
+    "",
+    "water",
+    "셀 수 있나?",
+    4
+   ],
+   [
+    "",
+    "money",
+    "셀 수 있나?",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "많은",
+    "many + 셀 수 있는 명사의 복수형, much + 셀 수 없는 명사",
+    "a lot of[lots of]는 둘 다 가능"
+   ],
+   [
+    "조금 있는 / 거의 없는",
+    "a few / few + 복수형, a little / little + 셀 수 없는 명사",
+    "a가 있으면 약간 있다는 뜻"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "부사의 쓰임",
+  "prompt": "다음 중 밑줄 친 부사가 꾸며 주는 말이 바르게 연결되지 [[않은]] 것은?",
+  "s": [],
+  "opts": [
+   "My sister dances [[beautifully]]. → dances",
+   "This box is [[very]] heavy. → heavy",
+   "[[Luckily]], we found the key. → 문장 전체",
+   "He got up [[quite]] early. → got up",
+   "The turtle moves [[slowly]]. → moves"
+  ],
+  "ans": 4,
+  "exp": [
+   "동사 수식. 바르다.",
+   "형용사 수식. 바르다.",
+   "문장 전체 수식. 바르다.",
+   "quite(꽤)는 바로 뒤의 부사 early를 꾸민다. 부사는 동사, 형용사, 다른 부사, 문장 전체를 꾸민다. 정답.",
+   "동사 수식. 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "beautifully",
+    "아름답게",
+    1
+   ],
+   [
+    "",
+    "very",
+    "매우",
+    2
+   ],
+   [
+    "",
+    "Luckily",
+    "운 좋게도",
+    3
+   ],
+   [
+    "",
+    "quite",
+    "꽤 → 꽤 어떻게?",
+    4
+   ],
+   [
+    "",
+    "slowly",
+    "느리게",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "부사의 역할",
+    "동사 · 형용사 · 다른 부사 · 문장 전체를 꾸민다",
+    "명사는 꾸미지 않는다"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "부사의 형태",
+  "prompt": "다음 중 두 단어의 관계가 나머지 넷과 [[다른]] 것은?",
+  "s": [],
+  "opts": [
+   "slow – slowly",
+   "love – lovely",
+   "happy – happily",
+   "easy – easily",
+   "beautiful – beautifully"
+  ],
+  "ans": 2,
+  "exp": [
+   "형용사 – 부사.",
+   "②는 〈명사(동사) – 형용사〉의 관계이고, 나머지는 〈형용사 – 부사〉의 관계이다. 정답.",
+   "형용사 – 부사 (y → i + -ly).",
+   "형용사 – 부사 (y → i + -ly).",
+   "형용사 – 부사."
+  ],
+  "ev": [
+   [
+    "",
+    "slow",
+    "느린",
+    1
+   ],
+   [
+    "",
+    "love",
+    "사랑",
+    2
+   ],
+   [
+    "",
+    "happy",
+    "행복한",
+    3
+   ],
+   [
+    "",
+    "easy",
+    "쉬운",
+    4
+   ],
+   [
+    "",
+    "beautiful",
+    "아름다운",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "부사 만들기",
+    "형용사 + -ly, -y → -ily",
+    "slowly, easily"
+   ],
+   [
+    "-ly로 끝나는 형용사",
+    "friendly, lovely, lonely, lively",
+    "명사 + -ly는 형용사"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "동사 수식",
+  "prompt": "다음 빈칸에 들어갈 말로 알맞지 [[않은]] 것은?",
+  "s": [
+   "My uncle drives ______."
+  ],
+  "opts": [
+   "fast",
+   "slowly",
+   "well",
+   "safely",
+   "careful"
+  ],
+  "ans": 5,
+  "exp": [
+   "부사 (형용사와 형태가 같다).",
+   "부사.",
+   "부사 '잘'.",
+   "부사.",
+   "일반동사 drives를 꾸미는 자리이므로 부사가 와야 한다. careful은 형용사이다. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "drives",
+    "어떻게 운전한다?",
+    0
+   ],
+   [
+    "",
+    "fast",
+    "빠르게",
+    1
+   ],
+   [
+    "",
+    "slowly",
+    "느리게",
+    2
+   ],
+   [
+    "",
+    "well",
+    "잘",
+    3
+   ],
+   [
+    "",
+    "safely",
+    "안전하게",
+    4
+   ],
+   [
+    "",
+    "careful",
+    "조심스러운",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "부사의 역할",
+    "동사 · 형용사 · 다른 부사 · 문장 전체를 꾸민다",
+    "명사는 꾸미지 않는다"
+   ],
+   [
+    "부사 만들기",
+    "형용사 + -ly, -y → -ily",
+    "slowly, easily"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "-ly로 끝나는 형용사",
+  "prompt": "다음 중 밑줄 친 단어의 품사가 나머지 넷과 [[다른]] 것은?",
+  "s": [],
+  "opts": [
+   "He is a [[friendly]] boy.",
+   "She felt [[lonely]] at night.",
+   "They solved the problem [[easily]].",
+   "This is a [[lovely]] garden.",
+   "Our town has a [[lively]] market."
+  ],
+  "ans": 3,
+  "exp": [
+   "명사 boy 수식 → 형용사.",
+   "주어를 설명 → 형용사.",
+   "easily는 동사 solved를 꾸미는 부사이다. friendly, lonely, lovely, lively는 -ly로 끝나지만 형용사이다. 정답.",
+   "명사 garden 수식 → 형용사.",
+   "명사 market 수식 → 형용사."
+  ],
+  "ev": [
+   [
+    "",
+    "friendly",
+    "상냥한",
+    1
+   ],
+   [
+    "",
+    "lonely",
+    "외로운",
+    2
+   ],
+   [
+    "",
+    "easily",
+    "쉽게",
+    3
+   ],
+   [
+    "",
+    "lovely",
+    "사랑스러운",
+    4
+   ],
+   [
+    "",
+    "lively",
+    "활기찬",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "-ly로 끝나는 형용사",
+    "friendly, lovely, lonely, lively",
+    "명사 + -ly는 형용사"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "late의 품사",
+  "prompt": "다음 중 밑줄 친 부분의 쓰임이 〈보기〉와 같은 것은?",
+  "s": [
+   "〈보기〉 I got up [[late]] this morning."
+  ],
+  "opts": [
+   "He came home [[late]] last night.",
+   "Susan was [[late]] for class again.",
+   "Don't be [[late]] for the meeting.",
+   "We had a [[late]] lunch today.",
+   "The train was [[late]]."
+  ],
+  "ans": 1,
+  "exp": [
+   "〈보기〉의 late는 동사 got up을 꾸미는 부사(늦게)이다. ①도 동사 came을 꾸미는 부사이고, 나머지는 형용사(늦은)이다. 정답.",
+   "be동사 뒤 → 형용사.",
+   "be동사 뒤 → 형용사.",
+   "명사 lunch 수식 → 형용사.",
+   "be동사 뒤 → 형용사."
+  ],
+  "ev": [
+   [
+    "",
+    "got up",
+    "일반동사",
+    0
+   ],
+   [
+    "",
+    "came",
+    "일반동사",
+    1
+   ],
+   [
+    "",
+    "was",
+    "be동사",
+    2
+   ],
+   [
+    "",
+    "be",
+    "be동사",
+    3
+   ],
+   [
+    "",
+    "lunch",
+    "명사",
+    4
+   ],
+   [
+    "",
+    "was",
+    "be동사",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "형용사 = 부사",
+    "fast, early, late, high, hard",
+    "형태가 같다"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "hard vs. hardly",
+  "prompt": "다음 괄호 안에서 알맞은 말이 바르게 짝지어진 것은?",
+  "s": [
+   "• Mike studied (A) (hard / hardly) and passed.",
+   "• It was so dark. I could (B) (hard / hardly) see.",
+   "• She looks tired (C) (late / lately). (최근에)"
+  ],
+  "opts": [
+   "hardly – hard – lately",
+   "hard – hardly – late",
+   "hard – hardly – lately",
+   "hard – hard – lately",
+   "hardly – hardly – late"
+  ],
+  "ans": 3,
+  "exp": [
+   "(A)와 (B)가 바뀌었다.",
+   "(C) late는 '늦게' → lately.",
+   "(A) '열심히' → hard, (B) '거의 ~않는' → hardly, (C) '최근에' → lately. 정답.",
+   "(B) '거의 ~않는' → hardly.",
+   "(A) hardly → hard, (C) late → lately."
+  ],
+  "ev": [
+   [
+    "",
+    "passed",
+    "합격했다",
+    0
+   ],
+   [
+    "",
+    "so dark",
+    "매우 어두워서",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "-ly가 붙어 뜻이 다른 부사",
+    "hardly, lately, highly, nearly",
+    "거의 ~않는, 최근에, 매우, 거의"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "-ly가 붙어 달라지는 뜻",
+  "prompt": "다음 중 우리말 해석이 바르지 [[않은]] 것은?",
+  "s": [],
+  "opts": [
+   "The bird flies high. – 그 새는 높이 난다.",
+   "It is nearly ten o'clock. – 거의 10시이다.",
+   "I hardly know her. – 나는 그녀를 거의 모른다.",
+   "She came home late. – 그녀는 최근에 집에 왔다.",
+   "He is highly famous. – 그는 매우 유명하다."
+  ],
+  "ans": 4,
+  "exp": [
+   "high: 높이.",
+   "nearly: 거의.",
+   "hardly: 거의 ~않는.",
+   "late는 늦게, lately는 최근에라는 뜻이다. → 그녀는 집에 늦게 왔다. 정답.",
+   "highly: 매우."
+  ],
+  "ev": [
+   [
+    "",
+    "high.",
+    "high vs. highly",
+    1
+   ],
+   [
+    "",
+    "nearly",
+    "near vs. nearly",
+    2
+   ],
+   [
+    "",
+    "hardly",
+    "hard vs. hardly",
+    3
+   ],
+   [
+    "",
+    "late",
+    "late vs. lately",
+    4
+   ],
+   [
+    "",
+    "highly",
+    "high vs. highly",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "-ly가 붙어 뜻이 다른 부사",
+    "hardly, lately, highly, nearly",
+    "거의 ~않는, 최근에, 매우, 거의"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "빈도부사의 위치",
+  "prompt": "다음 중 빈도부사의 위치가 [[어색한]] 것은?",
+  "s": [],
+  "opts": [
+   "Laura is always busy on weekends.",
+   "He goes usually to bed at ten.",
+   "You can often see stars here.",
+   "They never eat meat.",
+   "Tom sometimes plays the guitar."
+  ],
+  "ans": 2,
+  "exp": [
+   "be동사 is 뒤. 바르다.",
+   "빈도부사는 be동사 · 조동사의 뒤, 일반동사의 앞에 쓴다. → He usually goes to bed at ten. 정답.",
+   "조동사 can 뒤. 바르다.",
+   "일반동사 eat 앞. 바르다.",
+   "일반동사 plays 앞. 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "is",
+    "be동사",
+    1
+   ],
+   [
+    "",
+    "goes",
+    "일반동사",
+    2
+   ],
+   [
+    "",
+    "can",
+    "조동사",
+    3
+   ],
+   [
+    "",
+    "eat",
+    "일반동사",
+    4
+   ],
+   [
+    "",
+    "plays",
+    "일반동사",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "빈도부사 위치",
+    "be동사 · 조동사의 뒤, 일반동사의 앞",
+    "be 뒤 조 뒤 일 앞"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "빈도부사의 뜻",
+  "prompt": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?",
+  "s": [
+   "A: Do you like fast food?",
+   "B: No, I don't like it at all. I ______ eat it."
+  ],
+  "opts": [
+   "always",
+   "usually",
+   "often",
+   "sometimes",
+   "never"
+  ],
+  "ans": 5,
+  "exp": [
+   "항상 (100%).",
+   "보통, 대개.",
+   "자주.",
+   "가끔.",
+   "패스트푸드를 전혀 좋아하지 않는다고 했으므로 '절대 ~않다'라는 뜻의 never(0%)가 알맞다. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "at all",
+    "전혀",
+    0
+   ],
+   [
+    "",
+    "always",
+    "항상",
+    1
+   ],
+   [
+    "",
+    "usually",
+    "보통",
+    2
+   ],
+   [
+    "",
+    "often",
+    "자주",
+    3
+   ],
+   [
+    "",
+    "sometimes",
+    "가끔",
+    4
+   ],
+   [
+    "",
+    "never",
+    "절대 ~않다",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "빈도",
+    "never < seldom, rarely < sometimes < often < usually < always",
+    "0% → 100%"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "빈도부사 영작",
+  "prompt": "다음 우리말을 바르게 영작한 것은?",
+  "s": [
+   "나는 주말에 보통 늦게 일어난다."
+  ],
+  "opts": [
+   "I usually get up late on weekends.",
+   "I get usually up late on weekends.",
+   "I usually get up lately on weekends.",
+   "I get up usually lately on weekends.",
+   "I am usually get up late on weekends."
+  ],
+  "ans": 1,
+  "exp": [
+   "빈도부사 usually는 일반동사 get up의 앞에 쓰고, '늦게'는 lately가 아니라 late이다. 정답.",
+   "usually는 get up 앞에 쓴다.",
+   "lately는 '최근에'라는 뜻이다.",
+   "usually의 위치도 틀렸고, lately → late.",
+   "일반동사 get up이 있으므로 am이 필요 없다."
+  ],
+  "ev": [
+   [
+    "",
+    "보통",
+    "usually → 위치는?",
+    0
+   ],
+   [
+    "",
+    "늦게",
+    "late? lately?",
+    0
+   ],
+   [
+    "",
+    "일어난다",
+    "get up (일반동사)",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "빈도부사 위치",
+    "be동사 · 조동사의 뒤, 일반동사의 앞",
+    "be 뒤 조 뒤 일 앞"
+   ],
+   [
+    "-ly가 붙어 뜻이 다른 부사",
+    "hardly, lately, highly, nearly",
+    "거의 ~않는, 최근에, 매우, 거의"
+   ]
+  ]
+ }
+];
+
+const TYPE_NAME={P1:"형용사",P2:"부사"};
+const TYPE_SHORT={P1:"형용사",P2:"부사"};
+const ansArr=q=>Array.isArray(q.ans)?q.ans:[q.ans];
+const isMulti=q=>Array.isArray(q.ans);
+const selArr=(q,a)=>isMulti(q)?((a.sels||[]).slice().sort()):(a.sel?[a.sel]:[]);
+const ansTxt=q=>ansArr(q).map(n=>CIRC[n-1]).join(", ");
+const selTxt=(q,a)=>selArr(q,a).map(n=>CIRC[n-1]).join(", ");
+const hasSel=(q,a)=>selArr(q,a).length===ansArr(q).length;
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_adjadv20v1_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(G|B|M|W|A):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" / ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 형용사 · 부사 대표문제 20제</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">형용사 · 부사 대표문제 20제 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${selTxt(q,a)}</td><td class="ans">${ansTxt(q)}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+selTxt(q,a)+"→"+ansTxt(q)+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"형용사 부사 20제 결과표",text:S.name+" 형용사 부사 20제 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_형용사부사20제_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function applyEv(html,evs){
+  const reps=[];
+  evs.forEach(([lab,ph,hint])=>{ const t=esc(ph); const i=html.indexOf(t); if(i<0) return;
+    const rep=hint?`<ruby class="evh"><mark class="ev${lab==="?"?" x":""}">${t}</mark><rt>${esc(hint)}</rt></ruby>`
+      :lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab&&lab!=="근거"?`<sup>${lab}</sup>`:""}</mark>`;
+    html=html.slice(0,i)+"\u0001"+reps.length+"\u0002"+html.slice(i+t.length); reps.push(rep); });
+  return html.replace(/\u0001(\d+)\u0002/g,(m,d)=>reps[+d]);
+}
+function easyNote(q){
+  const ev=q.ev||[]; const parts=[];
+  if(ev.some(x=>x[0]==="?")) parts.push("물결 밑줄과 <b>?</b> 표시는 의심스러운 곳이에요.");
+  if(ev.some(x=>x[2])) parts.push("단어 아래 파란 글씨가 힌트예요.");
+  if(ev.some(x=>x[0]!=="?"&&!x[2])) parts.push("파란 형광펜은 단서가 되는 말이에요.");
+  return `<div class="easynote noncap">🔵 Easy 모드: ${parts.join(" ")}</div>`;
+}
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${fmt(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy) sh=applyEv(sh,(q.ev||[]).filter(x=>!x[3]));
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=easyNote(q);
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${hasSel(q,a)?"":"disabled"}>최종선택</button>`;
+    if(isMulti(q)) h+=`<div class="lockmsg">정답 ${ansArr(q).length}개를<br>모두 고르세요</div>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  const sels=selArr(q,a);
+  q.opts.forEach((o,k)=>{
+    const sel=sels.includes(k+1);
+    let oh=fmt(o); if(a.easy) oh=applyEv(oh,(q.ev||[]).filter(x=>x[3]===k+1));
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${oh}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${ansTxt(q)}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${selTxt(q,a)}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=ansArr(q).includes(k+1);
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e).replace(/\n/g,"<br>")}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; const k=+b.dataset.k, q=QS[i];
+    if(isMulti(q)){ let s=a.sels||[]; s=s.includes(k)?s.filter(x=>x!==k):[...s,k]; if(s.length>ansArr(q).length) s=s.slice(1); a.sels=s; }
+    else a.sel=k;
+    save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; const q=QS[i]; if(!a||!hasSel(q,a)) return;
+    a.done=true; a.ok=(selArr(q,a).join()===ansArr(q).slice().sort().join()); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_형용사부사20제_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_형용사부사20제_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
