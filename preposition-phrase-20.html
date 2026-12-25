@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전치사 · 전명구 · 명구 대표문제 20제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u,.prompt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+ruby.evh{ruby-position:under;ruby-align:center;margin:0 3px}
+ruby.evh rt{font-size:12.5px;line-height:1.3;padding-top:2px;white-space:nowrap}
+.opt ruby.evh rt{font-size:12px}
+.opt span:last-child{flex:1;min-width:0}
+.sent:has(ruby){line-height:2.8}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>전치사 · 전명구 · 명구<br>대표문제 20제</h1>
+  <div class="sub">전치사 8 · 전명구 4 · 명구 4 · 종합 4<br>20문항 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 힌트 보기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "prepphrase20v1_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "전치사 전명구 명구 대표문제 20제";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+ {
+  "t": "P1",
+  "tag": "between · from",
+  "prompt": "다음 빈칸 (A), (B)에 들어갈 말로 바르게 짝지어진 것은?",
+  "s": [
+   "• The bank is between the school (A)______ the park.",
+   "• The shop is open from 9 a.m. (B)______ 6 p.m."
+  ],
+  "opts": [
+   "to – and",
+   "and – to",
+   "and – and",
+   "to – to",
+   "or – at"
+  ],
+  "ans": 2,
+  "g": "'A와 B 사이에'는 **between A and B**, 'A부터 B까지'는 **from A to B**로 쓴다.",
+  "exp": [
+   "(A), (B)가 바뀌었다.",
+   "정답.",
+   "(B) from의 짝은 to이다.",
+   "(A) between의 짝은 and이다.",
+   "or, at은 짝이 될 수 없다."
+  ],
+  "ev": [
+   [
+    "",
+    "between",
+    "~ 사이에 → 짝은?",
+    0
+   ],
+   [
+    "",
+    "from",
+    "~부터 → 짝은?",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "A와 B 사이에",
+    "between A and B",
+    "between ~ to (×)"
+   ],
+   [
+    "A부터 B까지",
+    "from A to B",
+    "from ~ and (×)"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "between · from",
+  "prompt": "다음 중 어법상 [[어색한]] 것은?",
+  "s": [],
+  "opts": [
+   "I walked from my house to the lake.",
+   "She sat between Mina and me.",
+   "The class is from 2 to 4 p.m.",
+   "You can call me between 3 to 5 p.m.",
+   "We drove from Seoul to Busan."
+  ],
+  "ans": 4,
+  "g": "between은 to가 아니라 and와 짝을 이룬다. → You can call me **between 3 and 5 p.m.**",
+  "exp": [
+   "from A to B. 바르다.",
+   "between A and B. and 뒤의 대명사도 목적격(me)이다. 바르다.",
+   "from A to B. 바르다.",
+   "between ~ to → between ~ and. 정답.",
+   "from A to B. 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "from",
+    "~부터",
+    1
+   ],
+   [
+    "",
+    "between",
+    "~ 사이에",
+    2
+   ],
+   [
+    "",
+    "from",
+    "~부터",
+    3
+   ],
+   [
+    "",
+    "between",
+    "~ 사이에",
+    4
+   ],
+   [
+    "",
+    "from",
+    "~부터",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "A와 B 사이에",
+    "between A and B",
+    "between ~ to (×)"
+   ],
+   [
+    "A부터 B까지",
+    "from A to B",
+    "from ~ and (×)"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "for · during",
+  "prompt": "다음 중 빈칸에 들어갈 말이 나머지 넷과 [[다른]] 것은?",
+  "s": [],
+  "opts": [
+   "I slept ______ nine hours.",
+   "We talked ______ an hour.",
+   "He stayed in Busan ______ a week.",
+   "She lived there ______ two years.",
+   "My phone rang ______ the movie."
+  ],
+  "ans": 5,
+  "g": "숫자가 있는 구체적인 기간 앞에는 **for**, 특정한 때를 나타내는 명사 앞에는 **during**을 쓴다. a, an도 '하나'라는 숫자이다.",
+  "exp": [
+   "nine hours(숫자) → for.",
+   "an hour(= 한 시간) → for.",
+   "a week(= 일주일) → for.",
+   "two years(숫자) → for.",
+   "the movie(특정한 때) → during. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "nine hours",
+    "아홉 시간",
+    1
+   ],
+   [
+    "",
+    "an hour",
+    "한 시간",
+    2
+   ],
+   [
+    "",
+    "a week",
+    "일주일",
+    3
+   ],
+   [
+    "",
+    "two years",
+    "2년",
+    4
+   ],
+   [
+    "",
+    "the movie",
+    "영화",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "for + 숫자가 있는 기간",
+    "for three months, for an hour",
+    "a, an도 숫자 1"
+   ],
+   [
+    "during + 특정한 때",
+    "during the game, during the vacation",
+    "명사 앞에 숫자가 없다"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "for · during",
+  "prompt": "다음 중 어법상 바른 문장의 개수는?",
+  "s": [
+   "ⓐ Tim played games during an hour.",
+   "ⓑ I read three books during summer vacation.",
+   "ⓒ We waited for thirty minutes.",
+   "ⓓ He fell asleep for the movie.",
+   "ⓔ She studied in Canada during two years.",
+   "ⓕ My dad was sick for three days."
+  ],
+  "opts": [
+   "1개",
+   "2개",
+   "3개",
+   "4개",
+   "5개"
+  ],
+  "ans": 3,
+  "g": "바른 문장은 ⓑ, ⓒ, ⓕ로 3개이다. ⓐ an hour는 숫자가 있는 기간 → **for** an hour, ⓓ the movie는 특정한 때 → **during** the movie, ⓔ two years는 숫자가 있는 기간 → **for** two years",
+  "exp": [
+   "바른 문장은 3개이다.",
+   "바른 문장은 3개이다.",
+   "ⓑ, ⓒ, ⓕ. 정답.",
+   "바른 문장은 3개이다.",
+   "바른 문장은 3개이다."
+  ],
+  "ev": [
+   [
+    "",
+    "an hour",
+    "한 시간",
+    0
+   ],
+   [
+    "",
+    "summer vacation",
+    "여름 방학",
+    0
+   ],
+   [
+    "",
+    "thirty minutes",
+    "30분",
+    0
+   ],
+   [
+    "",
+    "the movie",
+    "영화",
+    0
+   ],
+   [
+    "",
+    "two years",
+    "2년",
+    0
+   ],
+   [
+    "",
+    "three days",
+    "3일",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "for + 숫자가 있는 기간",
+    "for three months, for an hour",
+    "a, an도 숫자 1"
+   ],
+   [
+    "during + 특정한 때",
+    "during the game, during the vacation",
+    "명사 앞에 숫자가 없다"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "by + 교통 · 통신",
+  "prompt": "다음 중 어법상 [[어색한]] 것은?",
+  "s": [],
+  "opts": [
+   "We went there by train.",
+   "Please send me the file by email.",
+   "I go to school by a bus.",
+   "She came home by taxi.",
+   "He told me the news by text message."
+  ],
+  "ans": 3,
+  "g": "〈by + 교통 · 통신 수단〉에서는 명사 앞에 관사를 쓰지 않는다. → I go to school **by bus**.",
+  "exp": [
+   "by + 교통수단. 바르다.",
+   "by + 통신수단. 바르다.",
+   "by a bus → by bus. 정답.",
+   "by + 교통수단. 바르다.",
+   "by + 통신수단. 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "train",
+    "교통",
+    1
+   ],
+   [
+    "",
+    "email",
+    "통신",
+    2
+   ],
+   [
+    "",
+    "bus",
+    "교통",
+    3
+   ],
+   [
+    "",
+    "taxi",
+    "교통",
+    4
+   ],
+   [
+    "",
+    "text message",
+    "통신",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "by + 교통 · 통신 수단",
+    "by bus, by email",
+    "관사 a, an, the를 쓰지 않는다"
+   ],
+   [
+    "걸어서",
+    "on foot",
+    "by walk (×)"
+   ],
+   [
+    "with + 도구 / 사람",
+    "with a knife, with her",
+    "~을 가지고 / ~와 함께"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "by · with · on",
+  "prompt": "다음 빈칸 (A)~(C)에 들어갈 말로 바르게 짝지어진 것은?",
+  "s": [
+   "• Jane cut the cake (A)______ a knife.",
+   "• Paul sent the card (B)______ mail.",
+   "• We missed the bus, so we went home (C)______ foot."
+  ],
+  "opts": [
+   "by – by – on",
+   "with – by – by",
+   "with – with – on",
+   "by – with – by",
+   "with – by – on"
+  ],
+  "ans": 5,
+  "g": "(A) 칼은 도구 → **with**, (B) 우편은 통신수단 → **by**, (C) '걸어서'는 **on** foot이다. 교통 · 통신이 아닌 도구에는 by를 쓰지 않는다.",
+  "exp": [
+   "(A) 칼은 도구이므로 with.",
+   "(C) 걸어서 → on foot.",
+   "(B) 통신수단이므로 by.",
+   "(A), (B), (C)가 모두 틀렸다.",
+   "정답."
+  ],
+  "ev": [
+   [
+    "",
+    "a knife",
+    "칼 → 도구",
+    0
+   ],
+   [
+    "",
+    "mail",
+    "우편 → 통신",
+    0
+   ],
+   [
+    "",
+    "foot",
+    "걸어서",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "by + 교통 · 통신 수단",
+    "by bus, by email",
+    "관사 a, an, the를 쓰지 않는다"
+   ],
+   [
+    "걸어서",
+    "on foot",
+    "by walk (×)"
+   ],
+   [
+    "with + 도구 / 사람",
+    "with a knife, with her",
+    "~을 가지고 / ~와 함께"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "on foot · 목적격",
+  "prompt": "다음 우리말을 바르게 영작한 것은?",
+  "s": [
+   "나는 그녀와 함께 걸어서 학교에 간다."
+  ],
+  "opts": [
+   "I go to school on foot with her.",
+   "I go to school by walk with her.",
+   "I go to school on foot with she.",
+   "I go to school with foot with her.",
+   "I go to school by walk with she."
+  ],
+  "ans": 1,
+  "g": "'걸어서'는 by walk가 아니라 **on foot**이고, 전치사 뒤의 대명사는 **목적격**(her)으로 쓴다.",
+  "exp": [
+   "정답.",
+   "by walk → on foot.",
+   "with she → with her.",
+   "with foot → on foot.",
+   "by walk → on foot, she → her."
+  ],
+  "ev": [
+   [
+    "",
+    "그녀와 함께",
+    "전치사 + 목적격",
+    0
+   ],
+   [
+    "",
+    "걸어서",
+    "by walk는 안 돼요",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "by + 교통 · 통신 수단",
+    "by bus, by email",
+    "관사 a, an, the를 쓰지 않는다"
+   ],
+   [
+    "걸어서",
+    "on foot",
+    "by walk (×)"
+   ],
+   [
+    "with + 도구 / 사람",
+    "with a knife, with her",
+    "~을 가지고 / ~와 함께"
+   ]
+  ]
+ },
+ {
+  "t": "P1",
+  "tag": "in · at · on",
+  "prompt": "다음 빈칸 (A)~(D)에 들어갈 말로 바르게 짝지어진 것은?",
+  "s": [
+   "• The picture is (A)______ the wall.",
+   "• My birthday is (B)______ February 24.",
+   "• They met (C)______ noon.",
+   "• School starts (D)______ March."
+  ],
+  "opts": [
+   "in – in – at – on",
+   "on – in – on – in",
+   "at – on – at – in",
+   "on – on – at – in",
+   "on – at – in – on"
+  ],
+  "ans": 4,
+  "g": "(A) 벽에 붙어 있음(접촉) → **on**, (B) 월 뒤에 날짜까지 있음 → **on**, (C) 하루의 때(정오) → **at**, (D) 월 → **in**",
+  "exp": [
+   "(A), (B), (D)가 틀렸다.",
+   "(B) 날짜 → on, (C) noon → at.",
+   "(A) 접촉 → on.",
+   "정답.",
+   "(B), (C), (D)가 틀렸다."
+  ],
+  "ev": [
+   [
+    "",
+    "the wall",
+    "붙어 있음",
+    0
+   ],
+   [
+    "",
+    "February 24",
+    "날짜",
+    0
+   ],
+   [
+    "",
+    "noon",
+    "정오 (하루의 때)",
+    0
+   ],
+   [
+    "",
+    "March",
+    "월",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "on",
+    "on the wall, on Monday, on May 5",
+    "접촉한 곳 / 요일 · 날짜"
+   ],
+   [
+    "at",
+    "at home, at noon",
+    "좁은 장소 / 시각 · 하루의 때"
+   ],
+   [
+    "in",
+    "in Korea, in May, in 2016",
+    "넓은 장소 / 월 · 계절 · 연도"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "꾸며 주는 말",
+  "prompt": "다음 중 밑줄 친 전명구가 꾸며 주는 말이 바르게 연결되지 [[않은]] 것은?",
+  "s": [],
+  "opts": [
+   "The cat [[under the table]] is black. – The cat",
+   "The girl [[in the blue shirt]] is my sister. – is",
+   "He arrived [[after dinner]]. – arrived",
+   "The store [[near my house]] is small. – The store",
+   "She opened the gift [[with joy]]. – opened"
+  ],
+  "ans": 2,
+  "g": "전명구가 명사 바로 뒤에서 '어떤 ~?'에 답하면 그 **명사**를 꾸민다. in the blue shirt는 '파란 셔츠를 입은' 소녀이므로 **The girl**을 꾸민다.",
+  "exp": [
+   "'탁자 아래에 있는' 고양이 → The cat.",
+   "is가 아니라 The girl을 꾸민다. 정답.",
+   "'저녁 식사 후에' 도착했다 → arrived.",
+   "'우리 집 근처의' 가게 → The store.",
+   "'기쁘게' 열었다 → opened."
+  ],
+  "ev": [
+   [
+    "",
+    "under the table",
+    "어떤 고양이?",
+    1
+   ],
+   [
+    "",
+    "in the blue shirt",
+    "어떤 소녀?",
+    2
+   ],
+   [
+    "",
+    "after dinner",
+    "언제 도착?",
+    3
+   ],
+   [
+    "",
+    "near my house",
+    "어떤 가게?",
+    4
+   ],
+   [
+    "",
+    "with joy",
+    "어떻게 열었나?",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "형용사 역할",
+    "The book on the desk is mine.",
+    "명사 바로 뒤에서 명사를 꾸밈 → 어떤 ~?"
+   ],
+   [
+    "부사 역할",
+    "She studies in the library.",
+    "동사 · 문장을 꾸밈 → 언제? 어디서? 어떻게? 왜?"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "역할 구별",
+  "prompt": "다음 중 밑줄 친 부분의 역할이 나머지 넷과 [[다른]] 것은?",
+  "s": [],
+  "opts": [
+   "The children played [[in the park]].",
+   "A boy [[with short hair]] smiled.",
+   "The book [[on the desk]] is mine.",
+   "The students [[in the library]] are quiet.",
+   "The shop [[near the station]] is new."
+  ],
+  "ans": 1,
+  "g": "①은 동사 played를 꾸며 '어디서?'에 답하는 **부사 역할**이다. 나머지는 바로 앞의 명사를 꾸미는 **형용사 역할**이다.",
+  "exp": [
+   "'공원에서' 놀았다 → 부사 역할. 정답.",
+   "'짧은 머리의' 소년 → 형용사 역할.",
+   "'책상 위의' 책 → 형용사 역할.",
+   "'도서관에 있는' 학생들 → 형용사 역할.",
+   "'역 근처의' 가게 → 형용사 역할."
+  ],
+  "ev": [
+   [
+    "",
+    "played",
+    "동사",
+    1
+   ],
+   [
+    "",
+    "A boy",
+    "명사",
+    2
+   ],
+   [
+    "",
+    "The book",
+    "명사",
+    3
+   ],
+   [
+    "",
+    "The students",
+    "명사",
+    4
+   ],
+   [
+    "",
+    "The shop",
+    "명사",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "형용사 역할",
+    "The book on the desk is mine.",
+    "명사 바로 뒤에서 명사를 꾸밈 → 어떤 ~?"
+   ],
+   [
+    "부사 역할",
+    "She studies in the library.",
+    "동사 · 문장을 꾸밈 → 언제? 어디서? 어떻게? 왜?"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "역할 구별",
+  "prompt": "다음 중 <보기>의 밑줄 친 부분과 역할이 같은 것은?",
+  "s": [
+   "<보기> The man [[at the door]] is my uncle."
+  ],
+  "opts": [
+   "She studies [[in the library]].",
+   "The bus stopped [[near the bridge]].",
+   "We eat lunch [[at noon]].",
+   "He plays soccer [[after school]].",
+   "The flowers [[in the vase]] are pretty."
+  ],
+  "ans": 5,
+  "g": "<보기>의 at the door는 명사 The man을 꾸미는 **형용사 역할**이다. 같은 역할은 The flowers를 꾸미는 **in the vase**이다.",
+  "exp": [
+   "어디서 공부하는지 → 부사 역할.",
+   "어디서 멈췄는지 → 부사 역할.",
+   "언제 먹는지 → 부사 역할.",
+   "언제 축구를 하는지 → 부사 역할.",
+   "'꽃병에 있는' 꽃들 → 형용사 역할. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "at the door",
+    "어떤 남자?",
+    0
+   ],
+   [
+    "",
+    "studies",
+    "동사",
+    1
+   ],
+   [
+    "",
+    "stopped",
+    "동사",
+    2
+   ],
+   [
+    "",
+    "eat lunch",
+    "동사 + 목적어",
+    3
+   ],
+   [
+    "",
+    "plays soccer",
+    "동사 + 목적어",
+    4
+   ],
+   [
+    "",
+    "The flowers",
+    "명사",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "형용사 역할",
+    "The book on the desk is mine.",
+    "명사 바로 뒤에서 명사를 꾸밈 → 어떤 ~?"
+   ],
+   [
+    "부사 역할",
+    "She studies in the library.",
+    "동사 · 문장을 꾸밈 → 언제? 어디서? 어떻게? 왜?"
+   ]
+  ]
+ },
+ {
+  "t": "P2",
+  "tag": "부사 역할의 의미",
+  "prompt": "다음 중 밑줄 친 전명구가 답하는 질문이 바르게 연결된 것은?",
+  "s": [],
+  "opts": [
+   "I run [[in the morning]]. – 어디서?",
+   "We met [[at school]]. – 언제?",
+   "He solved the problem [[with care]]. – 어떻게?",
+   "The game was canceled [[because of rain]]. – 어떻게?",
+   "She called me [[after dinner]]. – 왜?"
+  ],
+  "ans": 3,
+  "g": "부사 역할을 하는 전명구는 '언제? 어디서? 어떻게? 왜?'에 답한다. with care는 '주의 깊게'라는 뜻으로 **어떻게?**에 답한다.",
+  "exp": [
+   "아침에 → 언제?",
+   "학교에서 → 어디서?",
+   "주의 깊게 → 어떻게? 정답.",
+   "비 때문에 → 왜?",
+   "저녁 식사 후에 → 언제?"
+  ],
+  "ev": [
+   [
+    "",
+    "in the morning",
+    "아침에",
+    1
+   ],
+   [
+    "",
+    "at school",
+    "학교에서",
+    2
+   ],
+   [
+    "",
+    "with care",
+    "주의 깊게",
+    3
+   ],
+   [
+    "",
+    "because of rain",
+    "비 때문에",
+    4
+   ],
+   [
+    "",
+    "after dinner",
+    "저녁 식사 후에",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "형용사 역할",
+    "The book on the desk is mine.",
+    "명사 바로 뒤에서 명사를 꾸밈 → 어떤 ~?"
+   ],
+   [
+    "부사 역할",
+    "She studies in the library.",
+    "동사 · 문장을 꾸밈 → 언제? 어디서? 어떻게? 왜?"
+   ]
+  ]
+ },
+ {
+  "t": "P3",
+  "tag": "전치사 없음",
+  "prompt": "다음 중 어법상 [[어색한]] 것은?",
+  "s": [],
+  "opts": [
+   "I met him last year.",
+   "She is leaving tomorrow.",
+   "We walked five miles.",
+   "He called me on this morning.",
+   "I watched the movie three times."
+  ],
+  "ans": 4,
+  "g": "this, last, next가 붙은 시간 표현은 전치사 없이 쓴다. → He called me **this morning**.",
+  "exp": [
+   "last year 앞에 전치사가 없다. 바르다.",
+   "tomorrow 앞에 전치사가 없다. 바르다.",
+   "거리를 나타내는 명구. 바르다.",
+   "on this morning → this morning. 정답.",
+   "횟수를 나타내는 명구. 바르다."
+  ],
+  "ev": [
+   [
+    "",
+    "last year",
+    "작년에",
+    1
+   ],
+   [
+    "",
+    "tomorrow",
+    "내일",
+    2
+   ],
+   [
+    "",
+    "five miles",
+    "5마일",
+    3
+   ],
+   [
+    "",
+    "this morning",
+    "오늘 아침에",
+    4
+   ],
+   [
+    "",
+    "three times",
+    "세 번",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명구",
+    "last year, three times, five miles",
+    "전치사 없이 부사처럼 쓰는 명사"
+   ],
+   [
+    "명구의 종류",
+    "횟수 · 시간 · 기간 · 거리 · 가격",
+    "몇 번? 언제? 얼마나 오래? 얼마나 멀리? 얼마?"
+   ]
+  ]
+ },
+ {
+  "t": "P3",
+  "tag": "전치사 없음",
+  "prompt": "다음 빈칸에 들어갈 수 [[없는]] 것은?",
+  "s": [
+   "I visited the museum ______."
+  ],
+  "opts": [
+   "last year",
+   "three times",
+   "this morning",
+   "yesterday",
+   "in last week"
+  ],
+  "ans": 5,
+  "g": "last가 붙은 시간 표현 앞에는 전치사를 쓰지 않는다. in last week → **last week**",
+  "exp": [
+   "작년에(시간). 가능.",
+   "세 번(횟수). 가능.",
+   "오늘 아침에(시간). 가능.",
+   "어제(시간). 가능.",
+   "in을 빼야 한다. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "visited",
+    "방문했다",
+    0
+   ],
+   [
+    "",
+    "last year",
+    "작년에",
+    1
+   ],
+   [
+    "",
+    "three times",
+    "세 번",
+    2
+   ],
+   [
+    "",
+    "this morning",
+    "오늘 아침에",
+    3
+   ],
+   [
+    "",
+    "yesterday",
+    "어제",
+    4
+   ],
+   [
+    "",
+    "last week",
+    "지난주에",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명구",
+    "last year, three times, five miles",
+    "전치사 없이 부사처럼 쓰는 명사"
+   ],
+   [
+    "명구의 종류",
+    "횟수 · 시간 · 기간 · 거리 · 가격",
+    "몇 번? 언제? 얼마나 오래? 얼마나 멀리? 얼마?"
+   ]
+  ]
+ },
+ {
+  "t": "P3",
+  "tag": "횟수 · 시간 · 기간 · 거리 · 가격",
+  "prompt": "다음 중 밑줄 친 명구의 종류가 바르게 연결되지 [[않은]] 것은?",
+  "s": [],
+  "opts": [
+   "She called me [[ten times]]. – 횟수",
+   "They ran [[three miles]]. – 시간",
+   "We stayed there [[two weeks]]. – 기간",
+   "I was busy [[this morning]]. – 시간",
+   "The ticket costs [[30 dollars]]. – 가격"
+  ],
+  "ans": 2,
+  "g": "three miles(3마일)는 '얼마나 멀리?'에 답하는 **거리** 표현이다.",
+  "exp": [
+   "몇 번? → 횟수.",
+   "얼마나 멀리? → 거리. 정답.",
+   "얼마나 오래? → 기간.",
+   "언제? → 시간.",
+   "얼마? → 가격."
+  ],
+  "ev": [
+   [
+    "",
+    "ten times",
+    "열 번",
+    1
+   ],
+   [
+    "",
+    "three miles",
+    "3마일",
+    2
+   ],
+   [
+    "",
+    "two weeks",
+    "2주",
+    3
+   ],
+   [
+    "",
+    "this morning",
+    "오늘 아침에",
+    4
+   ],
+   [
+    "",
+    "30 dollars",
+    "30달러",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명구",
+    "last year, three times, five miles",
+    "전치사 없이 부사처럼 쓰는 명사"
+   ],
+   [
+    "명구의 종류",
+    "횟수 · 시간 · 기간 · 거리 · 가격",
+    "몇 번? 언제? 얼마나 오래? 얼마나 멀리? 얼마?"
+   ]
+  ]
+ },
+ {
+  "t": "P3",
+  "tag": "질문과 대답",
+  "prompt": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?",
+  "s": [
+   "A: How many times did you read the book?",
+   "B: I read it ______. I love the story."
+  ],
+  "opts": [
+   "four times",
+   "last night",
+   "two hours",
+   "five miles",
+   "ten dollars"
+  ],
+  "ans": 1,
+  "g": "How many times ~?는 '몇 번?'이라는 뜻이므로 **횟수**를 나타내는 명구로 답한다.",
+  "exp": [
+   "네 번 → 횟수. 정답.",
+   "지난밤에 → 시간.",
+   "두 시간 → 기간.",
+   "5마일 → 거리.",
+   "10달러 → 가격."
+  ],
+  "ev": [
+   [
+    "",
+    "How many times",
+    "몇 번?",
+    0
+   ],
+   [
+    "",
+    "four times",
+    "네 번",
+    1
+   ],
+   [
+    "",
+    "last night",
+    "지난밤에",
+    2
+   ],
+   [
+    "",
+    "two hours",
+    "두 시간",
+    3
+   ],
+   [
+    "",
+    "five miles",
+    "5마일",
+    4
+   ],
+   [
+    "",
+    "ten dollars",
+    "10달러",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "명구",
+    "last year, three times, five miles",
+    "전치사 없이 부사처럼 쓰는 명사"
+   ],
+   [
+    "명구의 종류",
+    "횟수 · 시간 · 기간 · 거리 · 가격",
+    "몇 번? 언제? 얼마나 오래? 얼마나 멀리? 얼마?"
+   ]
+  ]
+ },
+ {
+  "t": "P4",
+  "tag": "전명구 vs 명구",
+  "prompt": "다음 중 밑줄 친 부분이 전명구가 [[아닌]] 것은?",
+  "s": [],
+  "opts": [
+   "She sat [[next to me]].",
+   "I get up [[at six]].",
+   "They waited [[two hours]].",
+   "He goes to work [[by subway]].",
+   "We traveled [[for ten days]]."
+  ],
+  "ans": 3,
+  "g": "전명구는 〈전치사 + 명사(구)〉이다. two hours는 전치사 없이 명사만으로 '두 시간 동안'이라는 뜻을 나타내는 **명구**이다.",
+  "exp": [
+   "전치사 next to + me → 전명구.",
+   "전치사 at + six → 전명구.",
+   "전치사가 없다 → 명구. 정답.",
+   "전치사 by + subway → 전명구.",
+   "전치사 for + ten days → 전명구."
+  ],
+  "ev": [
+   [
+    "",
+    "next to me",
+    "내 옆에",
+    1
+   ],
+   [
+    "",
+    "at six",
+    "6시에",
+    2
+   ],
+   [
+    "",
+    "two hours",
+    "두 시간 동안",
+    3
+   ],
+   [
+    "",
+    "by subway",
+    "지하철로",
+    4
+   ],
+   [
+    "",
+    "for ten days",
+    "열흘 동안",
+    5
+   ]
+  ],
+  "kb": [
+   [
+    "전명구",
+    "in the park, after dinner",
+    "전치사 + 명사 / 형용사 · 부사 역할"
+   ],
+   [
+    "명구",
+    "last year, three times, five miles",
+    "명사만 / 부사 역할"
+   ]
+  ]
+ },
+ {
+  "t": "P4",
+  "tag": "명구 = for + 기간",
+  "prompt": "다음 두 문장의 의미가 같도록 할 때, 빈칸에 들어갈 말로 알맞은 것은?",
+  "s": [
+   "We stayed there two weeks.",
+   "= We stayed there ______ two weeks."
+  ],
+  "opts": [
+   "during",
+   "for",
+   "on",
+   "by",
+   "from"
+  ],
+  "ans": 2,
+  "g": "기간을 나타내는 명구 two weeks는 앞에 **for**가 생략된 것으로 볼 수 있다. 숫자가 있는 기간이므로 during은 쓸 수 없다.",
+  "exp": [
+   "during 뒤에는 특정한 때를 나타내는 명사가 온다.",
+   "for + 숫자가 있는 기간. 정답.",
+   "on은 요일 · 날짜 앞에 쓴다.",
+   "by는 교통 · 통신 수단 앞에 쓴다.",
+   "from은 '~부터'라는 뜻이다."
+  ],
+  "ev": [
+   [
+    "",
+    "two weeks",
+    "2주 (숫자 있음)",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "for + 숫자가 있는 기간",
+    "for three months, for an hour",
+    "a, an도 숫자 1"
+   ],
+   [
+    "during + 특정한 때",
+    "during the game, during the vacation",
+    "명사 앞에 숫자가 없다"
+   ]
+  ]
+ },
+ {
+  "t": "P4",
+  "tag": "역할 설명",
+  "prompt": "다음 밑줄 친 (A)~(C)에 대한 설명으로 옳지 [[않은]] 것은?",
+  "s": [
+   "(A) The bag [[on the chair]] is mine.",
+   "(B) My cat sleeps [[on the chair]].",
+   "(C) My cat was sick [[last week]]."
+  ],
+  "opts": [
+   "(A)는 명사 The bag을 꾸민다.",
+   "(B)는 동사 sleeps를 꾸민다.",
+   "(C)는 전치사가 없는 명구이다.",
+   "(A)와 (B)는 모두 전명구이다.",
+   "(B)와 (C)는 모두 형용사 역할을 한다."
+  ],
+  "ans": 5,
+  "g": "(A)는 The bag을 꾸미는 형용사 역할의 전명구, (B)는 sleeps를 꾸미는 부사 역할의 전명구, (C)는 '언제?'에 답하는 부사 역할의 명구이다. (B)와 (C)는 모두 **부사 역할**을 한다.",
+  "exp": [
+   "'의자 위의' 가방. 옳다.",
+   "'의자 위에서' 잔다. 옳다.",
+   "last week 앞에 전치사가 없다. 옳다.",
+   "둘 다 〈전치사 + 명사구〉이다. 옳다.",
+   "둘 다 부사 역할이다. 정답."
+  ],
+  "ev": [
+   [
+    "",
+    "The bag",
+    "명사",
+    0
+   ],
+   [
+    "",
+    "sleeps",
+    "동사",
+    0
+   ],
+   [
+    "",
+    "last week",
+    "언제?",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "전명구",
+    "in the park, after dinner",
+    "전치사 + 명사 / 형용사 · 부사 역할"
+   ],
+   [
+    "명구",
+    "last year, three times, five miles",
+    "명사만 / 부사 역할"
+   ]
+  ]
+ },
+ {
+  "t": "P4",
+  "tag": "종합 어법",
+  "prompt": "다음 중 어법상 [[어색한]] 문장의 개수는?",
+  "s": [
+   "ⓐ I slept during eight hours.",
+   "ⓑ The park is between the bank to the school.",
+   "ⓒ He came here by a car.",
+   "ⓓ She lived in Paris five years.",
+   "ⓔ I met Tom in last year.",
+   "ⓕ The boy with a red cap is my friend."
+  ],
+  "opts": [
+   "1개",
+   "2개",
+   "3개",
+   "4개",
+   "5개"
+  ],
+  "ans": 4,
+  "g": "어색한 문장은 ⓐ, ⓑ, ⓒ, ⓔ로 4개이다. ⓐ 숫자가 있는 기간 → **for** eight hours, ⓑ between A **and** B, ⓒ by a car → **by car**, ⓔ in last year → **last year** (ⓓ 기간을 나타내는 명구, ⓕ The boy를 꾸미는 전명구로 바르다.)",
+  "exp": [
+   "어색한 문장은 4개이다.",
+   "어색한 문장은 4개이다.",
+   "어색한 문장은 4개이다.",
+   "ⓐ, ⓑ, ⓒ, ⓔ. 정답.",
+   "어색한 문장은 4개이다."
+  ],
+  "ev": [
+   [
+    "",
+    "eight hours",
+    "숫자 + 기간",
+    0
+   ],
+   [
+    "",
+    "between",
+    "짝은?",
+    0
+   ],
+   [
+    "",
+    "a car",
+    "by 뒤에 관사?",
+    0
+   ],
+   [
+    "",
+    "five years",
+    "5년 동안",
+    0
+   ],
+   [
+    "",
+    "last year",
+    "작년에",
+    0
+   ],
+   [
+    "",
+    "with a red cap",
+    "어떤 소년?",
+    0
+   ]
+  ],
+  "kb": [
+   [
+    "전명구",
+    "in the park, after dinner",
+    "전치사 + 명사 / 형용사 · 부사 역할"
+   ],
+   [
+    "명구",
+    "last year, three times, five miles",
+    "명사만 / 부사 역할"
+   ]
+  ]
+ }
+];
+
+const TYPE_NAME={P1:"전치사",P2:"전명구",P3:"명구",P4:"종합"};
+const TYPE_SHORT={P1:"전치사",P2:"전명구",P3:"명구",P4:"종합"};
+const ansArr=q=>Array.isArray(q.ans)?q.ans:[q.ans];
+const isMulti=q=>Array.isArray(q.ans);
+const selArr=(q,a)=>isMulti(q)?((a.sels||[]).slice().sort()):(a.sel?[a.sel]:[]);
+const ansTxt=q=>ansArr(q).map(n=>CIRC[n-1]).join(", ");
+const selTxt=(q,a)=>selArr(q,a).map(n=>CIRC[n-1]).join(", ");
+const hasSel=(q,a)=>selArr(q,a).length===ansArr(q).length;
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"sub_prepphrase20v1_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(G|B|M|W|A):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" / ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 전치사 · 전명구 · 명구 대표문제 20제</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">전치사 · 전명구 · 명구 대표문제 20제 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${selTxt(q,a)}</td><td class="ans">${ansTxt(q)}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+selTxt(q,a)+"→"+ansTxt(q)+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"전치사 전명구 명구 20제 결과표",text:S.name+" 전치사 전명구 명구 20제 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_전치사전명구명구20제_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function applyEv(html,evs){
+  const reps=[];
+  evs.forEach(([lab,ph,hint])=>{ const t=esc(ph); const i=html.indexOf(t); if(i<0) return;
+    const rep=hint?`<ruby class="evh"><mark class="ev${lab==="?"?" x":""}">${t}</mark><rt>${esc(hint)}</rt></ruby>`
+      :lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab&&lab!=="근거"?`<sup>${lab}</sup>`:""}</mark>`;
+    html=html.slice(0,i)+"\u0001"+reps.length+"\u0002"+html.slice(i+t.length); reps.push(rep); });
+  return html.replace(/\u0001(\d+)\u0002/g,(m,d)=>reps[+d]);
+}
+function easyNote(q){
+  const ev=q.ev||[]; const parts=[];
+  if(ev.some(x=>x[0]==="?")) parts.push("물결 밑줄과 <b>?</b> 표시는 의심스러운 곳이에요.");
+  if(ev.some(x=>x[2])) parts.push("단어 아래 파란 글씨가 힌트예요.");
+  if(ev.some(x=>x[0]!=="?"&&!x[2])) parts.push("파란 형광펜은 단서가 되는 말이에요.");
+  return `<div class="easynote noncap">🔵 Easy 모드: ${parts.join(" ")}</div>`;
+}
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${fmt(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy) sh=applyEv(sh,(q.ev||[]).filter(x=>!x[3]));
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=easyNote(q);
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${hasSel(q,a)?"":"disabled"}>최종선택</button>`;
+    if(isMulti(q)) h+=`<div class="lockmsg">정답 ${ansArr(q).length}개를<br>모두 고르세요</div>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  const sels=selArr(q,a);
+  q.opts.forEach((o,k)=>{
+    const sel=sels.includes(k+1);
+    let oh=fmt(o); if(a.easy) oh=applyEv(oh,(q.ev||[]).filter(x=>x[3]===k+1));
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${oh}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${ansTxt(q)}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${selTxt(q,a)}`}</div>`;
+    if(q.g) h+=`<div class="pt">${esc(q.g).replace(/\*\*(.+?)\*\*/g,'<b style="color:#1d6fb8">$1</b>')}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=ansArr(q).includes(k+1);
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e).replace(/\n/g,"<br>")}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; const k=+b.dataset.k, q=QS[i];
+    if(isMulti(q)){ let s=a.sels||[]; s=s.includes(k)?s.filter(x=>x!==k):[...s,k]; if(s.length>ansArr(q).length) s=s.slice(1); a.sels=s; }
+    else a.sel=k;
+    save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; const q=QS[i]; if(!a||!hasSel(q,a)) return;
+    a.done=true; a.ok=(selArr(q,a).join()===ansArr(q).slice().sort().join()); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_전치사전명구명구20제_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_전치사전명구명구20제_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
