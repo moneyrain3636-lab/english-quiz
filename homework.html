@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 영어 과제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+ruby.evh{ruby-position:under;ruby-align:center;margin:0 3px}
+ruby.evh rt{font-size:12.5px;line-height:1.3;padding-top:2px;white-space:nowrap}
+.opt ruby.evh rt{font-size:12px}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+
+[hidden]{display:none !important}
+#start,#dates{animation:none}
+#start{width:calc(100% - 28px)}
+#loginMsg{min-height:20px;margin-top:12px;font-size:14px;color:#c0392b;font-weight:700}
+#dates,#quiz{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.panel{background:#fff;border-radius:16px;padding:20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.panel h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
+.panel p{margin:0 0 16px;font-size:14px;color:#667}
+.drow{display:flex;flex-wrap:wrap;gap:12px}
+.dbtn{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;color:#222}
+.dbtn .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ruby.evh mark{white-space:nowrap}
+.sent.ez,.prompt.ez{line-height:2.25}
+.dbtn:hover,.dbtn:focus-visible{border-color:var(--blue);background:#f4f8ff}
+.dbtn .d{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap}
+.dbtn .tt{display:block;font-size:12.5px;color:#667;margin-top:2px}
+.dbtn.today{border-color:var(--blue)}
+.st{font-size:14px;font-weight:800;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.st.y{background:#e4f6ea;color:var(--green)}
+.st.n{background:#fff1f1;color:var(--red)}
+.opts.ox{flex-direction:row;gap:12px}
+.opts.ox .opt{justify-content:center;font-size:30px;font-weight:900;padding:12px}
+.opts.ox .opt .n{display:none}
+.opt.right{border-color:var(--red) !important;background:#fff1f1 !important}
+#submitArea{margin-top:4px}
+#capbox{position:absolute;left:-9999px;top:0;width:760px}
+.done-banner{background:#e4f6ea;color:#14633a;border-radius:12px;padding:12px 16px;font-weight:800;margin-bottom:14px}
+@media(max-width:600px){.drow{gap:8px}.dbtn{flex:0 0 calc(50% - 4px);padding:10px}.dbtn .top{gap:4px}.dbtn .d{font-size:16px}.st{font-size:12px;padding:3px 7px}.topbar{padding:10px 14px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<form id="start">
+  <h1>나만의 영어 과제</h1>
+  <div class="sub">이름과 비밀번호를 입력하면<br>내 과제가 날짜별로 보입니다.</div>
+  <div class="field"><label for="nameIn">학생 이름</label><div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div></div>
+  <div class="field"><label for="pwIn">비밀번호</label><div class="row"><input id="pwIn" type="password" placeholder="비밀번호를 입력하세요" autocomplete="off"></div></div>
+  <button id="startBtn" type="submit">들어가기</button>
+  <div id="loginMsg" role="alert"></div>
+</form>
+
+<div id="dates" hidden>
+  <div class="topbar"><div class="who" id="who1"></div><div><button id="outBtn" type="button">나가기</button></div></div>
+  <div class="panel"><h2>날짜를 눌러 과제를 시작하세요</h2><p id="dsum"></p><div class="drow" id="drow"></div></div>
+</div>
+
+<div id="quiz" hidden>
+  <div class="topbar"><div class="who" id="who2"></div><div class="tot" id="tot"></div><div><button id="backBtn" type="button">날짜 목록</button></div></div>
+  <div id="banner"></div>
+  <div id="cards"></div>
+  <div id="submitArea"></div>
+</div>
+<div id="capbox"></div>
+
+<script>
+const SEND_URL="https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const SALT="eq-hw|", CIRC=["①","②","③","④","⑤"], WD="일월화수목금토";
+const $=id=>document.getElementById(id);
+let ME=null, DAY=null, ST=null;   // 학생, 날짜 과제, 풀이 상태
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>s.replace(/\[\[(.+?)\]\]/g,"<u><b>$1</b></u>");
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const today=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
+const dtxt=d=>{const [y,m,n]=d.split("-").map(Number);return m+"/"+n+"("+WD[new Date(Date.UTC(y,m-1,n)).getUTCDay()]+")";};
+const lkey=d=>"hw_"+ME.id+"_"+d;
+function getSt(d){try{return JSON.parse(localStorage.getItem(lkey(d)))||{ans:{}};}catch(e){return {ans:{}};}}
+function putSt(){try{localStorage.setItem(lkey(DAY.date),JSON.stringify(ST));}catch(e){}}
+const isDone=d=>!!(d.done||getSt(d.date).sent);
+function show(id){["start","dates","quiz"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0);}
+
+/* ---------- 들어가기 ---------- */
+$("start").onsubmit=async e=>{
+  e.preventDefault();
+  const name=$("nameIn").value.normalize("NFC").replace(/\s+/g,""), pw=$("pwIn").value.trim(), m=$("loginMsg");
+  if(!name||!pw){m.textContent="이름과 비밀번호를 모두 입력하세요.";return;}
+  $("startBtn").disabled=true; m.textContent="";
+  try{
+    const id=(await sha(SALT+name)).slice(0,20);
+    const r=await fetch("hw/"+id+".json?t="+Date.now(),{cache:"no-store"});
+    if(r.status===404) throw new Error("bad");
+    if(!r.ok) throw new Error("net");
+    const d=await r.json();
+    if(d.pwh!==await sha(SALT+name+"|"+pw)) throw new Error("bad");
+    ME={id,name,...d}; $("pwIn").value=""; drawDates();
+  }catch(err){m.textContent=err.message==="bad"?"이름 또는 비밀번호가 맞지 않습니다.":"과제를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}
+  $("startBtn").disabled=false;
+};
+$("outBtn").onclick=()=>{ME=null;show("start");};
+$("backBtn").onclick=()=>drawDates();
+
+/* ---------- 날짜 목록 ---------- */
+function drawDates(){
+  const t=today(), ds=ME.days.filter(d=>d.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
+  $("who1").textContent=ME.name+" 학생";
+  const left=ds.filter(d=>!isDone(d)).length;
+  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"아직 안 한 과제가 "+left+"개 있습니다.":"과제를 모두 제출했습니다!";
+  $("drow").innerHTML="";
+  ds.forEach(d=>{const ok=isDone(d), b=document.createElement("button");
+    b.type="button"; b.className="dbtn"+(d.date===t?" today":"");
+    b.innerHTML=`<span class="top"><span class="d">${dtxt(d.date)}</span><span class="st ${ok?"y":"n"}">${ok?"제출완료":"미완료"}</span></span><span class="tt">${esc(d.title)} · ${d.qs.length}문제</span>`;
+    b.onclick=()=>openDay(d); $("drow").appendChild(b);});
+  show("dates");
+}
+
+/* ---------- 문제 풀기 ---------- */
+function openDay(d){DAY=d;ST=getSt(d.date);$("who2").textContent=ME.name+" · "+dtxt(d.date)+" "+d.title;drawQuiz();show("quiz");}
+const A=i=>ST.ans[i]||(ST.ans[i]={});
+const locked=()=>isDone(DAY);
+function applyEv(html,evs){
+  const reps=[];
+  evs.forEach(([lab,ph,hint])=>{const t=esc(ph),i=html.indexOf(t); if(i<0)return;
+    const mk=`<mark class="ev${lab==="?"?" x":""}">${t}</mark>`;
+    const rep=hint?`<ruby class="evh">${mk}<rt>${esc(hint)}</rt></ruby>`:mk;
+    html=html.slice(0,i)+"\u0001"+reps.length+"\u0002"+html.slice(i+t.length);reps.push(rep);});
+  return html.replace(/\u0001(\d+)\u0002/g,(m,k)=>reps[+k]);
+}
+const mark=ok=>ok?'<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#e01b1b" stroke-width="5"/></svg>'
+  :'<svg viewBox="0 0 74 74"><path d="M14 60L60 14" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>';
+function cardHTML(q,i){
+  const a=A(i), lock=locked(), dn=a.done||lock, ox=q.k==="ox";
+  const ev=n=>a.easy?(q.ev||[]).filter(x=>(x[3]||0)===n):[];
+  const r=a.done?(a.ok?" ok":" ng"):"";
+  let h=`<div class="card${r}"><div class="qhead"><div class="qnum">${i+1}${a.done?mark(a.ok):""}</div><div class="qbody">
+   <div class="tagline"><span class="type">${ox?"O X":"객관식"}</span><span class="tag">${esc(q.tag)}</span></div>
+   <div class="prompt${a.easy&&!(q.s&&q.s.length)&&ev(0).length?" ez":""}">${fmt(applyEv(esc(q.prompt),q.s&&q.s.length?[]:ev(0)))}</div>`;
+  if(a.easy) h+=`<div class="easynote">🔵 Easy 모드: 파란 글씨가 힌트예요.</div>`;
+  if(q.s&&q.s.length) h+=`<div class="sent${a.easy?" ez":""}">${q.s.map(x=>fmt(applyEv(esc(x),ev(0)))).join("<br>")}</div>`;
+  const op=ox?["O","X"]:q.opts;
+  h+=`<div class="opts${ox?" ox":""}">`+op.map((o,k)=>`<button type="button" class="opt${a.sel===k+1?" sel":""}${lock&&q.ans===k+1?" right":""}" data-o="${k+1}" ${dn?"disabled":""}><span class="n">${CIRC[k]}</span><span>${ox?o:fmt(applyEv(esc(o),ev(k+1)))}</span></button>`).join("")+`</div>`;
+  if(a.easy&&q.kb&&q.kb.length) h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>${q.kb.map(k=>`<div class="kl"><span class="lb">${esc(k[0])}:</span> <b>${esc(k[1])}</b>${k[2]?` <span class="mn">(${esc(k[2])})</span>`:""}</div>`).join("")}</div>`;
+  if(lock&&a.exp) h+=`<div class="expbox"><div class="pt">정답 ${ox?op[q.ans-1]:CIRC[q.ans-1]} — ${esc(q.exp)}</div>${(q.oexp||[]).map((x,k)=>`<div class="e"><b class="${q.ans===k+1?"o":"x"}">${CIRC[k]}</b> ${esc(x)}</div>`).join("")}</div>`;
+  h+=`</div><div class="actions">`;
+  if(!lock) h+=`<button type="button" class="abtn" data-a="fix" ${a.done||!a.sel?"disabled":""}>최종선택</button><button type="button" class="abtn easy${a.easy?" on":""}" data-a="easy" ${a.done?"disabled":""}>Easy 모드</button>`;
+  else h+=`<button type="button" class="abtn exp" data-a="exp">${a.exp?"해설 닫기":"정답해설"}</button>`;
+  return h+`</div></div></div>`;
+}
+function score(){let o=0,n=0;DAY.qs.forEach((q,i)=>{const a=ST.ans[i];if(a&&a.done){n++;if(a.ok)o++;}});return {o,n,t:DAY.qs.length};}
+function drawCard(i){const w=$("cards").children[i];w.innerHTML=cardHTML(DAY.qs[i],i);}
+function drawQuiz(){
+  $("cards").innerHTML=DAY.qs.map((q,i)=>`<div data-i="${i}">${cardHTML(q,i)}</div>`).join("");
+  drawFoot();
+}
+function drawFoot(){
+  const s=score(), lock=locked();
+  $("tot").textContent=lock?(ST.sent?`점수 ${s.o} / ${s.t}`:DAY.done?`점수 ${DAY.done}`:""):`푼 문제 ${s.n} / ${s.t}`;
+  $("banner").innerHTML=lock?`<div class="done-banner">✅ 제출완료 — 문제마다 정답해설을 눌러 확인하세요.</div>`:"";
+  $("submitArea").innerHTML=lock?"":`<button type="button" class="sendBtn" id="sendBtn" ${s.n<s.t?"disabled":""}>📤 제출하기</button><div class="sendMsg" id="sendMsg">${s.n<s.t?`${s.t-s.n}문제가 남았습니다. 모두 최종선택을 누르면 제출할 수 있습니다.`:"제출하기를 누르면 결과가 선생님께 전달됩니다."}</div>`;
+  if($("sendBtn")) $("sendBtn").onclick=send;
+}
+$("cards").onclick=e=>{
+  const b=e.target.closest("button"); if(!b||b.disabled)return;
+  const i=+b.closest("[data-i]").dataset.i, a=A(i), q=DAY.qs[i];
+  if(b.dataset.o) a.sel=+b.dataset.o;
+  else if(b.dataset.a==="fix"){a.done=true;a.ok=a.sel===q.ans;}
+  else if(b.dataset.a==="easy"){a.easy=!a.easy;if(a.easy)a.usedEasy=true;}
+  else if(b.dataset.a==="exp") a.exp=!a.exp;
+  putSt(); drawCard(i); drawFoot();
+};
+
+/* ---------- 제출 (구글 시트) ---------- */
+const lab=(q,n)=>q.k==="ox"?"OX"[n-1]:CIRC[n-1];
+function report(){
+  const s=score(), wr=[], ez=[];
+  DAY.qs.forEach((q,i)=>{const a=A(i);if(!a.ok)wr.push({n:i+1,q,a});if(a.usedEasy)ez.push(i+1);});
+  const et=ez.length?`Easy 모드 사용 ${ez.length}문항(${ez.join(", ")}번)`:"Easy 모드 사용 안 함";
+  const wt=wr.map(w=>`${w.n}번(${lab(w.q,w.a.sel)}→${lab(w.q,w.q.ans)})${w.a.usedEasy?"[이지]":""}`).join(", ");
+  return {s,wr,et,wrong:(wt?wt+" / ":"")+et,ez};
+}
+async function send(){
+  const btn=$("sendBtn"),msg=$("sendMsg"),r=report(),test=`[과제] ${DAY.date} ${DAY.title} Lv.${DAY.level}`;
+  btn.disabled=true;btn.textContent="⏳ 제출하는 중…";msg.className="sendMsg";msg.textContent="잠시만 기다려 주세요.";
+  $("capbox").innerHTML=`<div class="report"><div class="rh"><div class="t">${esc(test)}</div><div class="d">${new Date().toLocaleString("ko-KR")}</div></div><div class="who2">${esc(ME.name)} 학생</div><div class="rscore"><span class="big">${r.s.o} <small>/ ${r.s.t}</small></span></div><div class="rnone">${esc(r.et)}</div>`
+   +(r.wr.length?`<table class="rtbl"><tr><th>번호</th><th>내용</th><th>내 답</th><th>정답</th></tr>${r.wr.map(w=>`<tr><td>${w.n}</td><td>${esc(w.q.tag)}</td><td class="my">${lab(w.q,w.a.sel)}</td><td class="ans">${lab(w.q,w.q.ans)}</td></tr>`).join("")}</table>`:`<div class="rperfect">모두 맞았습니다!</div>`)+`</div>`;
+  try{
+    const cv=await html2canvas($("capbox").firstChild,{scale:2,backgroundColor:"#ffffff"});
+    const res=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
+      name:ME.name,test,fileName:`${ME.name}_과제_${DAY.date}_결과표.png`,score:r.s.o,total:r.s.t,wrongCount:r.wr.length,wrong:r.wrong,undone:"",easy:r.et,easyCount:r.ez.length,image:cv.toDataURL("image/png").split(",")[1]})});
+    const j=await res.json(); if(!j.ok) throw new Error(j.error||"fail");
+    ST.sent=new Date().toISOString(); putSt(); drawQuiz(); scrollTo(0,0);
+  }catch(e){
+    btn.disabled=false;btn.textContent="📤 다시 제출하기";msg.className="sendMsg no";
+    msg.textContent="제출되지 않았습니다. 푼 내용은 저장되어 있으니 인터넷 연결을 확인하고 다시 눌러 주세요.";
+  }
+  $("capbox").innerHTML="";
+}
+</script>
+</body>
+</html>

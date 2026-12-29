@@ -1,0 +1,1189 @@
+{
+ "pwh": "6f95aa950d3011f1e8f696718357947babcd648aaf42d358f692972ec1d017d3",
+ "active": true,
+ "level": 5,
+ "topic": "this·that·it / one·it / some·any",
+ "points": [
+  "this 이것, 이 사람, 이 ~ (가까이 있는 것) / 복수 these",
+  "that 저것, 저 사람, 저 ~ (멀리 있는 것) / 복수 those",
+  "it 그것 (앞에서 말한 바로 그것) / 복수 they, them",
+  "명사 앞에는 this, that만 (this book O / it book X)",
+  "날씨·시간·요일의 it은 ‘그것’이라고 해석하지 않는다",
+  "one = a + 명사, 종류만 같은 아무거나 하나 / 복수 ones",
+  "it = the + 명사, 앞에 나온 바로 그 물건",
+  "some 조금, 몇몇: 긍정문, 권유·부탁하는 의문문",
+  "any: 부정문(하나도), 일반 의문문(조금이라도), 긍정문(어떤 ~라도)"
+ ],
+ "days": [
+  {
+   "date": "2026-12-27",
+   "title": "this·it·one·some·any",
+   "level": 1,
+   "qs": [
+    {
+     "k": "ox",
+     "tag": "this의 뜻",
+     "prompt": "this의 뜻은 ‘이것, 이 사람’이다.",
+     "s": [],
+     "ans": 1,
+     "exp": "this는 가까이 있는 것을 가리키며 ‘이것, 이 사람, 이 ~’라는 뜻이다.",
+     "ev": [
+      [
+       "",
+       "this",
+       "내 가까이에 있을 때",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "This is my bag.",
+       "내 옆에 있는 가방"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "that의 쓰임",
+     "prompt": "that은 가까이 있는 것을 가리킬 때 쓴다.",
+     "s": [],
+     "ans": 2,
+     "exp": "that은 멀리 있는 것을 가리킨다. 가까이 있는 것은 this로 가리킨다.",
+     "ev": [
+      [
+       "",
+       "that",
+       "저쪽을 가리키며",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "That is your bag.",
+       "저쪽에 있는 가방"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "it의 뜻",
+     "prompt": "it의 뜻은 ‘그것’이다.",
+     "s": [],
+     "ans": 1,
+     "exp": "it은 앞에서 말한 바로 그것을 가리키며 ‘그것’이라는 뜻이다.",
+     "ev": [
+      [
+       "",
+       "it",
+       "앞에서 말한 것",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "I have a bag. It is new.",
+       ""
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "this의 복수형",
+     "prompt": "this의 복수형으로 알맞은 것은?",
+     "s": [],
+     "opts": [
+      "those",
+      "they",
+      "these",
+      "ones",
+      "them"
+     ],
+     "ans": 3,
+     "exp": "this의 복수형은 these(이것들)이다.",
+     "oexp": [
+      "that의 복수형이다.",
+      "it의 복수형이다.",
+      "this의 복수형이다.",
+      "one의 복수형이다.",
+      "it의 복수형(목적격)이다."
+     ],
+     "ev": [
+      [
+       "",
+       "this",
+       "가까이 있을 때",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "______ are my shoes.",
+       "가까이 있는 신발 여러 개"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "one의 뜻",
+     "prompt": "one은 앞에 나온 바로 그 물건을 가리킨다.",
+     "s": [],
+     "ans": 2,
+     "exp": "one은 종류만 같은 아무거나 하나를 가리킨다. 바로 그 물건은 it으로 가리킨다.",
+     "ev": [
+      [
+       "?",
+       "바로 그 물건",
+       "아무거나 하나?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "I lost my pen. I need one.",
+       "새 펜을 사려고 한다"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "one의 쓰임",
+     "prompt": "어떤 펜이든 상관없이 펜 하나가 필요할 때, 그 펜을 one으로 나타낼 수 있다.",
+     "s": [],
+     "ans": 1,
+     "exp": "종류만 같은 아무거나 하나를 말할 때 one을 쓴다. 여기서 one = a pen이다.",
+     "ev": [
+      [
+       "",
+       "어떤 펜이든 상관없이",
+       "정해진 펜이 아님",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "I lost my pen. I need one.",
+       ""
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "one의 복수형",
+     "prompt": "one의 복수형으로 알맞은 것은?",
+     "s": [],
+     "opts": [
+      "they",
+      "ones",
+      "these",
+      "them",
+      "any"
+     ],
+     "ans": 2,
+     "exp": "one의 복수형은 -s를 붙인 ones이다.",
+     "oexp": [
+      "it의 복수형이다.",
+      "one의 복수형이다.",
+      "this의 복수형이다.",
+      "it의 복수형(목적격)이다.",
+      "one의 복수형이 아니라 ‘조금이라도’라는 뜻의 말이다."
+     ],
+     "ev": [
+      [
+       "",
+       "복수형",
+       "둘 이상일 때의 모양",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "These socks are old. I need new ______.",
+       "양말은 여러 개"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "some의 뜻",
+     "prompt": "some의 뜻은 ‘조금, 몇몇’이다.",
+     "s": [],
+     "ans": 1,
+     "exp": "some은 ‘조금, 몇몇, 약간의’라는 뜻이다.",
+     "ev": [],
+     "kb": [
+      [
+       "예문",
+       "I bought some apples.",
+       "사과 세 개를 샀다"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "some과 any",
+     "prompt": "‘~이 하나도 없다’라는 부정문에는 보통 some을 쓴다.",
+     "s": [],
+     "ans": 2,
+     "exp": "부정문에는 보통 any를 쓴다. I don’t have any money. (나는 돈이 하나도 없다.)",
+     "ev": [
+      [
+       "",
+       "부정문",
+       "not이 들어간 문장",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "I don’t have any money.",
+       ""
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "some의 뜻",
+     "prompt": "다음 밑줄 친 부분의 뜻으로 알맞은 것은?",
+     "s": [
+      "I have [[some]] money."
+     ],
+     "opts": [
+      "저것",
+      "그것",
+      "하나도",
+      "어떤 ~라도",
+      "조금"
+     ],
+     "ans": 5,
+     "exp": "긍정문의 some은 ‘조금’이라는 뜻이다. 나는 돈이 조금 있다.",
+     "oexp": [
+      "that의 뜻이다.",
+      "it의 뜻이다.",
+      "부정문에 쓰인 any의 뜻이다.",
+      "긍정문에 쓰인 any의 뜻이다.",
+      "some의 뜻이다."
+     ],
+     "ev": [
+      [
+       "",
+       "I have",
+       "나는 가지고 있다",
+       0
+      ],
+      [
+       "",
+       "money",
+       "돈",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "예문",
+       "I drank some water.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "title": "this·it·one·some·any",
+   "level": 3,
+   "qs": [
+    {
+     "k": "ox",
+     "tag": "that의 해석",
+     "prompt": "다음 문장은 ‘저것은 네 가방이다.’라는 뜻이다.",
+     "s": [
+      "That is your bag."
+     ],
+     "ans": 1,
+     "exp": "That은 멀리 있는 것을 가리켜 ‘저것’으로 해석한다.",
+     "ev": [
+      [
+       "",
+       "That",
+       "멀리 있는 것",
+       0
+      ],
+      [
+       "",
+       "your",
+       "너의",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "that",
+       "멀리 있는 것",
+       "저것, 저 ~ / 복수 those"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "that의 복수형",
+     "prompt": "다음 빈칸에 들어갈 말로 가장 알맞은 것은?",
+     "s": [
+      "Look at the stars over there!",
+      "______ are so bright."
+     ],
+     "opts": [
+      "This",
+      "That",
+      "It",
+      "Those",
+      "One"
+     ],
+     "ans": 4,
+     "exp": "멀리(over there) 있는 여러 개의 별을 가리키고 동사가 are이므로 Those가 알맞다.",
+     "oexp": [
+      "가까이 있는 것 하나를 가리킨다.",
+      "하나를 가리키므로 are와 함께 쓸 수 없다.",
+      "하나를 가리키므로 are와 함께 쓸 수 없다.",
+      "that의 복수형이다.",
+      "하나를 가리키므로 are와 함께 쓸 수 없다."
+     ],
+     "ev": [
+      [
+       "",
+       "stars",
+       "별들 (여러 개)",
+       0
+      ],
+      [
+       "",
+       "over there",
+       "저쪽에",
+       0
+      ],
+      [
+       "",
+       "are",
+       "주어가 여럿일 때",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "this",
+       "가까이 있는 것",
+       "이것, 이 ~ / 복수 these"
+      ],
+      [
+       "that",
+       "멀리 있는 것",
+       "저것, 저 ~ / 복수 those"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "it이 가리키는 것",
+     "prompt": "다음 문장에서 밑줄 친 It은 앞에 나온 가방을 가리킨다.",
+     "s": [
+      "I have a bag. [[It]] is new."
+     ],
+     "ans": 1,
+     "exp": "It은 앞에서 말한 바로 그 가방을 가리킨다. 나는 가방이 있다. 그것은 새것이다.",
+     "ev": [
+      [
+       "",
+       "a bag",
+       "가방 하나",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "it의 해석",
+     "prompt": "다음 문장의 밑줄 친 It은 ‘그것은’이라고 해석한다.",
+     "s": [
+      "[[It]] is sunny today."
+     ],
+     "ans": 2,
+     "exp": "날씨를 나타내는 it은 해석하지 않는다. ‘날씨가 맑다.’가 알맞다.",
+     "ev": [
+      [
+       "",
+       "sunny",
+       "맑은 (날씨)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ],
+      [
+       "날씨·시간·요일의 it",
+       "‘그것’이라고 해석하지 않는다",
+       "It is sunny. 날씨가 맑다."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "one과 it",
+     "prompt": "다음 빈칸에 들어갈 말로 가장 알맞은 것은?",
+     "s": [
+      "I lost my pen. I need ______.",
+      "(펜을 잃어버렸다. 펜이 하나 필요하다.)"
+     ],
+     "opts": [
+      "it",
+      "one",
+      "ones",
+      "them",
+      "any"
+     ],
+     "ans": 2,
+     "exp": "아무 펜이나 하나 필요하다는 뜻이므로 one(= a pen)이 알맞다.",
+     "oexp": [
+      "잃어버린 바로 그 펜을 가리키게 된다.",
+      "one = a pen",
+      "펜 하나를 말하므로 복수형은 알맞지 않다.",
+      "펜 하나를 말하므로 복수형은 알맞지 않다.",
+      "‘하나’라는 뜻을 나타내지 않는다."
+     ],
+     "ev": [
+      [
+       "",
+       "펜이 하나",
+       "아무 펜이나 하나?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "종류만 같은 아무거나 하나",
+       "= a + 명사 / 복수 ones"
+      ],
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "one과 it",
+     "prompt": "다음 빈칸에 들어갈 말로 가장 알맞은 것은?",
+     "s": [
+      "I lost my cap. I can’t find ______.",
+      "(모자를 잃어버렸다. 그것을 찾을 수 없다.)"
+     ],
+     "opts": [
+      "one",
+      "ones",
+      "it",
+      "some",
+      "those"
+     ],
+     "ans": 3,
+     "exp": "잃어버린 바로 그 모자를 찾는 것이므로 it(= the cap)이 알맞다.",
+     "oexp": [
+      "아무 모자나 하나를 뜻하게 된다.",
+      "모자 하나를 말하므로 복수형은 알맞지 않다.",
+      "it = the cap",
+      "‘조금, 몇몇’이라는 뜻이다.",
+      "‘저것들’이라는 뜻이다."
+     ],
+     "ev": [
+      [
+       "",
+       "그것",
+       "바로 그 모자",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "종류만 같은 아무거나 하나",
+       "= a + 명사 / 복수 ones"
+      ],
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "부정문의 any",
+     "prompt": "다음 문장은 ‘나는 돈이 하나도 없다.’라는 뜻이다.",
+     "s": [
+      "I don’t have any money."
+     ],
+     "ans": 1,
+     "exp": "부정문의 any는 ‘조금도, 하나도’라는 뜻이다.",
+     "ev": [
+      [
+       "",
+       "don’t have",
+       "가지고 있지 않다",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "권유하는 문장",
+     "prompt": "손님에게 물을 권하는 말이다. 빈칸에 들어갈 말로 가장 알맞은 것은?",
+     "s": [
+      "Would you like ______ water?"
+     ],
+     "opts": [
+      "some",
+      "any",
+      "one",
+      "it",
+      "those"
+     ],
+     "ans": 1,
+     "exp": "의문문이라도 권유하거나 부탁할 때는 some을 쓴다.",
+     "oexp": [
+      "권유하는 의문문에 쓴다.",
+      "주로 일반적인 질문에 쓴다.",
+      "water는 하나, 둘로 세지 않으므로 one을 쓸 수 없다.",
+      "it은 명사 앞에 쓸 수 없다.",
+      "those 뒤에는 복수명사가 와야 한다."
+     ],
+     "ev": [
+      [
+       "",
+       "Would you like",
+       "~ 드실래요?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "some",
+       "긍정문, 권유·부탁하는 의문문",
+       "조금, 몇몇"
+      ],
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "긍정문의 any",
+     "prompt": "다음 밑줄 친 부분의 뜻으로 알맞은 것은?",
+     "s": [
+      "[[Any]] student can join the club."
+     ],
+     "opts": [
+      "몇몇",
+      "조금",
+      "하나도",
+      "저 ~",
+      "어떤 ~라도"
+     ],
+     "ans": 5,
+     "exp": "긍정문의 any는 ‘어떤 ~라도’라는 뜻이다. 어떤 학생이라도 그 동아리에 들어갈 수 있다.",
+     "oexp": [
+      "some의 뜻이다.",
+      "some의 뜻이다.",
+      "부정문에 쓰인 any의 뜻이다.",
+      "that의 뜻이다.",
+      "긍정문에 쓰인 any의 뜻이다."
+     ],
+     "ev": [
+      [
+       "",
+       "can join",
+       "들어갈 수 있다 (긍정문)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "명사 앞에 쓰는 말",
+     "prompt": "다음 문장은 어법상 바르다.",
+     "s": [
+      "I like it book."
+     ],
+     "ans": 2,
+     "exp": "it은 명사 앞에 쓸 수 없다. it book → this book / that book",
+     "ev": [
+      [
+       "?",
+       "it book",
+       "명사 앞에 it?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "명사 앞",
+       "this, that만 쓸 수 있다",
+       "this book"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "title": "this·it·one·some·any",
+   "level": 5,
+   "qs": [
+    {
+     "k": "mc",
+     "tag": "this · that · it 종합",
+     "prompt": "다음 빈칸 (A)~(C)에 들어갈 말로 바르게 짝지어진 것은?",
+     "s": [
+      "• (A)______ shoes are too small for me.",
+      "• Do you know (B)______ tall man over there?",
+      "• (C)______ is very cold today."
+     ],
+     "opts": [
+      "This – that – It",
+      "These – those – It",
+      "These – that – It",
+      "Those – this – This",
+      "These – that – That"
+     ],
+     "ans": 3,
+     "exp": "(A) shoes가 복수이므로 These, (B) 멀리 있는 한 사람이므로 that, (C) 날씨를 나타내므로 It이 알맞다.",
+     "oexp": [
+      "(A) shoes가 복수이므로 This를 쓸 수 없다.",
+      "(B) man이 단수이므로 those를 쓸 수 없다.",
+      "모두 알맞다.",
+      "(B) over there가 있으므로 that, (C) 날씨이므로 It이 알맞다.",
+      "(C) 날씨를 나타낼 때는 It을 쓴다."
+     ],
+     "ev": [
+      [
+       "",
+       "shoes",
+       "여러 개",
+       0
+      ],
+      [
+       "",
+       "man over there",
+       "저쪽의 한 사람",
+       0
+      ],
+      [
+       "",
+       "cold",
+       "날씨",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "this",
+       "가까이 있는 것",
+       "이것, 이 ~ / 복수 these"
+      ],
+      [
+       "that",
+       "멀리 있는 것",
+       "저것, 저 ~ / 복수 those"
+      ],
+      [
+       "날씨·시간·요일의 it",
+       "‘그것’이라고 해석하지 않는다",
+       "It is sunny. 날씨가 맑다."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "it의 쓰임 구별",
+     "prompt": "다음 중 밑줄 친 It의 쓰임이 나머지 넷과 다른 것은?",
+     "s": [],
+     "opts": [
+      "[[It]] is Monday today.",
+      "[[It]] is my umbrella.",
+      "[[It]] is windy outside.",
+      "[[It]] is eight o’clock.",
+      "[[It]] is raining now."
+     ],
+     "ans": 2,
+     "exp": "②의 It은 ‘그것’이라는 뜻의 대명사이고, 나머지는 요일, 날씨, 시간을 나타내는 it이다.",
+     "oexp": [
+      "요일을 나타낸다.",
+      "‘그것은 내 우산이다.’로 해석하는 대명사이다.",
+      "날씨를 나타낸다.",
+      "시간을 나타낸다.",
+      "날씨를 나타낸다."
+     ],
+     "ev": [
+      [
+       "",
+       "Monday",
+       "월요일",
+       1
+      ],
+      [
+       "",
+       "my umbrella",
+       "내 우산",
+       2
+      ],
+      [
+       "",
+       "windy",
+       "바람 부는",
+       3
+      ],
+      [
+       "",
+       "eight o’clock",
+       "8시",
+       4
+      ],
+      [
+       "",
+       "raining",
+       "비가 오는",
+       5
+      ]
+     ],
+     "kb": [
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ],
+      [
+       "날씨·시간·요일의 it",
+       "‘그것’이라고 해석하지 않는다",
+       "It is sunny. 날씨가 맑다."
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "one과 it",
+     "prompt": "다음 밑줄 친 부분은 어법상 바르다.",
+     "s": [
+      "My cup is broken. I need a new [[it]]."
+     ],
+     "ans": 2,
+     "exp": "새 컵 하나를 뜻하므로 one을 써야 한다. a new it → a new one (= a new cup)",
+     "ev": [
+      [
+       "?",
+       "a new",
+       "새로운 하나",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "종류만 같은 아무거나 하나",
+       "= a + 명사 / 복수 ones"
+      ],
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "one과 it",
+     "prompt": "다음 중 밑줄 친 부분의 쓰임이 어색한 것은?",
+     "s": [],
+     "opts": [
+      "I don’t have a ruler. Can I borrow [[one]]?",
+      "Dad bought a car. He likes [[it]].",
+      "These socks are old. I need new [[ones]].",
+      "I love this song. I listen to [[one]] every day.",
+      "My phone is too slow. I want a new [[one]]."
+     ],
+     "ans": 4,
+     "exp": "내가 좋아하는 바로 이 노래를 듣는 것이므로 one을 it으로 고쳐야 한다.",
+     "oexp": [
+      "one = a ruler",
+      "it = 아빠가 산 바로 그 차",
+      "new ones = new socks",
+      "바로 이 노래이므로 it이 알맞다.",
+      "a new one = a new phone"
+     ],
+     "ev": [
+      [
+       "",
+       "a ruler",
+       "아무 자나?",
+       1
+      ],
+      [
+       "",
+       "a car",
+       "바로 그 차?",
+       2
+      ],
+      [
+       "",
+       "socks",
+       "여러 개",
+       3
+      ],
+      [
+       "",
+       "this song",
+       "바로 이 노래?",
+       4
+      ],
+      [
+       "",
+       "phone",
+       "다른 전화기?",
+       5
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "종류만 같은 아무거나 하나",
+       "= a + 명사 / 복수 ones"
+      ],
+      [
+       "it",
+       "앞에서 말한 바로 그것",
+       "= the + 명사 / 복수 they, them"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "ones가 가리키는 것",
+     "prompt": "다음 밑줄 친 ones가 가리키는 것으로 알맞은 것은?",
+     "s": [
+      "My gloves are too small. I want bigger [[ones]]."
+     ],
+     "opts": [
+      "gloves",
+      "my gloves",
+      "a glove",
+      "the small gloves",
+      "it"
+     ],
+     "ans": 1,
+     "exp": "bigger ones는 지금 내 장갑이 아니라 더 큰 다른 장갑(bigger gloves)을 뜻한다.",
+     "oexp": [
+      "bigger ones = bigger gloves",
+      "지금 있는 내 장갑은 작으므로 알맞지 않다.",
+      "ones는 복수이므로 단수 a glove를 가리킬 수 없다.",
+      "작은 장갑을 원하는 것이 아니다.",
+      "it은 단수이고 바로 그것을 가리킨다."
+     ],
+     "ev": [
+      [
+       "",
+       "gloves",
+       "장갑 (여러 개)",
+       0
+      ],
+      [
+       "",
+       "bigger",
+       "더 큰",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "종류만 같은 아무거나 하나",
+       "= a + 명사 / 복수 ones"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "some · any 종합",
+     "prompt": "다음 빈칸 (A)~(C)에 들어갈 말로 바르게 짝지어진 것은?",
+     "s": [
+      "• She doesn’t have (A)______ brothers.",
+      "• I bought (B)______ apples at the market.",
+      "• It’s cold. Would you like (C)______ hot tea?"
+     ],
+     "opts": [
+      "some – any – some",
+      "some – some – any",
+      "any – any – some",
+      "any – some – any",
+      "any – some – some"
+     ],
+     "ans": 5,
+     "exp": "(A) 부정문 → any, (B) 긍정문 → some, (C) 권유하는 의문문 → some이 알맞다.",
+     "oexp": [
+      "(A) 부정문이므로 any, (B) 긍정문이므로 some이 알맞다.",
+      "(A) 부정문이므로 any, (C) 권유하는 말이므로 some이 알맞다.",
+      "(B) 사과를 몇 개 샀다는 긍정문이므로 some이 알맞다.",
+      "(C) 차를 권유하는 말이므로 some이 알맞다.",
+      "모두 알맞다."
+     ],
+     "ev": [
+      [
+       "",
+       "doesn’t",
+       "부정문",
+       0
+      ],
+      [
+       "",
+       "bought",
+       "샀다 (긍정문)",
+       0
+      ],
+      [
+       "",
+       "Would you like",
+       "~ 드실래요?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "some",
+       "긍정문, 권유·부탁하는 의문문",
+       "조금, 몇몇"
+      ],
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "의문문의 some",
+     "prompt": "다음 중 빈칸에 some이 들어가기에 가장 알맞은 것은?",
+     "s": [],
+     "opts": [
+      "Do you have ______ questions?",
+      "Would you like ______ cookies?",
+      "Does he have ______ sisters?",
+      "I don’t need ______ help.",
+      "We don’t have ______ milk."
+     ],
+     "ans": 2,
+     "exp": "쿠키를 권유하는 말이므로 의문문이지만 some이 알맞다.",
+     "oexp": [
+      "일반적인 질문이므로 any가 알맞다.",
+      "권유하는 말이므로 some이 알맞다.",
+      "일반적인 질문이므로 any가 알맞다.",
+      "부정문이므로 any가 알맞다.",
+      "부정문이므로 any가 알맞다."
+     ],
+     "ev": [
+      [
+       "",
+       "Do you have",
+       "가지고 있나요?",
+       1
+      ],
+      [
+       "",
+       "Would you like",
+       "~ 드실래요?",
+       2
+      ],
+      [
+       "",
+       "Does he have",
+       "그는 있나요?",
+       3
+      ],
+      [
+       "",
+       "don’t need",
+       "부정문",
+       4
+      ],
+      [
+       "",
+       "don’t have",
+       "부정문",
+       5
+      ]
+     ],
+     "kb": [
+      [
+       "some",
+       "긍정문, 권유·부탁하는 의문문",
+       "조금, 몇몇"
+      ],
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "부탁하는 문장",
+     "prompt": "다음 문장은 의문문이지만 부탁하는 말이므로 some을 쓴 것이 바르다.",
+     "s": [
+      "Can I have some water, please?"
+     ],
+     "ans": 1,
+     "exp": "의문문이라도 권유하거나 부탁할 때는 some을 쓴다. 물 좀 마실 수 있을까요?",
+     "ev": [
+      [
+       "",
+       "Can I have",
+       "주시겠어요?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "some",
+       "긍정문, 권유·부탁하는 의문문",
+       "조금, 몇몇"
+      ]
+     ]
+    },
+    {
+     "k": "ox",
+     "tag": "긍정문의 any",
+     "prompt": "다음 문장은 ‘어떤 아이도 이 게임을 할 수 없다.’라는 뜻이다.",
+     "s": [
+      "Any child can play this game."
+     ],
+     "ans": 2,
+     "exp": "긍정문의 any는 ‘어떤 ~라도’라는 뜻이다. 어떤 아이라도 이 게임을 할 수 있다.",
+     "ev": [
+      [
+       "",
+       "can play",
+       "할 수 있다 (not이 없음)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "긍정문의 any",
+       "어떤 ~라도",
+       "Any student can join."
+      ]
+     ]
+    },
+    {
+     "k": "mc",
+     "tag": "어법 종합",
+     "prompt": "다음 중 어법상 어색한 문장의 개수는?",
+     "s": [
+      "ⓐ That is my English teacher.",
+      "ⓑ These bag is very heavy.",
+      "ⓒ I lost my key. I can’t find it.",
+      "ⓓ I don’t have some homework today.",
+      "ⓔ It is Sunday today.",
+      "ⓕ My brother likes it movie."
+     ],
+     "opts": [
+      "1개",
+      "2개",
+      "3개",
+      "4개",
+      "5개"
+     ],
+     "ans": 3,
+     "exp": "어색한 문장은 ⓑ, ⓓ, ⓕ이다. ⓑ These bag → This bag, ⓓ some → any, ⓕ it movie → this movie / that movie",
+     "oexp": [
+      "ⓑ, ⓓ, ⓕ 세 문장이 어색하다.",
+      "ⓑ, ⓓ, ⓕ 세 문장이 어색하다.",
+      "ⓑ, ⓓ, ⓕ가 어색하다.",
+      "ⓐ, ⓒ, ⓔ는 바른 문장이다.",
+      "ⓐ, ⓒ, ⓔ는 바른 문장이다."
+     ],
+     "ev": [
+      [
+       "?",
+       "These bag",
+       "하나? 여러 개?",
+       0
+      ],
+      [
+       "?",
+       "don’t have some",
+       "부정문",
+       0
+      ],
+      [
+       "?",
+       "it movie",
+       "명사 앞에 it?",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "this",
+       "가까이 있는 것",
+       "이것, 이 ~ / 복수 these"
+      ],
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ],
+      [
+       "명사 앞",
+       "this, that만 쓸 수 있다",
+       "this book"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
