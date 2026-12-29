@@ -317,10 +317,12 @@ $("backBtn").onclick=()=>drawDates();
 
 /* ---------- 날짜 목록 ---------- */
 function drawDates(){
-  const t=today(), ds=ME.days.filter(d=>d.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
+  const t=today(), all=ME.days.filter(d=>d.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
+  // 미완료는 날짜별로 쌓인다. 선생님이 누적을 끄면(stack:false) 가장 최근 과제만 남긴다.
+  const ds=all.filter((d,i)=>isDone(d)||(!d.skip&&(ME.stack!==false||i===0)));
   $("who1").textContent="👤 "+ME.name+(UNLOCK?"  (해설 열림)":"  (해설 잠김)");
   const left=ds.filter(d=>!isDone(d)).length;
-  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"아직 안 한 과제가 "+left+"개 있습니다.":"과제를 모두 제출했습니다!";
+  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"제출해야 할 과제가 "+left+"개 있습니다."+(left>1?" 모두 제출하세요.":""):"과제를 모두 제출했습니다!";
   $("drow").innerHTML="";
   ds.forEach(d=>{const ok=isDone(d), b=document.createElement("button");
     b.type="button"; b.className="dbtn"+(d.date===t?" today":"");
@@ -394,10 +396,10 @@ function report(){
   return {s,wr,et,wrong:(wt?wt+" / ":"")+et,ez};
 }
 async function send(){
-  const btn=$("sendBtn"),msg=$("sendMsg"),r=report(),test=`[과제] ${DAY.date} ${DAY.title} Lv.${DAY.level}`;
+  const btn=$("sendBtn"),msg=$("sendMsg"),r=report(),test=`[과제] ${DAY.date} ${DAY.title}`;
   btn.disabled=true;btn.textContent="⏳ 제출하는 중…";msg.className="sendMsg";msg.textContent="잠시만 기다려 주세요.";
   $("capbox").innerHTML=`<div class="report"><div class="rh"><div class="t">${esc(test)}</div><div class="d">${new Date().toLocaleString("ko-KR")}</div></div><div class="who2">${esc(ME.name)} 학생</div><div class="rscore"><span class="big">${r.s.o} <small>/ ${r.s.t}</small></span></div><div class="rnone">${esc(r.et)}</div>`
-   +(r.wr.length?`<table class="rtbl"><tr><th>번호</th><th>내용</th><th>내 답</th><th>정답</th></tr>${r.wr.map(w=>`<tr><td>${w.n}</td><td>${esc(w.q.tag)}</td><td class="my">${lab(w.q,w.a.sel)}</td><td class="ans">${lab(w.q,w.q.ans)}</td></tr>`).join("")}</table>`:`<div class="rperfect">모두 맞았습니다!</div>`)+`</div>`;
+   +(r.wr.length?`<table class="rtbl"><tr><th>번호</th><th>내용</th><th>난이도</th><th>내 답</th><th>정답</th></tr>${r.wr.map(w=>`<tr><td>${w.n}</td><td>${esc(w.q.tag)}</td><td>${w.q.lv?"Lv."+w.q.lv:""}</td><td class="my">${lab(w.q,w.a.sel)}</td><td class="ans">${lab(w.q,w.q.ans)}</td></tr>`).join("")}</table>`:`<div class="rperfect">모두 맞았습니다!</div>`)+`</div>`;
   try{
     const cv=await html2canvas($("capbox").firstChild,{scale:2,backgroundColor:"#ffffff"});
     const res=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
