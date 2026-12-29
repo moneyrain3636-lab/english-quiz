@@ -168,6 +168,9 @@ ruby.evh mark{white-space:nowrap}
 .dbtn:hover,.dbtn:focus-visible{border-color:var(--blue);background:#f4f8ff}
 .dbtn .d{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap}
 .dbtn .tt{display:block;font-size:12.5px;color:#667;margin-top:2px}
+.dbtn.moved{background:#f4f5f8;cursor:default}
+.dbtn.moved:hover{border-color:var(--line);background:#f4f5f8}
+.dbtn.moved .d{color:#8a93a5}
 .dbtn.today{border-color:var(--blue)}
 .st{font-size:14px;font-weight:800;border-radius:20px;padding:4px 12px;white-space:nowrap}
 .st.y{background:#e4f6ea;color:var(--green)}
@@ -216,12 +219,12 @@ ruby.evh mark{white-space:nowrap}
 </form>
 
 <div id="dates" hidden>
-  <div class="topbar"><div class="who" id="who1"></div><div><button id="outBtn" type="button">나가기</button></div></div>
-  <div class="panel"><h2>날짜를 눌러 과제를 시작하세요</h2><p id="dsum"></p><div class="drow" id="drow"></div></div>
+  <div class="topbar"><div class="who" id="who1"></div><div><button id="setBack" type="button" hidden>날짜 목록</button> <button id="outBtn" type="button">나가기</button></div></div>
+  <div class="panel"><h2 id="dh">날짜를 눌러 과제를 시작하세요</h2><p id="dsum"></p><div class="drow" id="drow"></div></div>
 </div>
 
 <div id="quiz" hidden>
-  <div class="topbar"><div class="who" id="who2"></div><div class="tot" id="tot"></div><div><button id="backBtn" type="button">날짜 목록</button></div></div>
+  <div class="topbar"><div class="who" id="who2"></div><div class="tot" id="tot"></div><div><button id="backBtn" type="button">과제 목록</button></div></div>
   <div id="banner"></div>
   <div id="cards"></div>
   <div id="submitArea"></div>
@@ -313,23 +316,54 @@ $("start").onsubmit=async e=>{
   $("startBtn").disabled=false;
 };
 $("outBtn").onclick=()=>{ME=null;UNLOCK=pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";show("start");};
-$("backBtn").onclick=()=>drawDates();
+$("backBtn").onclick=()=>{const ss=sets(visible());ss.length>1&&ss.some(d=>d.date===DAY.date)?drawSets():drawDates();};
 
 /* ---------- 날짜 목록 ---------- */
-function drawDates(){
+// 못 낸 과제는 가장 최근 날짜로 넘어가고, 넘어간 곳에서만 풀 수 있다.
+let LAST=null;   // 가장 최근 날짜의 과제
+const kst=s=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date(s));
+function visible(){
   const t=today(), all=ME.days.filter(d=>d.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
-  // 미완료는 날짜별로 쌓인다. 선생님이 누적을 끄면(stack:false) 가장 최근 과제만 남긴다.
-  const ds=all.filter((d,i)=>isDone(d)||(!d.skip&&(ME.stack!==false||i===0)));
+  LAST=all[0]||null;
+  // 선생님이 누적을 끄면(stack:false) 가장 최근 과제만 남긴다.
+  return all.filter((d,i)=>isDone(d)||(!d.skip&&(ME.stack!==false||i===0)));
+}
+// 가장 최근 날짜에서 풀 세트: 넘어온 것(오래된 것부터) + 그날 과제
+function sets(ds){
+  return ds.filter(d=>d===LAST||!isDone(d)||(getSt(d.date).sent&&kst(getSt(d.date).sent)>=LAST.date)).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function chip(d,st,sub,cls,fn){
+  const b=document.createElement("button"); b.type="button"; b.className="dbtn "+cls;
+  b.innerHTML=`<span class="top"><span class="d">${dtxt(d.date)}</span><span class="st ${st[0]}">${st[1]}</span></span><span class="tt">${sub}</span>`;
+  if(fn) b.onclick=fn; else b.disabled=true;
+  $("drow").appendChild(b);
+}
+const Y=["y","제출완료"], X=["n","미완료"];
+function drawDates(){
+  const ds=visible(), t=today(), ss=LAST?sets(ds):[], left=ss.filter(d=>!isDone(d)).length;
   $("who1").textContent="👤 "+ME.name+(UNLOCK?"  (해설 열림)":"  (해설 잠김)");
-  const left=ds.filter(d=>!isDone(d)).length;
-  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"제출해야 할 과제가 "+left+"개 있습니다."+(left>1?" 모두 제출하세요.":""):"과제를 모두 제출했습니다!";
+  $("setBack").hidden=true; $("dh").textContent="날짜를 눌러 과제를 시작하세요";
+  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"제출해야 할 과제가 "+left+"개 있습니다."+(left>1?" "+dtxt(LAST.date)+"을 눌러 모두 제출하세요.":""):"과제를 모두 제출했습니다!";
   $("drow").innerHTML="";
-  ds.forEach(d=>{const ok=isDone(d), b=document.createElement("button");
-    b.type="button"; b.className="dbtn"+(d.date===t?" today":"");
-    b.innerHTML=`<span class="top"><span class="d">${dtxt(d.date)}</span><span class="st ${ok?"y":"n"}">${ok?"제출완료":"미완료"}</span></span><span class="tt">${esc(d.title)} · ${d.qs.length}문제</span>`;
-    b.onclick=()=>openDay(d); $("drow").appendChild(b);});
+  ds.forEach(d=>{
+    if(d===LAST){
+      const n=ss.length, dn=n-left;
+      chip(d,left?X:Y,n>1?`과제 ${n}개 중 ${dn}개 제출`:esc(d.title)+" · "+d.qs.length+"문제",d.date===t?"today":"",()=>n>1?drawSets():openDay(d));
+    }
+    else if(isDone(d)) chip(d,Y,esc(d.title)+" · "+d.qs.length+"문제","",()=>openDay(d));
+    else chip(d,X,dtxt(LAST.date)+" 과제로 넘어감","moved",null);
+  });
   show("dates");
 }
+function drawSets(){
+  const ss=sets(visible()), left=ss.filter(d=>!isDone(d)).length;
+  $("setBack").hidden=false; $("dh").textContent=dtxt(LAST.date)+"에 제출할 과제";
+  $("dsum").textContent=left?`${ss.length}개 중 ${left}개가 남았습니다. 모두 제출해야 제출완료가 됩니다.`:"과제를 모두 제출했습니다!";
+  $("drow").innerHTML="";
+  ss.forEach(d=>chip(d,isDone(d)?Y:X,(d===LAST?"새 과제":"넘어온 과제")+" · "+d.qs.length+"문제","",()=>openDay(d)));
+  show("dates");
+}
+$("setBack").onclick=()=>drawDates();
 
 /* ---------- 문제 풀기 ---------- */
 function openDay(d){DAY=d;ST=getSt(d.date);$("who2").textContent=ME.name+" · "+dtxt(d.date)+" "+d.title;drawQuiz();show("quiz");}
