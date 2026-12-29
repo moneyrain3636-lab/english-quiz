@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""학생별 과제 데이터 관리. 학생 이름과 비밀번호는 저장소에 글자로 남기지 않는다.
-  hw.py add 이름 비번 "주제"      학생 추가
-  hw.py pw 이름 새비번            비밀번호 변경
+"""학생별 과제 데이터 관리. 학생 이름은 저장소에 글자로 남기지 않는다.
+  hw.py add 이름 "주제"           학생 추가
   hw.py show 이름                 상태 보기
   hw.py topic 이름 "주제" 레벨    주제, 레벨(1~5) 변경 (points는 JSON에서 직접 수정)
   hw.py day 이름 파일.json        하루치 과제 넣기 {date,title,level,qs[]} (같은 날짜는 교체)
@@ -25,7 +24,7 @@ def errs(day):
     if len(day["qs"])!=10: e.append(f"{len(day['qs'])}문제 (10문제여야 함)")
     for i,q in enumerate(day["qs"],1):
         n=2 if q["k"]=="ox" else len(q.get("opts",[]))
-        if q["k"] not in("ox","mc") or (q["k"]=="mc" and n!=5): e.append(f"{i}번 보기 수 {n}")
+        if q["k"]!="ox": e.append(f"{i}번 OX가 아님 (지금은 OX로만 출제)")
         if q["ans"] not in range(1,n+1): e.append(f"{i}번 정답 번호")
         if q["k"]=="mc" and len(set(q["opts"]))!=n: e.append(f"{i}번 보기 중복")
         for f in("tag","prompt","exp"):
@@ -40,8 +39,7 @@ def main(a):
     c,a=a[0],a[1:]
     if c=="add":
         if P(a[0]).exists(): sys.exit("이미 있는 학생")
-        wr(a[0],{"pwh":H(N(a[0])+"|"+a[1].strip()),"active":True,"level":1,"topic":a[2],"points":[],"days":[]})
-    elif c=="pw": d=rd(a[0]); d["pwh"]=H(N(a[0])+"|"+a[1].strip()); wr(a[0],d)
+        wr(a[0],{"active":True,"level":1,"topic":a[1],"points":[],"days":[]})
     elif c=="topic": d=rd(a[0]); d["topic"]=a[1]; d["level"]=int(a[2]); wr(a[0],d)
     elif c=="show":
         d=rd(a[0]); print(P(a[0]).name,"| 주제",d["topic"],"| Lv",d["level"],"| active",d["active"])

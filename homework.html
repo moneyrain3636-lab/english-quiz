@@ -150,6 +150,9 @@ ruby.evh rt{font-size:12.5px;line-height:1.3;padding-top:2px;white-space:nowrap}
 }
 
 [hidden]{display:none !important}
+.field input{min-width:0}
+.btn-save{flex:0 0 auto;white-space:nowrap}
+#start .field label{word-break:keep-all}
 #start,#dates{animation:none}
 #start{width:calc(100% - 28px)}
 #loginMsg{min-height:20px;margin-top:12px;font-size:14px;color:#c0392b;font-weight:700}
@@ -182,11 +185,34 @@ ruby.evh mark{white-space:nowrap}
 <body>
 <form id="start">
   <h1>나만의 영어 과제</h1>
-  <div class="sub">이름과 비밀번호를 입력하면<br>내 과제가 날짜별로 보입니다.</div>
+  <div class="sub">이름을 입력하면<br>내 과제가 날짜별로 보입니다.</div>
   <div class="field"><label for="nameIn">학생 이름</label><div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div></div>
-  <div class="field"><label for="pwIn">비밀번호</label><div class="row"><input id="pwIn" type="password" placeholder="비밀번호를 입력하세요" autocomplete="off"></div></div>
-  <button id="startBtn" type="submit">들어가기</button>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="submit">시작하기</button>
   <div id="loginMsg" role="alert"></div>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 풀던 내용이 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
 </form>
 
 <div id="dates" hidden>
@@ -213,17 +239,68 @@ const fmt=s=>s.replace(/\[\[(.+?)\]\]/g,"<u><b>$1</b></u>");
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 const today=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
 const dtxt=d=>{const [y,m,n]=d.split("-").map(Number);return m+"/"+n+"("+WD[new Date(Date.UTC(y,m-1,n)).getUTCDay()]+")";};
-const lkey=d=>"hw_"+ME.id+"_"+d;
+const lkey=d=>"hw2_"+ME.id+"_"+d;
 function getSt(d){try{return JSON.parse(localStorage.getItem(lkey(d)))||{ans:{}};}catch(e){return {ans:{}};}}
 function putSt(){try{localStorage.setItem(lkey(DAY.date),JSON.stringify(ST));}catch(e){}}
 const isDone=d=>!!(d.done||getSt(d.date).sent);
 function show(id){["start","dates","quiz"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0);}
 
+/* ---------- 해설 암호 (기존 방식) ---------- */
+const ADMIN="0000", PW_KEY="hw_exp_pw";
+let PASSWORD="1234", pwSaved=false, UNLOCK=false;
+try{const s=localStorage.getItem(PW_KEY);if(s)PASSWORD=s;}catch(e){}
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim(),st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pwSave").click();}});
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();admCheck();}});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();pwChange();}});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
 /* ---------- 들어가기 ---------- */
 $("start").onsubmit=async e=>{
   e.preventDefault();
-  const name=$("nameIn").value.normalize("NFC").replace(/\s+/g,""), pw=$("pwIn").value.trim(), m=$("loginMsg");
-  if(!name||!pw){m.textContent="이름과 비밀번호를 모두 입력하세요.";return;}
+  const name=$("nameIn").value.normalize("NFC").replace(/\s+/g,""), m=$("loginMsg");
+  if(!name){m.textContent="학생 이름을 입력하세요.";return;}
+  if($("pwIn").value.trim()===PASSWORD&&!pwSaved)$("pwSave").click();
   $("startBtn").disabled=true; m.textContent="";
   try{
     const id=(await sha(SALT+name)).slice(0,20);
@@ -231,18 +308,17 @@ $("start").onsubmit=async e=>{
     if(r.status===404) throw new Error("bad");
     if(!r.ok) throw new Error("net");
     const d=await r.json();
-    if(d.pwh!==await sha(SALT+name+"|"+pw)) throw new Error("bad");
-    ME={id,name,...d}; $("pwIn").value=""; drawDates();
-  }catch(err){m.textContent=err.message==="bad"?"이름 또는 비밀번호가 맞지 않습니다.":"과제를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}
+    ME={id,name,...d}; UNLOCK=pwSaved; drawDates();
+  }catch(err){m.textContent=err.message==="bad"?"등록된 이름이 아닙니다. 이름을 다시 확인하세요.":"과제를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}
   $("startBtn").disabled=false;
 };
-$("outBtn").onclick=()=>{ME=null;show("start");};
+$("outBtn").onclick=()=>{ME=null;UNLOCK=pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";show("start");};
 $("backBtn").onclick=()=>drawDates();
 
 /* ---------- 날짜 목록 ---------- */
 function drawDates(){
   const t=today(), ds=ME.days.filter(d=>d.date<=t).sort((a,b)=>b.date.localeCompare(a.date));
-  $("who1").textContent=ME.name+" 학생";
+  $("who1").textContent="👤 "+ME.name+(UNLOCK?"  (해설 열림)":"  (해설 잠김)");
   const left=ds.filter(d=>!isDone(d)).length;
   $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"아직 안 한 과제가 "+left+"개 있습니다.":"과제를 모두 제출했습니다!";
   $("drow").innerHTML="";
@@ -277,12 +353,12 @@ function cardHTML(q,i){
   if(a.easy) h+=`<div class="easynote">🔵 Easy 모드: 파란 글씨가 힌트예요.</div>`;
   if(q.s&&q.s.length) h+=`<div class="sent${a.easy?" ez":""}">${q.s.map(x=>fmt(applyEv(esc(x),ev(0)))).join("<br>")}</div>`;
   const op=ox?["O","X"]:q.opts;
-  h+=`<div class="opts${ox?" ox":""}">`+op.map((o,k)=>`<button type="button" class="opt${a.sel===k+1?" sel":""}${lock&&q.ans===k+1?" right":""}" data-o="${k+1}" ${dn?"disabled":""}><span class="n">${CIRC[k]}</span><span>${ox?o:fmt(applyEv(esc(o),ev(k+1)))}</span></button>`).join("")+`</div>`;
+  h+=`<div class="opts${ox?" ox":""}">`+op.map((o,k)=>`<button type="button" class="opt${a.sel===k+1?" sel":""}${UNLOCK&&dn&&a.exp&&q.ans===k+1?" right":""}" data-o="${k+1}" ${dn?"disabled":""}><span class="n">${CIRC[k]}</span><span>${ox?o:fmt(applyEv(esc(o),ev(k+1)))}</span></button>`).join("")+`</div>`;
   if(a.easy&&q.kb&&q.kb.length) h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>${q.kb.map(k=>`<div class="kl"><span class="lb">${esc(k[0])}:</span> <b>${esc(k[1])}</b>${k[2]?` <span class="mn">(${esc(k[2])})</span>`:""}</div>`).join("")}</div>`;
-  if(lock&&a.exp) h+=`<div class="expbox"><div class="pt">정답 ${ox?op[q.ans-1]:CIRC[q.ans-1]} — ${esc(q.exp)}</div>${(q.oexp||[]).map((x,k)=>`<div class="e"><b class="${q.ans===k+1?"o":"x"}">${CIRC[k]}</b> ${esc(x)}</div>`).join("")}</div>`;
+  if(UNLOCK&&dn&&a.exp) h+=`<div class="expbox"><div class="pt">정답 ${ox?op[q.ans-1]:CIRC[q.ans-1]} — ${esc(q.exp)}</div>${(q.oexp||[]).map((x,k)=>`<div class="e"><b class="${q.ans===k+1?"o":"x"}">${CIRC[k]}</b> ${esc(x)}</div>`).join("")}</div>`;
   h+=`</div><div class="actions">`;
   if(!lock) h+=`<button type="button" class="abtn" data-a="fix" ${a.done||!a.sel?"disabled":""}>최종선택</button><button type="button" class="abtn easy${a.easy?" on":""}" data-a="easy" ${a.done?"disabled":""}>Easy 모드</button>`;
-  else h+=`<button type="button" class="abtn exp" data-a="exp">${a.exp?"해설 닫기":"정답해설"}</button>`;
+  if(dn) h+=UNLOCK?`<button type="button" class="abtn exp" data-a="exp">${a.exp?"해설 닫기":"정답해설"}</button>`:`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
   return h+`</div></div></div>`;
 }
 function score(){let o=0,n=0;DAY.qs.forEach((q,i)=>{const a=ST.ans[i];if(a&&a.done){n++;if(a.ok)o++;}});return {o,n,t:DAY.qs.length};}
@@ -294,7 +370,7 @@ function drawQuiz(){
 function drawFoot(){
   const s=score(), lock=locked();
   $("tot").textContent=lock?(ST.sent?`점수 ${s.o} / ${s.t}`:DAY.done?`점수 ${DAY.done}`:""):`푼 문제 ${s.n} / ${s.t}`;
-  $("banner").innerHTML=lock?`<div class="done-banner">✅ 제출완료 — 문제마다 정답해설을 눌러 확인하세요.</div>`:"";
+  $("banner").innerHTML=lock?`<div class="done-banner">✅ 제출완료${UNLOCK?" — 문제마다 정답해설을 눌러 확인하세요.":""}</div>`:"";
   $("submitArea").innerHTML=lock?"":`<button type="button" class="sendBtn" id="sendBtn" ${s.n<s.t?"disabled":""}>📤 제출하기</button><div class="sendMsg" id="sendMsg">${s.n<s.t?`${s.t-s.n}문제가 남았습니다. 모두 최종선택을 누르면 제출할 수 있습니다.`:"제출하기를 누르면 결과가 선생님께 전달됩니다."}</div>`;
   if($("sendBtn")) $("sendBtn").onclick=send;
 }
