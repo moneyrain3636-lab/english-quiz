@@ -141,6 +141,8 @@ mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
 .sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
 @media(max-width:600px){
  .qhead{flex-wrap:wrap}
+ .tw,.fig{margin-left:-70px;max-width:none}
+ #pageArea .tw table{font-size:11.5px;letter-spacing:-.3px}#pageArea .tw th,#pageArea .tw td{padding:6px 2px}#pageArea .tw td:last-child{overflow-wrap:anywhere}
  .actions{flex-direction:row;width:100%;min-width:0}
  .actions{flex-wrap:wrap}
  .abtn{flex:1 1 40%;white-space:nowrap}
@@ -174,6 +176,17 @@ mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
 .opts.locked .opt{background:#f5f6f9;color:#8a90a0;border-style:dashed;cursor:not-allowed}
 .opts.locked .opt .n{color:#8a90a0}
 .callink{display:block;margin-top:14px;text-align:center;color:var(--blue);font-weight:700;text-decoration:none;font-size:15px}
+.grp{font-weight:800;color:var(--navy);font-size:15px;margin-bottom:6px}
+.fig{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;margin-bottom:10px;max-width:560px}
+.fig svg{display:block;width:100%;height:auto}
+.tw{overflow-x:auto;margin-bottom:10px}
+.tw table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;color:#222}
+.tw caption{font-weight:800;padding:4px 0 6px;color:#222}
+.tw th{background:#eef1f7;color:var(--navy)}
+.tw th,.tw td{border:1px solid #b9c1d2;padding:7px 6px;text-align:center}
+.who3{margin:6px 0 2px;font-weight:700;color:var(--navy)}
+.opts.num{flex-direction:row;gap:8px}.opts.num .opt{justify-content:center;padding:12px 4px}.opts.num .opt .n{flex:0 0 auto;font-size:20px}
+.expbox .big1{line-height:1.6}
 </style>
 </head>
 <body>
@@ -471,7 +484,9 @@ function card(q){
     <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
     <div class="qbody">
       <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
-      <div class="prompt">${esc(q.prompt)}</div>`;
+      ${q.grp?`<div class="grp">${esc(q.grp)}</div>`:""}<div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.fig) h+=`<div class="fig">${q.fig}</div>`;
+  if(q.table) h+=`<div class="tw"><table><caption>${esc(q.table.title)}</caption><tr><th></th>${q.table.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${q.table.rows.map((r,i)=>`<tr><td><b>${CIRC[i]}</b></td>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
   h+=player(q,a);
   if(!done && a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: 아래 핵심 표현을 보고 다시 들어 보세요.</div>`;
   if(done && a.easy){
@@ -496,16 +511,15 @@ function card(q){
     h+=`<button type="button" class="abtn scr" data-i="${q.idx}">${a.scr?"스크립트 닫기":"📝 스크립트 외우기"}</button>`;
     if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
   }
-  h+=`</div></div><div class="lockwarn noncap" id="warn${q.idx}" role="alert">🔊 다 듣고 정답 체크해 주세요!</div><div class="opts ${!done&&!a.heard?"locked":""}" style="margin-top:6px">`;
+  h+=`</div></div><div class="lockwarn noncap" id="warn${q.idx}" role="alert">🔊 다 듣고 정답 체크해 주세요!</div>${q.who?`<div class="who3">${esc(q.who)}: ______________________</div>`:""}<div class="opts ${q.numOpts?"num":""} ${!done&&!a.heard?"locked":""}" style="margin-top:6px">`;
   q.opts.forEach((o,k)=>{
     const sel=a.sel===k+1;
-    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span>${q.numOpts?"":`<span>${fmt(o)}</span>`}</button>`;
   });
   h+=`</div>`;
   if(a.easy && q.kb && q.kb.length){
-    const SPOIL=['My back is sore.','go bad','take care of ~'];   // 답이 드러나는 표현은 푼 뒤에만 표시
     h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
-    q.kb.filter(k=>done||!SPOIL.includes(k[1])).forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    q.kb.filter(k=>done||!k[3]).forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
     h+=`</div>`;
   }
   if(done && a.scr){
@@ -514,7 +528,7 @@ function card(q){
       <button type="button" data-i="${q.idx}" data-h="en" class="${a.hide==="en"?"on":""}">영어 가리기</button>
       <button type="button" data-i="${q.idx}" data-h="ko" class="${a.hide==="ko"?"on":""}">한글 가리기</button></div></div>
       <div class="scnote noncap">노란색은 꼭 외울 표현이에요. 가린 줄을 누르면 그 줄만 보여요.</div>`;
-    q.sc.forEach(([w,e,k])=>{ h+=`<div class="scl"><b class="sp">${w}:</b><div><div class="en ${a.hide==="en"?"hid":""}">${hl(e)}</div><div class="ko ${a.hide==="ko"?"hid":""}">${esc(k)}</div></div></div>`; });
+    q.sc.concat(q.after?[[q.after[0],"{"+q.after[1]+"}",q.after[2]]]:[]).forEach(([w,e,k])=>{ h+=`<div class="scl"><b class="sp">${w}:</b><div><div class="en ${a.hide==="en"?"hid":""}">${hl(e)}</div><div class="ko ${a.hide==="ko"?"hid":""}">${esc(k)}</div></div></div>`; });
     h+=`</div>`;
   }
   if(done && S.unlocked && a.open){
@@ -534,11 +548,14 @@ function card(q){
 const P={};   // 문제별 재생기 (화면을 다시 그려도 재생이 이어짐)
 const mmss=t=>{t=Math.floor(t||0);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");};
 function player(q,a){
-  return `<div class="pbox" id="pl${q.idx}"><div class="pbar"><i></i></div><div class="pinfo"><span class="st ${a.heard?"ok":""}">${a.heard?(a.done?"✓ 끝까지 들었어요.":"✓ 끝까지 들었어요. 정답을 고르세요."):"▶ 재생을 눌러 끝까지 들으세요."}</span><span class="tm"></span></div></div>`;
+  return `<div class="pbox" id="pl${q.idx}"><div class="pbar"><i></i></div><div class="pinfo"><span class="st ${a.heard?"ok":""}">${a.heard?(a.done?"✓ 끝까지 들었어요.":"✓ 끝까지 들었어요. 정답을 고르세요."):(q.aud?"▶ 끝까지 들으세요. (두 번 들려줍니다)":"▶ 재생을 눌러 끝까지 들으세요.")}</span><span class="tm"></span></div></div>`;
 }
+const AUD=i=>QS[i].aud||i+1;                       // 음원 번호
+const MATES=i=>QS.map((q,k)=>k).filter(k=>AUD(k)===AUD(i));   // 같은 음원을 쓰는 문항
 function audioOf(i){
+  i=MATES(i)[0];
   if(P[i]) return P[i];
-  const au=new Audio(`sets/${SETID}/q${String(i+1).padStart(2,"0")}.mp3`); let max=0;
+  const au=new Audio(`sets/${SETID}/q${String(AUD(i)).padStart(2,"0")}.mp3?v=${CFG.version||1}`); let max=0;
   au.preload="auto";
   /* 아직 안 들은 부분으로 건너뛰지 못하게 함 */
   au.addEventListener("seeking",()=>{ const a=S.ans[i]; if(!(a&&a.heard) && au.currentTime>max+1) au.currentTime=max; });
@@ -547,12 +564,13 @@ function audioOf(i){
   au.addEventListener("error",()=>{ const c=$("card"+i); if(c) c.querySelector(".st").textContent="⚠ 음원을 불러오지 못했어요. 새로고침 해 주세요."; });
   au.addEventListener("ended",()=>{
     const a=S.ans[i]||(S.ans[i]={});
-    if(!a.heard && max>=au.duration-2){ a.heard=true; save(); render(); } else paint(i);
+    if(!a.heard && max>=au.duration-2){ MATES(i).forEach(k=>{(S.ans[k]||(S.ans[k]={})).heard=true;}); save(); render(); } else paint(i);
   });
   return P[i]=au;
 }
-function paint(i){
-  const c=$("card"+i), au=P[i]; if(!c||!au) return;
+function paint(i){ MATES(i).forEach(k=>paint1(k,P[MATES(i)[0]])); }
+function paint1(i,au){
+  const c=$("card"+i); if(!c||!au) return;
   const on=!au.paused&&!au.ended, d=au.duration||0;
   const b=c.querySelector(".abtn.play");
   b.textContent=on?"⏸ 일시정지":(au.currentTime>0&&!au.ended?"▶ 이어 듣기":(au.ended?"▶ 다시 듣기":"▶ 재생")); b.classList.toggle("on",on);
@@ -561,7 +579,7 @@ function paint(i){
 }
 function stopAll(){ Object.values(P).forEach(x=>x.pause()); }
 function play(i,restart){
-  Object.keys(P).forEach(k=>{ if(+k!==i) P[k].pause(); });
+  Object.keys(P).forEach(k=>{ if(+k!==MATES(i)[0]) P[k].pause(); });
   const au=audioOf(i); $("warn"+i).classList.remove("show");
   if(restart){ au.currentTime=0; au.play(); }
   else if(au.paused||au.ended) au.play(); else au.pause();

@@ -1,0 +1,796 @@
+{
+ "title": "유형 10 짧은 대화에 이어질 응답",
+ "type": "유형 10",
+ "typeName": "짧은 대화에 이어질 응답",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 마지막 말에 대한 남자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "It's on the second floor, next to the library.",
+    "2층 도서관 옆에 있어."
+   ],
+   "who": "Man",
+   "s": [
+    "W: Brian, I can't find my umbrella. Have you seen it?",
+    "M: Yes. I think you left it in the music room this morning.",
+    "W: Oh, right. Where is the music room again?",
+    "M: ________"
+   ],
+   "opts": [
+    "I have music class at ten.",
+    "Your umbrella is blue and white.",
+    "I left my notebook there, too.",
+    "It's going to rain this afternoon.",
+    "It's on the second floor, next to the library."
+   ],
+   "ans": 5,
+   "exp": [
+    "(난 열 시에 음악 수업이 있어.) Where를 When으로 잘못 들었을 때 고르기 쉬운 답이다.",
+    "(네 우산은 파란색과 흰색이야.) 우산의 색을 묻지 않았다.",
+    "(나도 거기에 공책을 두고 왔어.) 음악실의 위치를 알려 주지 않는다.",
+    "(오늘 오후에 비가 올 거야.) 우산에서 떠올릴 수 있는 말일 뿐, 위치를 묻는 질문의 답이 아니다.",
+    "(2층 도서관 옆에 있어.) 음악실이 어디인지 물었으므로 위치를 알려 주는 응답이 알맞다."
+   ],
+   "ev": [
+    [
+     "③",
+     "you left it in the music room"
+    ],
+    [
+     "⑤",
+     "Where is the music room again?"
+    ]
+   ],
+   "kb": [
+    [
+     "본 적 묻기",
+     "Have you seen ~?",
+     "~ 봤어?"
+    ],
+    [
+     "다시 묻기",
+     "Where is ~ again?",
+     "~이 어디였더라?"
+    ],
+    [
+     "두고 오다",
+     "leave ~ in ...",
+     "~을 …에 두고 오다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Brian, I can't find my umbrella. {Have you seen it}?",
+     "Brian, 내 우산을 못 찾겠어. 혹시 봤어?"
+    ],
+    [
+     "M",
+     "Yes. I think you left it in the music room this morning.",
+     "응. 오늘 아침에 음악실에 두고 간 것 같아."
+    ],
+    [
+     "W",
+     "Oh, right. {Where is} the music room {again}?",
+     "아, 맞다. 음악실이 어디였더라?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 마지막 말에 대한 여자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "It'll be ready in five minutes.",
+    "5분 뒤에 준비될 거예요."
+   ],
+   "who": "Woman",
+   "s": [
+    "M: Hi, I ordered a pasta thirty minutes ago, but it hasn't come yet.",
+    "W: I'm so sorry about that, sir. We're very busy tonight.",
+    "M: I understand, but how much longer do I have to wait?",
+    "W: ________"
+   ],
+   "opts": [
+    "You waited for thirty minutes.",
+    "We close at ten every night.",
+    "The pasta is fifteen dollars.",
+    "It'll be ready in five minutes.",
+    "I'd like to order some pasta, too."
+   ],
+   "ans": 4,
+   "exp": [
+    "(손님은 30분 기다리셨어요.) 앞으로 더 기다릴 시간을 물었다.",
+    "(저희는 매일 밤 열 시에 닫아요.) 가게가 닫는 시간을 묻지 않았다.",
+    "(파스타는 15달러예요.) how much만 듣고 가격으로 착각하면 고르기 쉽다.",
+    "(5분 뒤에 준비될 거예요.) 얼마나 더 기다려야 하는지 물었으므로 남은 시간을 말하는 응답이 알맞다.",
+    "(저도 파스타를 주문하고 싶어요.) 직원이 손님에게 할 말이 아니다."
+   ],
+   "ev": [
+    [
+     "①",
+     "thirty minutes ago"
+    ],
+    [
+     "④",
+     "how much longer do I have to wait?"
+    ]
+   ],
+   "kb": [
+    [
+     "사과하기",
+     "I'm so sorry about that.",
+     "정말 죄송합니다"
+    ],
+    [
+     "남은 시간 묻기",
+     "How much longer ~?",
+     "얼마나 더 ~?"
+    ],
+    [
+     "아직",
+     "not ~ yet",
+     "아직 ~하지 않다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, I ordered a pasta thirty minutes ago, but it hasn't come yet.",
+     "저기요, 30분 전에 파스타를 주문했는데 아직 안 나왔어요."
+    ],
+    [
+     "W",
+     "{I'm so sorry about that}, sir. We're very busy tonight.",
+     "정말 죄송합니다, 손님. 오늘 밤 아주 바빠서요."
+    ],
+    [
+     "M",
+     "I understand, but {how much longer} do I have to wait?",
+     "이해는 하는데 얼마나 더 기다려야 하나요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 마지막 말에 대한 남자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "Sure. Get in the car right now.",
+    "물론이지. 당장 차에 타렴."
+   ],
+   "who": "Man",
+   "s": [
+    "W: Dad, the school bus just left without me!",
+    "M: Oh, no. Didn't you set your alarm?",
+    "W: I did, but I didn't hear it. Can you drive me to school?",
+    "M: ________"
+   ],
+   "opts": [
+    "No, the bus hasn't left yet.",
+    "Yes, I'm learning how to drive.",
+    "Sure. Get in the car right now.",
+    "You should turn off the alarm.",
+    "School starts at eight thirty."
+   ],
+   "ans": 3,
+   "exp": [
+    "(아니, 버스는 아직 안 떠났어.) 버스는 이미 떠났다.",
+    "(응, 운전을 배우고 있어.) drive를 이용한 오답이다.",
+    "(물론이지. 당장 차에 타렴.) 태워다 달라는 부탁을 들어주는 응답이 알맞다.",
+    "(알람을 꺼야지.) 알람은 못 들었다고 했고, 부탁에 대한 답이 아니다.",
+    "(학교는 8시 30분에 시작해.) 학교 시작 시간을 묻지 않았다."
+   ],
+   "ev": [
+    [
+     "①",
+     "the school bus just left"
+    ],
+    [
+     "③",
+     "Can you drive me to school?"
+    ],
+    [
+     "④",
+     "I didn't hear it"
+    ]
+   ],
+   "kb": [
+    [
+     "알람 맞추기",
+     "set one's alarm",
+     "알람을 맞추다"
+    ],
+    [
+     "태워 달라고 하기",
+     "Can you drive me to ~?",
+     "~까지 태워다 줄 수 있어요?"
+    ],
+    [
+     "방금 떠남",
+     "just left",
+     "방금 떠났다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Dad, the school bus just left without me!",
+     "아빠, 스쿨버스가 저를 두고 방금 떠났어요!"
+    ],
+    [
+     "M",
+     "Oh, no. Didn't you {set your alarm}?",
+     "저런. 알람을 안 맞췄니?"
+    ],
+    [
+     "W",
+     "I did, but I didn't hear it. {Can you drive me} to school?",
+     "맞췄는데 못 들었어요. 학교까지 태워다 주실 수 있어요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 마지막 말에 대한 여자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Thanks. I was worried it might be too short.",
+    "고마워. 너무 짧을까 봐 걱정했는데."
+   ],
+   "who": "Woman",
+   "s": [
+    "M: Your hair looks different today, Julie. Did you get a haircut?",
+    "W: Yes, I did yesterday. What do you think?",
+    "M: It looks great! It really suits you.",
+    "W: ________"
+   ],
+   "opts": [
+    "Really? You should get a haircut, too.",
+    "Thanks. I was worried it might be too short.",
+    "That's too bad. Your suit looks expensive.",
+    "You're welcome. I'm glad you like it.",
+    "No, I haven't been to the hair shop yet."
+   ],
+   "ans": 2,
+   "exp": [
+    "(정말? 너도 머리를 잘라야겠다.) 칭찬에 대한 응답으로 어색하다.",
+    "(고마워. 너무 짧을까 봐 걱정했는데.) 잘 어울린다는 칭찬에 고마움을 나타내는 응답이 알맞다.",
+    "(안됐다. 네 정장은 비싸 보여.) suit를 ‘정장’으로 착각하게 만든 오답이다.",
+    "(천만에. 네가 좋아하니 기뻐.) 고맙다는 말을 들었을 때 하는 응답이다.",
+    "(아니, 아직 미용실에 안 갔어.) 어제 머리를 잘랐다고 했다."
+   ],
+   "ev": [
+    [
+     "①",
+     "Did you get a haircut?"
+    ],
+    [
+     "②",
+     "It really suits you."
+    ],
+    [
+     "⑤",
+     "I did yesterday"
+    ]
+   ],
+   "kb": [
+    [
+     "의견 묻기",
+     "What do you think?",
+     "어때?"
+    ],
+    [
+     "칭찬하기",
+     "It really suits you.",
+     "너한테 정말 잘 어울려"
+    ],
+    [
+     "머리 자르기",
+     "get a haircut",
+     "머리를 자르다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Your hair looks different today, Julie. Did you get a haircut?",
+     "오늘 머리가 달라 보인다, Julie. 머리 잘랐어?"
+    ],
+    [
+     "W",
+     "Yes, I did yesterday. {What do you think}?",
+     "응, 어제 잘랐어. 어때?"
+    ],
+    [
+     "M",
+     "It looks great! {It really suits you}.",
+     "정말 멋져! 너한테 진짜 잘 어울려."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 마지막 말에 대한 남자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "Not at all. I was feeling hot, too.",
+    "그럼요. 저도 더웠어요."
+   ],
+   "who": "Man",
+   "s": [
+    "W: Excuse me. Is this seat taken?",
+    "M: No, it isn't. Go ahead.",
+    "W: Thank you. Do you mind if I open the window? It's a little hot.",
+    "M: ________"
+   ],
+   "opts": [
+    "Yes, please. I'd love a cold drink.",
+    "Of course. The store opens at nine.",
+    "Sorry, this seat is already taken.",
+    "I don't mind walking to the station.",
+    "Not at all. I was feeling hot, too."
+   ],
+   "ans": 5,
+   "exp": [
+    "(네, 주세요. 시원한 음료가 좋겠어요.) 음료를 권하는 말에 대한 답이다.",
+    "(물론이죠. 가게는 아홉 시에 열어요.) open을 이용한 오답이다.",
+    "(죄송하지만 여기는 자리가 있어요.) 이미 비어 있다고 말했다.",
+    "(역까지 걸어가도 괜찮아요.) mind를 이용한 오답이다.",
+    "(그럼요. 저도 더웠어요.) Do you mind if ~?에 Not at all이라고 하면 괜찮다는 허락이 된다."
+   ],
+   "ev": [
+    [
+     "①",
+     "It's a little hot"
+    ],
+    [
+     "③",
+     "No, it isn't. Go ahead."
+    ],
+    [
+     "⑤",
+     "Do you mind if I open the window?"
+    ]
+   ],
+   "kb": [
+    [
+     "자리 묻기",
+     "Is this seat taken?",
+     "여기 자리 있나요?"
+    ],
+    [
+     "허락 구하기",
+     "Do you mind if I ~?",
+     "~해도 될까요?"
+    ],
+    [
+     "허락하기",
+     "Not at all.",
+     "(전혀 꺼리지 않으니) 그럼요, 괜찮아요"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Excuse me. Is this seat taken?",
+     "실례합니다. 여기 자리 있나요?"
+    ],
+    [
+     "M",
+     "No, it isn't. {Go ahead}.",
+     "아니요, 비어 있어요. 앉으세요."
+    ],
+    [
+     "W",
+     "Thank you. {Do you mind if I} open the window? It's a little hot.",
+     "감사합니다. 창문을 열어도 될까요? 좀 덥네요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 마지막 말에 대한 여자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Ten will be enough for this week.",
+    "이번 주에는 열 개면 충분해요."
+   ],
+   "who": "Woman",
+   "s": [
+    "M: Honey, I'm going to the supermarket. Do we need anything?",
+    "W: We need some eggs and milk for breakfast tomorrow.",
+    "M: I bought milk yesterday. So I'll just get the eggs. How many should I buy?",
+    "W: ________"
+   ],
+   "opts": [
+    "I'll have two eggs for breakfast.",
+    "Ten will be enough for this week.",
+    "The supermarket is open until ten.",
+    "They're usually about five dollars.",
+    "We already have enough milk."
+   ],
+   "ans": 2,
+   "exp": [
+    "(난 아침에 달걀 두 개를 먹을래요.) 살 개수가 아니라 먹을 개수를 말한다.",
+    "(이번 주에는 열 개면 충분해요.) 달걀을 몇 개 살지 물었으므로 개수를 말하는 응답이 알맞다.",
+    "(슈퍼마켓은 열 시까지 열어요.) ten을 이용한 오답이다.",
+    "(보통 5달러 정도예요.) How much로 물었을 때의 답이다.",
+    "(우유는 이미 충분해요.) 달걀의 개수를 물었다."
+   ],
+   "ev": [
+    [
+     "①",
+     "for breakfast tomorrow"
+    ],
+    [
+     "②",
+     "How many should I buy?"
+    ],
+    [
+     "⑤",
+     "I bought milk yesterday"
+    ]
+   ],
+   "kb": [
+    [
+     "필요한 것 묻기",
+     "Do we need anything?",
+     "필요한 거 있어요?"
+    ],
+    [
+     "개수 묻기",
+     "How many ~?",
+     "몇 개 ~?"
+    ],
+    [
+     "충분함",
+     "~ will be enough.",
+     "~이면 충분할 거예요"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Honey, I'm going to the supermarket. Do we need anything?",
+     "여보, 슈퍼마켓에 갈 건데 필요한 거 있어요?"
+    ],
+    [
+     "W",
+     "We need some eggs and milk for breakfast tomorrow.",
+     "내일 아침에 먹을 달걀이랑 우유가 필요해요."
+    ],
+    [
+     "M",
+     "I bought milk yesterday. {So I'll just get} the eggs. {How many} should I buy?",
+     "우유는 어제 샀어요. 그럼 달걀만 살게요. 몇 개 살까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 여자의 마지막 말에 대한 남자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "Yes, much better. Thanks for asking.",
+    "응, 훨씬 나아졌어. 물어봐 줘서 고마워."
+   ],
+   "who": "Man",
+   "s": [
+    "W: Alex, you didn't come to the study group yesterday. What happened?",
+    "M: I had a terrible headache, so I went home early and slept.",
+    "W: I'm sorry to hear that. Are you feeling better now?",
+    "M: ________"
+   ],
+   "opts": [
+    "You should go home and get some rest.",
+    "Sorry, I forgot about the meeting.",
+    "Yes, much better. Thanks for asking.",
+    "Sure. I'll study harder next time.",
+    "No, I didn't join the study group."
+   ],
+   "ans": 3,
+   "exp": [
+    "(집에 가서 좀 쉬어야겠다.) 아팠던 사람은 남자이므로 여자가 할 말이다.",
+    "(미안, 모임을 깜빡했어.) 깜빡한 것이 아니라 두통 때문에 못 왔다.",
+    "(응, 훨씬 나아졌어. 물어봐 줘서 고마워.) 지금 몸이 나아졌는지 물었으므로 상태를 말하는 응답이 알맞다.",
+    "(물론이지. 다음엔 더 열심히 공부할게.) 몸 상태를 물은 말에 맞지 않는다.",
+    "(아니, 스터디 모임에 가입 안 했어.) 모임에 관한 질문이 아니다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I went home early"
+    ],
+    [
+     "②",
+     "I had a terrible headache"
+    ],
+    [
+     "③",
+     "Are you feeling better now?"
+    ]
+   ],
+   "kb": [
+    [
+     "무슨 일인지 묻기",
+     "What happened?",
+     "무슨 일 있었어?"
+    ],
+    [
+     "상태 묻기",
+     "Are you feeling better?",
+     "좀 나아졌어?"
+    ],
+    [
+     "고마움 나타내기",
+     "Thanks for asking.",
+     "물어봐 줘서 고마워"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Alex, you didn't come to the study group yesterday. {What happened}?",
+     "Alex, 어제 스터디 모임에 안 왔더라. 무슨 일 있었어?"
+    ],
+    [
+     "M",
+     "I had a terrible headache, so I went home early and slept.",
+     "두통이 너무 심해서 일찍 집에 가서 잤어."
+    ],
+    [
+     "W",
+     "I'm sorry to hear that. {Are you feeling better} now?",
+     "안됐다. 지금은 좀 나아졌어?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 마지막 말에 대한 여자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Yes, please. Is tomorrow afternoon okay?",
+    "네, 그렇게 해 주세요. 내일 오후 괜찮을까요?"
+   ],
+   "who": "Woman",
+   "s": [
+    "M: Hello, City Dental Clinic. How may I help you?",
+    "W: Hi, this is Emily Clark. I have an appointment at three today, but I can't make it.",
+    "M: I see. Would you like to change it to another day?",
+    "W: ________"
+   ],
+   "opts": [
+    "Yes, please. Is tomorrow afternoon okay?",
+    "Sorry, I don't have any change with me.",
+    "No, I haven't been to the dentist yet.",
+    "I'll be there at three o'clock today.",
+    "It was a wonderful day. Thank you."
+   ],
+   "ans": 1,
+   "exp": [
+    "(네, 그렇게 해 주세요. 내일 오후 괜찮을까요?) 예약을 다른 날로 바꿀지 물었으므로 원하는 날을 말하는 응답이 알맞다.",
+    "(죄송하지만 잔돈이 없어요.) change를 ‘잔돈’으로 착각하게 만든 오답이다.",
+    "(아니요, 아직 치과에 안 갔어요.) 예약을 바꿀지 묻는 말의 답이 아니다.",
+    "(오늘 세 시에 갈게요.) 오늘 못 간다고 했다.",
+    "(멋진 하루였어요. 감사합니다.) day를 이용한 오답이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "Would you like to change it to another day?"
+    ],
+    [
+     "④",
+     "I can't make it"
+    ]
+   ],
+   "kb": [
+    [
+     "전화 밝히기",
+     "This is Emily Clark.",
+     "(전화에서) 저는 Emily Clark입니다"
+    ],
+    [
+     "못 간다고 하기",
+     "I can't make it.",
+     "못 갈 것 같아요"
+    ],
+    [
+     "변경 권하기",
+     "Would you like to change it to ~?",
+     "~로 바꾸시겠어요?"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hello, City Dental Clinic. How may I help you?",
+     "안녕하세요, City 치과입니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "W",
+     "Hi, this is Emily Clark. I have an appointment at three today, but {I can't make it}.",
+     "안녕하세요, Emily Clark입니다. 오늘 세 시에 예약했는데 못 갈 것 같아요."
+    ],
+    [
+     "M",
+     "I see. {Would you like to change} it to another day?",
+     "그렇군요. 다른 날로 바꾸시겠어요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 여자의 마지막 말에 대한 남자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "I hope so. I really want to work there.",
+    "그랬으면 좋겠다. 정말 거기서 일하고 싶거든."
+   ],
+   "who": "Man",
+   "s": [
+    "W: Eric, how did your job interview go yesterday?",
+    "M: I think I did well, but I was so nervous that I dropped my pen twice.",
+    "W: Don't worry about it. I'm sure they saw how hard you prepared.",
+    "M: ________"
+   ],
+   "opts": [
+    "I haven't prepared for the interview yet.",
+    "They saw me at the station yesterday.",
+    "You did a great job on the interview.",
+    "I hope so. I really want to work there.",
+    "I'll lend you my pen if you need one."
+   ],
+   "ans": 4,
+   "exp": [
+    "(아직 면접 준비를 못 했어.) 면접은 이미 어제 끝났다.",
+    "(어제 역에서 그들이 나를 봤어.) saw를 이용한 오답이다.",
+    "(너 면접 정말 잘 봤어.) 면접을 본 사람은 남자이므로 여자가 할 말이다.",
+    "(그랬으면 좋겠다. 정말 거기서 일하고 싶거든.) 면접관이 노력을 알아봤을 거라는 위로에 바람을 말하는 응답이 알맞다.",
+    "(필요하면 내 펜 빌려줄게.) pen을 이용한 오답이다."
+   ],
+   "ev": [
+    [
+     "③",
+     "how did your job interview go"
+    ],
+    [
+     "④",
+     "I'm sure they saw how hard you prepared"
+    ],
+    [
+     "⑤",
+     "I dropped my pen twice"
+    ]
+   ],
+   "kb": [
+    [
+     "결과 묻기",
+     "How did ~ go?",
+     "~은 어떻게 됐어?"
+    ],
+    [
+     "안심시키기",
+     "Don't worry about it.",
+     "걱정하지 마"
+    ],
+    [
+     "바람 말하기",
+     "I hope so.",
+     "그랬으면 좋겠다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Eric, {how did your job interview go} yesterday?",
+     "Eric, 어제 취업 면접 어떻게 됐어?"
+    ],
+    [
+     "M",
+     "I think I did well, but I was so nervous that I dropped my pen twice.",
+     "잘한 것 같은데 너무 긴장해서 펜을 두 번이나 떨어뜨렸어."
+    ],
+    [
+     "W",
+     "Don't worry about it. {I'm sure} they saw how hard you prepared.",
+     "걱정하지 마. 네가 얼마나 열심히 준비했는지 분명 알아봤을 거야."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 마지막 말에 대한 여자의 응답으로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "I'd love to! What time should we meet?",
+    "좋아! 몇 시에 만날까?"
+   ],
+   "who": "Woman",
+   "s": [
+    "M: Sumin, there's a free concert in the park this Saturday.",
+    "W: Really? Who's going to play?",
+    "M: The Blue Birds. I know you're a fan of theirs. Why don't we go together?",
+    "W: ________"
+   ],
+   "opts": [
+    "I'd love to! What time should we meet?",
+    "I play the guitar in the school band.",
+    "Because the tickets are too expensive.",
+    "I don't know much about birds.",
+    "The concert was better than I expected."
+   ],
+   "ans": 1,
+   "exp": [
+    "(좋아! 몇 시에 만날까?) 같이 가자는 제안을 받아들이고 약속 시간을 정하는 응답이 알맞다.",
+    "(난 학교 밴드에서 기타를 쳐.) play를 이용한 오답이다.",
+    "(표가 너무 비싸서.) Why만 듣고 이유를 말한 오답이며, 콘서트는 무료이다.",
+    "(난 새에 대해 잘 몰라.) Blue Birds는 밴드 이름이다.",
+    "(콘서트는 기대보다 좋았어.) 콘서트는 아직 열리지 않았다."
+   ],
+   "ev": [
+    [
+     "①",
+     "Why don't we go together?"
+    ],
+    [
+     "③",
+     "a free concert"
+    ],
+    [
+     "⑤",
+     "this Saturday"
+    ]
+   ],
+   "kb": [
+    [
+     "제안하기",
+     "Why don't we ~?",
+     "우리 ~하는 게 어때?"
+    ],
+    [
+     "받아들이기",
+     "I'd love to!",
+     "좋아!"
+    ],
+    [
+     "팬",
+     "be a fan of ~",
+     "~의 팬이다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Sumin, there's a free concert in the park this Saturday.",
+     "수민아, 이번 토요일에 공원에서 무료 콘서트가 있어."
+    ],
+    [
+     "W",
+     "Really? Who's going to play?",
+     "정말? 누가 공연해?"
+    ],
+    [
+     "M",
+     "The Blue Birds. I know you're a fan of theirs. {Why don't we go together}?",
+     "Blue Birds. 네가 팬인 거 알아. 같이 가는 게 어때?"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "version": "20261231-2",
+ "version": "20261231-3",
  "password": "1234",
  "submitUrl": "https://script.google.com/macros/s/AKfycbw5nyVypuexsApYV-BEAWZo_aHlZvNQC9Ur8UjXjng67TpZFKmR-oZTbV9SoaS1ScU/exec",
  "cycle": {
@@ -36,6 +36,105 @@
     "typeName": "화자가 한 행동의 이유",
     "count": 10,
     "set": "t01-s1"
+   }
+  ],
+  "2027-01-05": [
+   {
+    "type": "유형 02",
+    "label": "SET 1",
+    "typeName": "화자가 할 일·부탁한 일",
+    "count": 10,
+    "set": "t02-s1"
+   }
+  ],
+  "2027-01-06": [
+   {
+    "type": "유형 03",
+    "label": "SET 1",
+    "typeName": "금액",
+    "count": 10,
+    "set": "t03-s1"
+   }
+  ],
+  "2027-01-07": [
+   {
+    "type": "유형 04",
+    "label": "SET 1",
+    "typeName": "그림과 불일치하는 내용",
+    "count": 10,
+    "set": "t04-s1"
+   }
+  ],
+  "2027-01-08": [
+   {
+    "type": "유형 05",
+    "label": "SET 1",
+    "typeName": "표의 내용",
+    "count": 10,
+    "set": "t05-s1"
+   }
+  ],
+  "2027-01-11": [
+   {
+    "type": "유형 06",
+    "label": "SET 1",
+    "typeName": "언급되지 않은 내용·불일치하는 내용",
+    "count": 10,
+    "set": "t06-s1"
+   }
+  ],
+  "2027-01-12": [
+   {
+    "type": "유형 07",
+    "label": "SET 1",
+    "typeName": "화자의 의견",
+    "count": 10,
+    "set": "t07-s1"
+   }
+  ],
+  "2027-01-13": [
+   {
+    "type": "유형 08",
+    "label": "SET 1",
+    "typeName": "담화의 목적·요지",
+    "count": 10,
+    "set": "t08-s1"
+   }
+  ],
+  "2027-01-14": [
+   {
+    "type": "유형 09",
+    "label": "SET 1",
+    "typeName": "세트형 문항",
+    "count": 10,
+    "set": "t09-s1"
+   }
+  ],
+  "2027-01-15": [
+   {
+    "type": "유형 10",
+    "label": "SET 1",
+    "typeName": "짧은 대화에 이어질 응답",
+    "count": 10,
+    "set": "t10-s1"
+   }
+  ],
+  "2027-01-18": [
+   {
+    "type": "유형 11",
+    "label": "SET 1",
+    "typeName": "긴 대화에 이어질 응답",
+    "count": 10,
+    "set": "t11-s1"
+   }
+  ],
+  "2027-01-19": [
+   {
+    "type": "유형 12",
+    "label": "SET 1",
+    "typeName": "담화 상황에 적절한 표현",
+    "count": 10,
+    "set": "t12-s1"
    }
   ]
  }

@@ -1,0 +1,1284 @@
+{
+ "title": "유형 03 금액",
+ "type": "유형 03",
+ "typeName": "금액",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 지불할 금액을 고르시오.",
+   "s": [
+    "M: Welcome to the City Museum gift shop. May I help you?",
+    "W: Yes, please. How much are these mugs?",
+    "M: They're $15 each. They're our best-selling item.",
+    "W: They're pretty. I'll take two.",
+    "M: Great. We also have postcards of famous paintings.",
+    "W: Oh, I love them. How much is a set?",
+    "M: A set of five is $10.",
+    "W: I'll take one set. Can I use my museum membership card here?",
+    "M: Sure. You can get 10% off the total.",
+    "W: Good. Here's my credit card."
+   ],
+   "opts": [
+    "$27",
+    "$30",
+    "$36",
+    "$40",
+    "$45"
+   ],
+   "ans": 3,
+   "exp": [
+    "머그잔 두 개($30)만 10% 할인한 금액이다. 엽서 값이 빠졌다.",
+    "머그잔 두 개 값($15×2)만 계산한 금액이다.",
+    "머그잔 $15×2=$30에 엽서 한 세트 $10을 더하면 $40이고, 총액에서 10%($4)를 할인받아 $36이다.",
+    "10% 할인을 빼지 않은 금액이다.",
+    "머그잔을 세 개로 계산한 금액이다. 여자는 두 개를 산다."
+   ],
+   "ev": [
+    [
+     "①",
+     "They're $15 each"
+    ],
+    [
+     "②",
+     "I'll take two"
+    ],
+    [
+     "③",
+     "10% off the total"
+    ],
+    [
+     "④",
+     "A set of five is $10"
+    ]
+   ],
+   "kb": [
+    [
+     "개당",
+     "$15 each",
+     "개당 15달러"
+    ],
+    [
+     "구매 결정",
+     "I'll take ~",
+     "~로 살게요"
+    ],
+    [
+     "총액 할인",
+     "get 10% off the total",
+     "총액에서 10% 할인받다"
+    ],
+    [
+     "사용 가능 묻기",
+     "Can I use ~ here?",
+     "여기서 ~을 쓸 수 있나요?"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Welcome to the City Museum gift shop. May I help you?",
+     "시립 박물관 기념품점에 오신 것을 환영합니다. 도와드릴까요?"
+    ],
+    [
+     "W",
+     "Yes, please. How much are these mugs?",
+     "네. 이 머그잔은 얼마예요?"
+    ],
+    [
+     "M",
+     "They're $15 {each}. They're our {best-selling} item.",
+     "개당 15달러예요. 저희 가게에서 가장 잘 팔리는 상품이에요."
+    ],
+    [
+     "W",
+     "They're pretty. I'll take two.",
+     "예쁘네요. 두 개 살게요."
+    ],
+    [
+     "M",
+     "Great. We also have postcards of famous paintings.",
+     "좋아요. 유명한 그림이 있는 엽서도 있어요."
+    ],
+    [
+     "W",
+     "Oh, I love them. How much is a set?",
+     "아, 정말 마음에 들어요. 한 세트에 얼마예요?"
+    ],
+    [
+     "M",
+     "A set of five is $10.",
+     "다섯 장짜리 한 세트가 10달러예요."
+    ],
+    [
+     "W",
+     "I'll take one set. {Can I use} my museum membership card here?",
+     "한 세트 살게요. 여기서 박물관 회원 카드를 쓸 수 있나요?"
+    ],
+    [
+     "M",
+     "Sure. You can {get 10% off the total}.",
+     "물론이죠. 총액에서 10% 할인받으실 수 있어요."
+    ],
+    [
+     "W",
+     "Good. Here's my credit card.",
+     "좋네요. 여기 신용카드요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 지불할 금액을 고르시오.",
+   "s": [
+    "W: Hello. What can I do for you?",
+    "M: Hi. I'd like to buy tickets for the magic show this Saturday.",
+    "W: Okay. We have shows at two and six.",
+    "M: The six o'clock show, please. How much are the tickets?",
+    "W: They're $30 for adults. Children under twelve can get in for half price.",
+    "M: Good. My son is nine. Two adult tickets and one child ticket, please.",
+    "W: All right. Do you have any discount coupons?",
+    "M: Yes. I have this $5 coupon from your website.",
+    "W: Let me see. Yes, you can use it for the total.",
+    "M: Great. I'll pay in cash."
+   ],
+   "opts": [
+    "$70",
+    "$75",
+    "$85",
+    "$90",
+    "$100"
+   ],
+   "ans": 1,
+   "exp": [
+    "어른 $30×2=$60에 어린이 반값 $15를 더하면 $75이고, $5 쿠폰을 써서 $70이다.",
+    "$5 쿠폰을 빼지 않은 금액이다.",
+    "어린이 표를 할인 없이 $30로 계산하고 쿠폰 $5를 뺀 금액이다.",
+    "세 장 모두 $30로 계산한 금액이다.",
+    "어른 표를 세 장 사고 어린이 표와 쿠폰까지 계산한 금액이다($90+$15-$5)."
+   ],
+   "ev": [
+    [
+     "①",
+     "half price"
+    ],
+    [
+     "①",
+     "this $5 coupon"
+    ],
+    [
+     "③",
+     "one child ticket"
+    ],
+    [
+     "④",
+     "Two adult tickets"
+    ]
+   ],
+   "kb": [
+    [
+     "도움 제안하기",
+     "What can I do for you?",
+     "무엇을 도와드릴까요?"
+    ],
+    [
+     "반값",
+     "half price",
+     "반값"
+    ],
+    [
+     "할인 쿠폰",
+     "discount coupon",
+     "할인 쿠폰"
+    ],
+    [
+     "결제 방법",
+     "pay in cash",
+     "현금으로 내다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello. {What can I do for you}?",
+     "안녕하세요. 무엇을 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Hi. I'd like to buy tickets for the magic show this Saturday.",
+     "안녕하세요. 이번 토요일 마술 쇼 표를 사고 싶어요."
+    ],
+    [
+     "W",
+     "Okay. We have shows at two and six.",
+     "네. 두 시와 여섯 시 공연이 있어요."
+    ],
+    [
+     "M",
+     "The six o'clock show, please. How much are the tickets?",
+     "여섯 시 공연으로 할게요. 표는 얼마예요?"
+    ],
+    [
+     "W",
+     "They're $30 for adults. Children under twelve can get in for {half price}.",
+     "어른은 30달러예요. 열두 살 미만 어린이는 반값에 들어갈 수 있어요."
+    ],
+    [
+     "M",
+     "Good. My son is nine. Two adult tickets and one child ticket, please.",
+     "좋네요. 아들이 아홉 살이에요. 어른 표 두 장이랑 어린이 표 한 장 주세요."
+    ],
+    [
+     "W",
+     "All right. Do you have any {discount coupons}?",
+     "알겠습니다. 할인 쿠폰 있으세요?"
+    ],
+    [
+     "M",
+     "Yes. I have this $5 coupon from your website.",
+     "네. 웹사이트에서 받은 5달러 쿠폰이 있어요."
+    ],
+    [
+     "W",
+     "Let me see. Yes, you can {use it for the total}.",
+     "어디 볼게요. 네, 총액에 쓰실 수 있어요."
+    ],
+    [
+     "M",
+     "Great. I'll pay in cash.",
+     "잘됐네요. 현금으로 낼게요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 여자가 지불할 금액을 고르시오.",
+   "s": [
+    "M: Welcome to Toy World. How may I help you?",
+    "W: I'm looking for birthday gifts for my twin nephews.",
+    "M: How about this robot? It was $50, but it's on sale for $40 now.",
+    "W: It looks fun. They can play with it together. I'll take one.",
+    "M: Good choice. Puzzles are also popular with kids these days.",
+    "W: How much are they?",
+    "M: They're $20 each, but if you buy two, you can get $5 off each one.",
+    "W: Then I'll buy two puzzles. Do you have a gift-wrapping service?",
+    "M: Yes. It's $3 for each item.",
+    "W: Please wrap only the robot.",
+    "M: Sure. It'll take about five minutes."
+   ],
+   "opts": [
+    "$55",
+    "$58",
+    "$60",
+    "$70",
+    "$73"
+   ],
+   "ans": 5,
+   "exp": [
+    "퍼즐을 하나만 사고 포장비를 뺀 금액이다($40+$15).",
+    "퍼즐을 하나만 산다고 계산한 금액이다($40+$15+$3).",
+    "로봇과 할인 전 퍼즐 하나 값만 계산한 금액이다.",
+    "포장비 $3를 더하지 않은 금액이다.",
+    "로봇 $40, 퍼즐은 두 개를 사서 하나에 $15씩 $30, 로봇 포장비 $3를 더해 $73이다."
+   ],
+   "ev": [
+    [
+     "③",
+     "They're $20 each"
+    ],
+    [
+     "⑤",
+     "on sale for $40"
+    ],
+    [
+     "⑤",
+     "$5 off each one"
+    ],
+    [
+     "⑤",
+     "wrap only the robot"
+    ]
+   ],
+   "kb": [
+    [
+     "할인 중",
+     "on sale for $40",
+     "40달러에 할인 판매 중인"
+    ],
+    [
+     "조건 할인",
+     "If you buy two, you can get $5 off each one.",
+     "두 개를 사면 하나에 5달러씩 할인된다"
+    ],
+    [
+     "선물 포장",
+     "gift-wrapping service",
+     "선물 포장 서비스"
+    ],
+    [
+     "칭찬하기",
+     "Good choice.",
+     "잘 고르셨어요"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Welcome to Toy World. How may I help you?",
+     "Toy World에 오신 것을 환영합니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "W",
+     "I'm looking for birthday gifts for my twin nephews.",
+     "쌍둥이 조카들에게 줄 생일 선물을 찾고 있어요."
+    ],
+    [
+     "M",
+     "How about this robot? It was $50, but {it's on sale} for $40 now.",
+     "이 로봇은 어떠세요? 50달러였는데 지금 할인해서 40달러예요."
+    ],
+    [
+     "W",
+     "It looks fun. They can play with it together. I'll take one.",
+     "재미있겠네요. 같이 가지고 놀 수 있겠어요. 하나 살게요."
+    ],
+    [
+     "M",
+     "Good choice. Puzzles are also popular with kids these days.",
+     "잘 고르셨어요. 요즘 아이들한테 퍼즐도 인기예요."
+    ],
+    [
+     "W",
+     "How much are they?",
+     "얼마예요?"
+    ],
+    [
+     "M",
+     "They're $20 each, but {if you buy two}, you can get $5 off each one.",
+     "개당 20달러인데 두 개를 사시면 하나에 5달러씩 할인받으실 수 있어요."
+    ],
+    [
+     "W",
+     "Then I'll buy two puzzles. Do you have a {gift-wrapping service}?",
+     "그럼 퍼즐 두 개 살게요. 선물 포장도 해 주시나요?"
+    ],
+    [
+     "M",
+     "Yes. It's $3 for each item.",
+     "네. 상품당 3달러예요."
+    ],
+    [
+     "W",
+     "Please wrap only the robot.",
+     "로봇만 포장해 주세요."
+    ],
+    [
+     "M",
+     "Sure. It'll take about five minutes.",
+     "네. 5분 정도 걸릴 거예요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 지불할 금액을 고르시오.",
+   "s": [
+    "W: Green Garden Flower Shop. How can I help you?",
+    "M: Hi. I'd like to have some flowers delivered to my parents.",
+    "W: Sure. What kind of flowers do you want?",
+    "M: Roses, please. How much are they?",
+    "W: Ten roses are $20, and twenty roses are $35.",
+    "M: Ten will be enough. Do you sell vases, too?",
+    "W: Yes. This glass vase is $25, and this white one is $30.",
+    "M: I'll take the glass one. Is there a delivery fee?",
+    "W: It's usually $5, but it's free for orders over $40.",
+    "M: That's great. Here's the address."
+   ],
+   "opts": [
+    "$40",
+    "$45",
+    "$50",
+    "$60",
+    "$65"
+   ],
+   "ans": 2,
+   "exp": [
+    "배달비가 무료가 되는 기준 금액일 뿐이다.",
+    "장미 열 송이 $20와 유리 꽃병 $25를 더해 $45이다. $40가 넘어 배달비는 무료이다.",
+    "배달비 $5를 더한 금액이거나, 하얀 꽃병을 고른 금액이다.",
+    "장미 스무 송이로 계산한 금액이다($35+$25).",
+    "장미 스무 송이와 하얀 꽃병으로 계산한 금액이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "orders over $40"
+    ],
+    [
+     "②",
+     "Ten roses are $20"
+    ],
+    [
+     "②",
+     "This glass vase is $25"
+    ],
+    [
+     "②",
+     "it's free"
+    ],
+    [
+     "③",
+     "this white one is $30"
+    ],
+    [
+     "④",
+     "Ten will be enough"
+    ],
+    [
+     "⑤",
+     "twenty roses are $35"
+    ]
+   ],
+   "kb": [
+    [
+     "배달시키다",
+     "have + 물건 + delivered",
+     "~을 배달시키다"
+    ],
+    [
+     "배달비 묻기",
+     "Is there a delivery fee?",
+     "배달비가 있나요?"
+    ],
+    [
+     "무료 조건",
+     "free for orders over $40",
+     "40달러 넘게 주문하면 무료"
+    ],
+    [
+     "충분함",
+     "~ will be enough.",
+     "~이면 충분해요"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Green Garden Flower Shop. How can I help you?",
+     "Green Garden 꽃집입니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Hi. I'd like to {have some flowers delivered} to my parents.",
+     "안녕하세요. 부모님께 꽃을 배달시키고 싶어요."
+    ],
+    [
+     "W",
+     "Sure. What kind of flowers do you want?",
+     "네. 어떤 꽃을 원하세요?"
+    ],
+    [
+     "M",
+     "Roses, please. How much are they?",
+     "장미로 주세요. 얼마예요?"
+    ],
+    [
+     "W",
+     "Ten roses are $20, and twenty roses are $35.",
+     "열 송이는 20달러, 스무 송이는 35달러예요."
+    ],
+    [
+     "M",
+     "Ten will be enough. Do you sell vases, too?",
+     "열 송이면 충분해요. 꽃병도 파세요?"
+    ],
+    [
+     "W",
+     "Yes. This glass vase is $25, and this white one is $30.",
+     "네. 이 유리 꽃병은 25달러, 이 하얀 꽃병은 30달러예요."
+    ],
+    [
+     "M",
+     "I'll take the glass one. {Is there a delivery fee}?",
+     "유리 꽃병으로 할게요. 배달비가 있나요?"
+    ],
+    [
+     "W",
+     "It's usually $5, but it's {free for orders over $40}.",
+     "보통 5달러인데 40달러 넘게 주문하시면 무료예요."
+    ],
+    [
+     "M",
+     "That's great. Here's the address.",
+     "잘됐네요. 여기 주소요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 지불할 금액을 고르시오.",
+   "s": [
+    "M: Hello. Welcome to Riverside Bike Rental.",
+    "W: Hi. How much does it cost to rent a bike?",
+    "M: It's $8 per hour. How many bikes do you need?",
+    "W: Two, for me and my friend.",
+    "M: And how long would you like to use them?",
+    "W: For three hours. We want to ride to the bridge and back.",
+    "M: Okay. You also have to wear helmets. They're $2 each for the whole day.",
+    "W: I brought my own, so we need only one.",
+    "M: All right. You can pay in advance here.",
+    "W: Here's my card."
+   ],
+   "opts": [
+    "$26",
+    "$34",
+    "$48",
+    "$50",
+    "$52"
+   ],
+   "ans": 4,
+   "exp": [
+    "자전거 한 대를 세 시간 빌린 금액($24)에 헬멧 값을 더한 금액이다.",
+    "자전거 두 대를 두 시간 빌린다고 계산한 금액이다($32+$2).",
+    "자전거 대여료만 계산하고 헬멧 값을 빼놓은 금액이다.",
+    "$8×두 대×세 시간=$48에, 친구의 헬멧 하나 값 $2를 더해 $50이다.",
+    "헬멧을 두 개 빌린다고 계산한 금액이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "for me and my friend"
+    ],
+    [
+     "②",
+     "For three hours"
+    ],
+    [
+     "③",
+     "It's $8 per hour"
+    ],
+    [
+     "④",
+     "we need only one"
+    ],
+    [
+     "⑤",
+     "They're $2 each"
+    ]
+   ],
+   "kb": [
+    [
+     "비용 묻기",
+     "How much does it cost to ~?",
+     "~하는 데 얼마예요?"
+    ],
+    [
+     "시간당",
+     "per hour",
+     "시간당"
+    ],
+    [
+     "미리",
+     "pay in advance",
+     "미리 결제하다"
+    ],
+    [
+     "자기 것",
+     "bring one's own",
+     "자기 것을 가져오다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hello. Welcome to Riverside Bike Rental.",
+     "안녕하세요. Riverside 자전거 대여점에 오신 것을 환영합니다."
+    ],
+    [
+     "W",
+     "Hi. {How much does it cost to} rent a bike?",
+     "안녕하세요. 자전거를 빌리는 데 얼마예요?"
+    ],
+    [
+     "M",
+     "It's $8 {per hour}. How many bikes do you need?",
+     "시간당 8달러예요. 몇 대 필요하세요?"
+    ],
+    [
+     "W",
+     "Two, for me and my friend.",
+     "두 대요. 저랑 친구 거예요."
+    ],
+    [
+     "M",
+     "And how long would you like to use them?",
+     "얼마 동안 사용하실 건가요?"
+    ],
+    [
+     "W",
+     "For three hours. We want to ride to the bridge and back.",
+     "세 시간이요. 다리까지 타고 갔다가 돌아오고 싶어요."
+    ],
+    [
+     "M",
+     "Okay. You also have to wear helmets. They're $2 each {for the whole day}.",
+     "네. 헬멧도 쓰셔야 해요. 하루 종일 쓰는 데 개당 2달러예요."
+    ],
+    [
+     "W",
+     "I brought my own, so we need only one.",
+     "저는 제 걸 가져와서 하나만 필요해요."
+    ],
+    [
+     "M",
+     "All right. You can {pay in advance} here.",
+     "알겠습니다. 여기서 미리 결제하시면 됩니다."
+    ],
+    [
+     "W",
+     "Here's my card.",
+     "여기 카드요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 지불할 금액을 고르시오.",
+   "s": [
+    "W: Good morning. Are you here to sign up for a class?",
+    "M: Yes. I'm interested in the morning swimming class.",
+    "W: It's $90 a month. We have classes on Mondays, Wednesdays, and Fridays.",
+    "M: Is there any discount if I sign up for more than one month?",
+    "W: Yes. If you sign up for two months, you can get 10% off.",
+    "M: Then I'll sign up for two months. Do I need to bring anything?",
+    "W: You need a swimsuit and a swimming cap.",
+    "M: Oh, I don't have a swimming cap.",
+    "W: We sell them here. They're $8, but there's no discount on them.",
+    "M: That's fine. I'll take one."
+   ],
+   "opts": [
+    "$98",
+    "$162",
+    "$170",
+    "$180",
+    "$188"
+   ],
+   "ans": 3,
+   "exp": [
+    "한 달만 등록한 금액이다($90+$8).",
+    "수영모 값을 더하지 않은 금액이다.",
+    "두 달 $180에서 10%($18)를 할인받아 $162, 여기에 할인이 안 되는 수영모 $8를 더해 $170이다.",
+    "할인하기 전 두 달 수강료이다.",
+    "수강료 할인을 빼지 않은 금액이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "It's $90 a month"
+    ],
+    [
+     "③",
+     "you can get 10% off"
+    ],
+    [
+     "③",
+     "I'll sign up for two months"
+    ],
+    [
+     "③",
+     "They're $8"
+    ]
+   ],
+   "kb": [
+    [
+     "등록하다",
+     "sign up for ~",
+     "~에 등록하다"
+    ],
+    [
+     "할인 묻기",
+     "Is there any discount?",
+     "할인이 있나요?"
+    ],
+    [
+     "필요 묻기",
+     "Do I need to ~?",
+     "~해야 하나요?"
+    ],
+    [
+     "괜찮다고 하기",
+     "That's fine.",
+     "괜찮아요"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Good morning. Are you here to {sign up for} a class?",
+     "안녕하세요. 강좌 등록하러 오셨어요?"
+    ],
+    [
+     "M",
+     "Yes. I'm interested in the morning swimming class.",
+     "네. 아침 수영 강좌에 관심이 있어요."
+    ],
+    [
+     "W",
+     "It's $90 a month. We have classes on Mondays, Wednesdays, and Fridays.",
+     "한 달에 90달러예요. 월, 수, 금요일에 수업이 있어요."
+    ],
+    [
+     "M",
+     "{Is there any discount} if I sign up for more than one month?",
+     "한 달 넘게 등록하면 할인이 있나요?"
+    ],
+    [
+     "W",
+     "Yes. If you sign up for two months, you can get 10% off.",
+     "네. 두 달을 등록하시면 10% 할인받으실 수 있어요."
+    ],
+    [
+     "M",
+     "Then I'll sign up for two months. {Do I need to} bring anything?",
+     "그럼 두 달 등록할게요. 가져와야 할 게 있나요?"
+    ],
+    [
+     "W",
+     "You need a swimsuit and a swimming cap.",
+     "수영복과 수영모가 필요해요."
+    ],
+    [
+     "M",
+     "Oh, I don't have a swimming cap.",
+     "아, 수영모가 없어요."
+    ],
+    [
+     "W",
+     "We sell them here. They're $8, but there's no discount on them.",
+     "여기서 팔아요. 8달러인데 할인은 안 돼요."
+    ],
+    [
+     "M",
+     "{That's fine}. I'll take one.",
+     "괜찮아요. 하나 살게요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 지불할 금액을 고르시오.",
+   "s": [
+    "M: Tony's Pizza. May I take your order?",
+    "W: Hi. I'd like to order two large cheese pizzas to go.",
+    "M: Okay. A large cheese pizza is $20. But we have a special offer today.",
+    "W: Oh, what is it?",
+    "M: If you buy one pizza, you can get the second one at half price.",
+    "W: That's great! I'd also like a salad.",
+    "M: The chicken salad is $9, and the green salad is $7.",
+    "W: I'll have the green salad.",
+    "M: Would you like something to drink?",
+    "W: No, thanks. That's all."
+   ],
+   "opts": [
+    "$37",
+    "$39",
+    "$47",
+    "$49",
+    "$57"
+   ],
+   "ans": 1,
+   "exp": [
+    "피자 첫 판 $20, 둘째 판은 반값 $10, 그린 샐러드 $7를 더해 $37이다.",
+    "치킨 샐러드를 고른 금액이다($30+$9).",
+    "피자 두 판을 모두 제값으로 계산한 금액이다.",
+    "둘째 판 할인을 빼고 치킨 샐러드를 고른 금액이다($40+$9).",
+    "피자를 세 판 산다고 계산한 금액이다($50+$7)."
+   ],
+   "ev": [
+    [
+     "①",
+     "the second one at half price"
+    ],
+    [
+     "①",
+     "I'll have the green salad"
+    ],
+    [
+     "②",
+     "The chicken salad is $9"
+    ],
+    [
+     "③",
+     "A large cheese pizza is $20"
+    ],
+    [
+     "⑤",
+     "two large cheese pizzas"
+    ]
+   ],
+   "kb": [
+    [
+     "주문받기",
+     "May I take your order?",
+     "주문하시겠어요?"
+    ],
+    [
+     "포장",
+     "to go",
+     "포장해 가는"
+    ],
+    [
+     "특별 행사",
+     "special offer",
+     "특별 할인 행사"
+    ],
+    [
+     "주문 마치기",
+     "That's all.",
+     "그게 다예요"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Tony's Pizza. {May I take your order}?",
+     "Tony's Pizza입니다. 주문하시겠어요?"
+    ],
+    [
+     "W",
+     "Hi. I'd like to order two large cheese pizzas {to go}.",
+     "안녕하세요. 라지 치즈 피자 두 판을 포장으로 주문하고 싶어요."
+    ],
+    [
+     "M",
+     "Okay. A large cheese pizza is $20. But we have a special offer today.",
+     "네. 라지 치즈 피자는 20달러예요. 그런데 오늘 특별 행사가 있어요."
+    ],
+    [
+     "W",
+     "Oh, what is it?",
+     "아, 뭔데요?"
+    ],
+    [
+     "M",
+     "If you buy one pizza, you can get {the second one at half price}.",
+     "한 판을 사시면 두 번째 판을 반값에 드려요."
+    ],
+    [
+     "W",
+     "That's great! {I'd also like} a salad.",
+     "잘됐네요! 샐러드도 하나 주세요."
+    ],
+    [
+     "M",
+     "The chicken salad is $9, and the green salad is $7.",
+     "치킨 샐러드는 9달러, 그린 샐러드는 7달러예요."
+    ],
+    [
+     "W",
+     "I'll have the green salad.",
+     "그린 샐러드로 할게요."
+    ],
+    [
+     "M",
+     "Would you like something to drink?",
+     "마실 것도 드릴까요?"
+    ],
+    [
+     "W",
+     "No, thanks. {That's all}.",
+     "아니요, 괜찮아요. 그게 다예요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 지불할 금액을 고르시오.",
+   "s": [
+    "W: Hi. Can I help you find something?",
+    "M: Yes. How much are these running shoes?",
+    "W: They were originally $80, but they're 25% off this week.",
+    "M: Great! I'll take these in size ten.",
+    "W: Okay. Do you need anything else? These sports socks are very comfortable.",
+    "M: How much are they?",
+    "W: They're $4 a pair.",
+    "M: I'll take three pairs. Oh, I have this $5 gift card. Can I use it today?",
+    "W: Of course. I'll take $5 off the total.",
+    "M: Thank you. Here's my credit card."
+   ],
+   "opts": [
+    "$55",
+    "$59",
+    "$60",
+    "$63",
+    "$67"
+   ],
+   "ans": 5,
+   "exp": [
+    "양말 값을 빼놓은 금액이다($60-$5).",
+    "양말을 한 켤레만 산다고 계산한 금액이다($60+$4-$5).",
+    "할인된 운동화 값만 계산한 금액이다.",
+    "양말을 두 켤레만 산다고 계산한 금액이다($60+$8-$5).",
+    "운동화 $80에서 25%($20)를 할인해 $60, 양말 $4×3=$12를 더하면 $72, 상품권 $5를 빼서 $67이다."
+   ],
+   "ev": [
+    [
+     "②",
+     "They're $4 a pair"
+    ],
+    [
+     "③",
+     "they're 25% off"
+    ],
+    [
+     "⑤",
+     "I'll take three pairs"
+    ],
+    [
+     "⑤",
+     "take $5 off the total"
+    ]
+   ],
+   "kb": [
+    [
+     "원래 가격",
+     "originally",
+     "원래"
+    ],
+    [
+     "한 켤레",
+     "$4 a pair",
+     "한 켤레에 4달러"
+    ],
+    [
+     "깎아 주다",
+     "take $5 off the total",
+     "총액에서 5달러를 빼 주다"
+    ],
+    [
+     "상품권",
+     "gift card",
+     "상품권"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hi. Can I help you find something?",
+     "안녕하세요. 찾으시는 거 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Yes. {How much are} these running shoes?",
+     "네. 이 운동화 얼마예요?"
+    ],
+    [
+     "W",
+     "They were {originally} $80, but they're 25% off this week.",
+     "원래 80달러였는데 이번 주에는 25% 할인해요."
+    ],
+    [
+     "M",
+     "Great! I'll take these in size ten.",
+     "잘됐네요! 사이즈 10으로 주세요."
+    ],
+    [
+     "W",
+     "Okay. Do you need anything else? These sports socks are very comfortable.",
+     "네. 더 필요한 거 있으세요? 이 스포츠 양말 정말 편해요."
+    ],
+    [
+     "M",
+     "How much are they?",
+     "얼마예요?"
+    ],
+    [
+     "W",
+     "They're $4 {a pair}.",
+     "한 켤레에 4달러예요."
+    ],
+    [
+     "M",
+     "I'll take three pairs. Oh, I have this $5 gift card. Can I use it today?",
+     "세 켤레 살게요. 아, 5달러짜리 상품권이 있는데 오늘 쓸 수 있나요?"
+    ],
+    [
+     "W",
+     "Of course. I'll {take $5 off} the total.",
+     "물론이죠. 총액에서 5달러를 빼 드릴게요."
+    ],
+    [
+     "M",
+     "Thank you. Here's my credit card.",
+     "감사합니다. 여기 신용카드요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 지불할 금액을 고르시오.",
+   "s": [
+    "M: Welcome to Ocean Aquarium. How many tickets do you need?",
+    "W: One adult and two students, please. How much are they?",
+    "M: Adult tickets are $20, and student tickets are $12.",
+    "W: Okay. Does that include the dolphin show?",
+    "M: No, it doesn't. You have to pay an extra $5 for each person.",
+    "W: I see. Is it worth seeing?",
+    "M: Yes, kids love it. The next show starts in thirty minutes.",
+    "W: Then my kids will watch the show. I'll wait for them at the café.",
+    "M: All right. So, that's three tickets and two dolphin shows.",
+    "W: That's right. Here you go."
+   ],
+   "opts": [
+    "$44",
+    "$49",
+    "$54",
+    "$59",
+    "$70"
+   ],
+   "ans": 3,
+   "exp": [
+    "돌고래 쇼 요금을 더하지 않은 금액이다.",
+    "돌고래 쇼를 한 명만 본다고 계산한 금액이다.",
+    "어른 $20와 학생 $12×2=$24를 더해 $44, 아이 두 명의 돌고래 쇼 $5×2=$10를 더해 $54이다.",
+    "세 명이 모두 돌고래 쇼를 본다고 계산한 금액이다.",
+    "세 명 모두 어른 표($60)로 계산한 금액이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "student tickets are $12"
+    ],
+    [
+     "③",
+     "an extra $5 for each person"
+    ],
+    [
+     "③",
+     "two dolphin shows"
+    ],
+    [
+     "④",
+     "I'll wait for them at the café"
+    ],
+    [
+     "⑤",
+     "One adult and two students"
+    ]
+   ],
+   "kb": [
+    [
+     "포함 여부 묻기",
+     "Does that include ~?",
+     "~도 포함된 건가요?"
+    ],
+    [
+     "추가 요금",
+     "pay an extra $5",
+     "5달러를 더 내다"
+    ],
+    [
+     "볼 가치",
+     "Is it worth seeing?",
+     "볼만한가요?"
+    ],
+    [
+     "건네주기",
+     "Here you go.",
+     "여기 있어요"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Welcome to Ocean Aquarium. How many tickets do you need?",
+     "Ocean 수족관에 오신 것을 환영합니다. 표 몇 장 필요하세요?"
+    ],
+    [
+     "W",
+     "One adult and two students, please. How much are they?",
+     "어른 한 명, 학생 두 명이요. 얼마예요?"
+    ],
+    [
+     "M",
+     "Adult tickets are $20, and student tickets are $12.",
+     "어른 표는 20달러, 학생 표는 12달러예요."
+    ],
+    [
+     "W",
+     "Okay. {Does that include} the dolphin show?",
+     "네. 돌고래 쇼도 포함된 건가요?"
+    ],
+    [
+     "M",
+     "No, it doesn't. You have to {pay an extra $5} for each person.",
+     "아니요. 한 사람당 5달러를 더 내셔야 해요."
+    ],
+    [
+     "W",
+     "I see. Is it worth seeing?",
+     "그렇군요. 볼만한가요?"
+    ],
+    [
+     "M",
+     "Yes, kids love it. The next show starts in thirty minutes.",
+     "네, 아이들이 정말 좋아해요. 다음 쇼는 30분 뒤에 시작해요."
+    ],
+    [
+     "W",
+     "Then my kids will watch the show. I'll wait for them at the café.",
+     "그럼 제 아이들만 쇼를 볼게요. 저는 카페에서 기다릴게요."
+    ],
+    [
+     "M",
+     "All right. So, {that's} three tickets {and} two dolphin shows.",
+     "알겠습니다. 그럼 입장권 세 장과 돌고래 쇼 두 명이네요."
+    ],
+    [
+     "W",
+     "{That's right}. Here you go.",
+     "맞아요. 여기 있어요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 남자가 지불할 금액을 고르시오.",
+   "s": [
+    "W: Hello, Star T-shirts. How can I help you?",
+    "M: Hi. I want to order T-shirts for our school soccer team.",
+    "W: Sure. How many do you need?",
+    "M: I need twenty. How much are they?",
+    "W: They're $10 each, but you can get 10% off if you order twenty or more.",
+    "M: That's good. Can you print our team name on the back?",
+    "W: Of course. It costs $1 more per shirt.",
+    "M: Okay. Please print it on all of them. Do you give a discount to new customers?",
+    "W: Yes, we do. If this is your first order, I'll take $15 off the total.",
+    "M: It is. When can I pick them up?",
+    "W: They'll be ready by next Tuesday."
+   ],
+   "opts": [
+    "$165",
+    "$185",
+    "$200",
+    "$205",
+    "$220"
+   ],
+   "ans": 2,
+   "exp": [
+    "인쇄비를 더하지 않은 금액이다($180-$15).",
+    "$10×20장=$200에서 10%를 할인해 $180, 인쇄비 $1×20=$20를 더하면 $200, 첫 주문 할인 $15를 빼서 $185이다.",
+    "첫 주문 할인 $15를 빼지 않은 금액이다.",
+    "10% 할인을 빼지 않은 금액이다($200+$20-$15).",
+    "두 가지 할인을 모두 빼지 않은 금액이다."
+   ],
+   "ev": [
+    [
+     "②",
+     "you can get 10% off"
+    ],
+    [
+     "②",
+     "print it on all of them"
+    ],
+    [
+     "②",
+     "$15 off the total"
+    ],
+    [
+     "③",
+     "They're $10 each"
+    ]
+   ],
+   "kb": [
+    [
+     "수량 조건",
+     "if you order twenty or more",
+     "스무 장 이상 주문하면"
+    ],
+    [
+     "추가 비용",
+     "It costs $1 more per shirt.",
+     "한 장에 1달러가 더 든다"
+    ],
+    [
+     "신규 고객",
+     "new customer",
+     "신규 고객"
+    ],
+    [
+     "찾아가다",
+     "pick ~ up",
+     "~을 찾아가다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello, Star T-shirts. How can I help you?",
+     "안녕하세요, Star T-shirts입니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Hi. I want to order T-shirts for our school soccer team.",
+     "안녕하세요. 저희 학교 축구부 티셔츠를 주문하고 싶어요."
+    ],
+    [
+     "W",
+     "Sure. How many do you need?",
+     "네. 몇 장 필요하세요?"
+    ],
+    [
+     "M",
+     "I need twenty. How much are they?",
+     "스무 장이요. 얼마예요?"
+    ],
+    [
+     "W",
+     "They're $10 each, but you can get 10% off {if you order twenty or more}.",
+     "한 장에 10달러인데 스무 장 이상 주문하시면 10% 할인돼요."
+    ],
+    [
+     "M",
+     "That's good. Can you print our team name on the back?",
+     "좋네요. 뒤에 저희 팀 이름을 인쇄해 주실 수 있나요?"
+    ],
+    [
+     "W",
+     "Of course. {It costs $1 more} per shirt.",
+     "물론이죠. 한 장에 1달러씩 추가돼요."
+    ],
+    [
+     "M",
+     "Okay. Please print it on all of them. {Do you give a discount to} new customers?",
+     "네. 전부 인쇄해 주세요. 그리고 신규 고객 할인도 있나요?"
+    ],
+    [
+     "W",
+     "Yes, we do. If this is your first order, I'll take $15 off the total.",
+     "네, 있어요. 첫 주문이시면 총액에서 15달러를 빼 드릴게요."
+    ],
+    [
+     "M",
+     "It is. When can I {pick them up}?",
+     "첫 주문이에요. 언제 찾으러 가면 되나요?"
+    ],
+    [
+     "W",
+     "They'll be ready by next Tuesday.",
+     "다음 주 화요일까지 준비될 거예요."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1248 @@
+{
+ "title": "유형 07 화자의 의견",
+ "type": "유형 07",
+ "typeName": "화자의 의견",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Look at these photos, Claire. I took over 500 on my trip.",
+    "W: Wow, that's a lot. Did you have time to enjoy the places?",
+    "M: To be honest, not really. I was busy taking pictures.",
+    "W: I think you should put your camera down and use your own eyes when you travel.",
+    "M: But I want to remember everything.",
+    "W: You remember more when you really look at things. I took only a few photos in Italy, but I still remember the smells and sounds.",
+    "M: Hmm, I can't remember much about my trip.",
+    "W: That's what I mean. A trip is something to experience, not just to record.",
+    "M: You have a point. I'll try that next time."
+   ],
+   "opts": [
+    "여행은 혼자 갈 때 더 많은 것을 배울 수 있다.",
+    "여행 전에 유명한 장소를 미리 조사해야 한다.",
+    "사진을 많이 찍어야 여행을 오래 기억할 수 있다.",
+    "여행지에서는 사진 찍기보다 직접 보고 느끼는 것이 중요하다.",
+    "여행 사진은 바로 정리해 두는 것이 좋다."
+   ],
+   "ans": 4,
+   "exp": [
+    "혼자 가는 여행에 대한 말은 없다.",
+    "장소를 조사하라는 말은 없다.",
+    "여자는 제대로 바라볼 때 더 많이 기억한다며 반대로 말한다.",
+    "여행할 때는 카메라를 내려놓고 직접 보라며, 여행은 기록만 하는 것이 아니라 경험하는 것이라고 한다.",
+    "사진 정리에 대한 말은 없다."
+   ],
+   "ev": [
+    [
+     "③",
+     "You remember more when you really look at things"
+    ],
+    [
+     "④",
+     "put your camera down and use your own eyes"
+    ],
+    [
+     "④",
+     "A trip is something to experience"
+    ]
+   ],
+   "kb": [
+    [
+     "의견 말하기",
+     "I think you should ~",
+     "~해야 한다고 생각해"
+    ],
+    [
+     "솔직히 말하기",
+     "to be honest",
+     "솔직히 말하면"
+    ],
+    [
+     "강조하기",
+     "That's what I mean.",
+     "내 말이 그거야"
+    ],
+    [
+     "인정하기",
+     "You have a point.",
+     "일리 있네"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Look at these photos, Claire. I took over 500 on my trip.",
+     "이 사진들 좀 봐, Claire. 여행에서 500장 넘게 찍었어."
+    ],
+    [
+     "W",
+     "Wow, that's a lot. Did you have time to enjoy the places?",
+     "와, 많다. 그 장소들을 즐길 시간은 있었어?"
+    ],
+    [
+     "M",
+     "To be honest, not really. I was busy taking pictures.",
+     "솔직히 별로. 사진 찍느라 바빴어."
+    ],
+    [
+     "W",
+     "{I think you should} put your camera down and use your own eyes when you travel.",
+     "여행할 때는 카메라를 내려놓고 네 눈으로 직접 봐야 한다고 생각해."
+    ],
+    [
+     "M",
+     "But I want to remember everything.",
+     "하지만 다 기억하고 싶은걸."
+    ],
+    [
+     "W",
+     "You remember more {when you really look at} things. I took only a few photos in Italy, but I still remember the smells and sounds.",
+     "제대로 바라볼 때 더 많이 기억하게 돼. 난 이탈리아에서 사진을 몇 장만 찍었지만 아직도 냄새와 소리가 기억나."
+    ],
+    [
+     "M",
+     "Hmm, I can't remember much about my trip.",
+     "음, 난 여행에 대해 기억나는 게 별로 없어."
+    ],
+    [
+     "W",
+     "{That's what I mean}. A trip is something to experience, not just to record.",
+     "내 말이 그거야. 여행은 기록만 하는 게 아니라 경험하는 거잖아."
+    ],
+    [
+     "M",
+     "{You have a point}. I'll try that next time.",
+     "일리 있네. 다음엔 그렇게 해 볼게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 남자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Sam, I failed to wake up early again. I wanted to exercise before school.",
+    "M: How early did you try to get up?",
+    "W: At five. I usually get up at seven thirty.",
+    "M: That's a big change. In my opinion, new habits should start small.",
+    "W: But I want to see results quickly.",
+    "M: I understand, but if you try to change too much at once, you'll give up soon.",
+    "W: Then what should I do?",
+    "M: Get up just ten minutes earlier this week. Then try ten more minutes next week.",
+    "W: Ten minutes sounds easy.",
+    "M: That's the point. Small steps last longer.",
+    "W: Okay, I'll give it a try."
+   ],
+   "opts": [
+    "충분히 자야 학교생활을 잘할 수 있다.",
+    "새로운 습관은 작은 변화부터 시작해야 한다.",
+    "목표를 크게 세워야 더 많이 이룰 수 있다.",
+    "매일 같은 시간에 일어나는 것이 중요하다.",
+    "아침 운동은 하루를 활기차게 만든다."
+   ],
+   "ans": 2,
+   "exp": [
+    "잠의 양에 대한 말은 없다.",
+    "새로운 습관은 작게 시작해야 하고, 작은 걸음이 더 오래간다고 한다.",
+    "한꺼번에 많이 바꾸려 하면 금방 포기한다며 반대로 말한다.",
+    "일어나는 시간을 매주 조금씩 앞당기라고 한다.",
+    "운동은 여자가 하고 싶어 한 일일 뿐, 효과에 대한 말은 없다."
+   ],
+   "ev": [
+    [
+     "②",
+     "new habits should start small"
+    ],
+    [
+     "②",
+     "Small steps last longer"
+    ],
+    [
+     "③",
+     "you'll give up soon"
+    ],
+    [
+     "④",
+     "Get up just ten minutes earlier"
+    ],
+    [
+     "⑤",
+     "exercise before school"
+    ]
+   ],
+   "kb": [
+    [
+     "의견 말하기",
+     "in my opinion",
+     "내 생각에는"
+    ],
+    [
+     "한꺼번에",
+     "at once",
+     "한꺼번에"
+    ],
+    [
+     "핵심 짚기",
+     "That's the point.",
+     "바로 그거야"
+    ],
+    [
+     "시도하기",
+     "give it a try",
+     "한번 해 보다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Sam, I failed to wake up early again. I wanted to exercise before school.",
+     "Sam, 또 일찍 일어나는 데 실패했어. 학교 가기 전에 운동하고 싶었는데."
+    ],
+    [
+     "M",
+     "How early did you try to get up?",
+     "몇 시에 일어나려고 했는데?"
+    ],
+    [
+     "W",
+     "At five. I usually get up at seven thirty.",
+     "다섯 시. 보통은 일곱 시 반에 일어나."
+    ],
+    [
+     "M",
+     "That's a big change. {In my opinion}, new habits should start small.",
+     "변화가 너무 크다. 내 생각엔 새로운 습관은 작게 시작해야 해."
+    ],
+    [
+     "W",
+     "But I want to see results quickly.",
+     "하지만 빨리 결과를 보고 싶은걸."
+    ],
+    [
+     "M",
+     "I understand, but {if you try to change too much} at once, you'll give up soon.",
+     "이해해. 하지만 한꺼번에 너무 많이 바꾸려고 하면 금방 포기하게 돼."
+    ],
+    [
+     "W",
+     "Then what should I do?",
+     "그럼 어떻게 해야 해?"
+    ],
+    [
+     "M",
+     "Get up just ten minutes earlier this week. Then try ten more minutes next week.",
+     "이번 주에는 딱 10분만 일찍 일어나. 그리고 다음 주에 10분 더 일찍 일어나 봐."
+    ],
+    [
+     "W",
+     "Ten minutes sounds easy.",
+     "10분은 쉬워 보이네."
+    ],
+    [
+     "M",
+     "{That's the point}. Small steps last longer.",
+     "바로 그거야. 작은 걸음이 더 오래가."
+    ],
+    [
+     "W",
+     "Okay, I'll {give it a try}.",
+     "좋아, 한번 해 볼게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Honey, what are you doing with Jimin's homework?",
+    "M: I'm correcting his math answers before he goes to school.",
+    "W: I don't think that's a good idea. He should find his own mistakes.",
+    "M: But he got three questions wrong.",
+    "W: That's okay. Children learn a lot when they solve problems by themselves.",
+    "M: What if he can't find them?",
+    "W: Then we can give him a small hint, not the answer.",
+    "M: I just want to help him get a good grade.",
+    "W: I know, but if we always fix things for him, he won't learn how to do it.",
+    "M: You're right. I'll tell him to check them again."
+   ],
+   "opts": [
+    "아이가 스스로 문제를 해결하게 해야 한다.",
+    "수학은 많은 문제를 풀수록 실력이 는다.",
+    "학교 숙제의 양을 줄일 필요가 있다.",
+    "아이의 성적에 대해 자주 칭찬해야 한다.",
+    "부모가 매일 아이의 숙제를 검사해야 한다."
+   ],
+   "ans": 1,
+   "exp": [
+    "아이들은 스스로 문제를 해결할 때 많이 배운다며, 자기 실수는 스스로 찾아야 한다고 한다.",
+    "문제를 많이 풀라는 말은 없다.",
+    "숙제의 양에 대한 말은 없다.",
+    "칭찬에 대한 말은 없다.",
+    "남자가 답을 고쳐 주는 것을 여자는 반대한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "He should find his own mistakes"
+    ],
+    [
+     "①",
+     "solve problems by themselves"
+    ],
+    [
+     "⑤",
+     "I don't think that's a good idea"
+    ]
+   ],
+   "kb": [
+    [
+     "반대 의견 말하기",
+     "I don't think that's a good idea.",
+     "그건 좋은 생각이 아닌 것 같아"
+    ],
+    [
+     "스스로",
+     "by oneself",
+     "스스로, 혼자 힘으로"
+    ],
+    [
+     "가정하기",
+     "What if he can't ~?",
+     "~을 못 하면 어떡해?"
+    ],
+    [
+     "충고하기",
+     "He should ~",
+     "~해야 해"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Honey, what are you doing with Jimin's homework?",
+     "여보, 지민이 숙제로 뭐 하고 있어요?"
+    ],
+    [
+     "M",
+     "I'm {correcting} his math answers before he goes to school.",
+     "학교 가기 전에 수학 답을 고쳐 주고 있어요."
+    ],
+    [
+     "W",
+     "{I don't think that's a good idea}. He should find his own mistakes.",
+     "그건 좋은 생각이 아닌 것 같아요. 자기 실수는 스스로 찾아야죠."
+    ],
+    [
+     "M",
+     "But he got three questions wrong.",
+     "하지만 세 문제나 틀렸는걸요."
+    ],
+    [
+     "W",
+     "That's okay. Children learn a lot when they {solve problems by themselves}.",
+     "괜찮아요. 아이들은 스스로 문제를 해결할 때 많이 배워요."
+    ],
+    [
+     "M",
+     "What if he can't find them?",
+     "못 찾으면 어떡해요?"
+    ],
+    [
+     "W",
+     "Then we can give him a small hint, not the answer.",
+     "그럼 답이 아니라 작은 힌트를 주면 돼요."
+    ],
+    [
+     "M",
+     "I just want to help him get a good grade.",
+     "난 그저 좋은 성적을 받게 돕고 싶어서요."
+    ],
+    [
+     "W",
+     "I know, but {if we always fix things for him}, he won't learn how to do it.",
+     "알아요. 하지만 우리가 늘 고쳐 주면 하는 법을 배우지 못할 거예요."
+    ],
+    [
+     "M",
+     "You're right. I'll tell him to check them again.",
+     "당신 말이 맞아요. 다시 확인해 보라고 말할게요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Yuri, are you buying another pair of jeans?",
+    "W: Yes. They're only $10! It's a great deal.",
+    "M: You bought cheap jeans last month, too. What happened to them?",
+    "W: The color changed after I washed them twice.",
+    "M: See? I believe it's better to buy one good thing and use it for a long time.",
+    "W: But good jeans are expensive.",
+    "M: They are, but mine cost $50, and I've worn them for five years.",
+    "W: Five years? That's only $10 a year!",
+    "M: Right. In the end, you save money. It's also better for the environment.",
+    "W: I never thought about it that way. I'll put these back."
+   ],
+   "opts": [
+    "할인할 때 필요한 물건을 미리 사 두어야 한다.",
+    "옷은 직접 입어 보고 사는 것이 좋다.",
+    "품질 좋은 물건을 사서 오래 쓰는 것이 낫다.",
+    "입지 않는 옷은 필요한 사람에게 주어야 한다.",
+    "청바지는 자주 빨지 않는 것이 좋다."
+   ],
+   "ans": 3,
+   "exp": [
+    "싸다고 또 사는 여자에게 남자는 반대한다.",
+    "입어 보라는 말은 없다.",
+    "좋은 것을 하나 사서 오래 쓰는 것이 더 낫고, 결국 돈을 아낀다고 한다.",
+    "옷을 나누라는 말은 없다.",
+    "색이 변했다는 것은 싼 청바지의 예일 뿐이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "You bought cheap jeans last month, too"
+    ],
+    [
+     "③",
+     "buy one good thing and use it for a long time"
+    ],
+    [
+     "⑤",
+     "The color changed after I washed them twice"
+    ]
+   ],
+   "kb": [
+    [
+     "의견 말하기",
+     "I believe it's better to ~",
+     "~하는 게 더 낫다고 믿어"
+    ],
+    [
+     "싼 가격",
+     "It's a great deal.",
+     "정말 싸다, 좋은 거래야"
+    ],
+    [
+     "결론 말하기",
+     "in the end",
+     "결국"
+    ],
+    [
+     "생각 바꾸기",
+     "I never thought about it that way.",
+     "그렇게 생각해 본 적은 없어"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Yuri, are you buying another pair of jeans?",
+     "유리야, 청바지를 또 사는 거야?"
+    ],
+    [
+     "W",
+     "Yes. They're only $10! It's a great deal.",
+     "응. 10달러밖에 안 해! 정말 싸잖아."
+    ],
+    [
+     "M",
+     "You bought cheap jeans last month, too. What happened to them?",
+     "지난달에도 싼 청바지 샀잖아. 그건 어떻게 됐어?"
+    ],
+    [
+     "W",
+     "The color changed after I washed them twice.",
+     "두 번 빨았더니 색이 변했어."
+    ],
+    [
+     "M",
+     "See? {I believe it's better to} buy one good thing and use it for a long time.",
+     "봤지? 난 좋은 걸 하나 사서 오래 쓰는 게 더 낫다고 믿어."
+    ],
+    [
+     "W",
+     "But good jeans are expensive.",
+     "하지만 좋은 청바지는 비싸잖아."
+    ],
+    [
+     "M",
+     "They are, but mine cost $50, and I've worn them for five years.",
+     "그렇지. 그런데 내 건 50달러였는데 5년째 입고 있어."
+    ],
+    [
+     "W",
+     "Five years? {That's only} $10 a year!",
+     "5년? 1년에 10달러밖에 안 되네!"
+    ],
+    [
+     "M",
+     "Right. {In the end}, you save money. It's also better for the environment.",
+     "맞아. 결국 돈을 아끼는 거야. 환경에도 더 좋고."
+    ],
+    [
+     "W",
+     "I never thought about it that way. I'll put these back.",
+     "그렇게 생각해 본 적은 없어. 이건 도로 갖다 놓을게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Chris, why didn't you say hello to Mr. Lee in the elevator?",
+    "M: Mr. Lee? Who's that, Mom?",
+    "W: He's our new neighbor. He moved in downstairs last week.",
+    "M: Oh, I didn't know him, so I just looked at my phone.",
+    "W: It's important to greet our neighbors, even if we don't know them well.",
+    "M: But it feels awkward.",
+    "W: It does at first. But a simple \"hello\" can make people feel closer.",
+    "M: Do you really think so?",
+    "W: Yes. When I was sick last year, a neighbor brought me soup. We became friends just by saying hello.",
+    "M: I see. I'll say hello to him next time."
+   ],
+   "opts": [
+    "층간 소음을 줄이기 위해 노력해야 한다.",
+    "이사 온 이웃에게 선물을 하는 것이 예의이다.",
+    "엘리베이터에서는 휴대폰을 보지 말아야 한다.",
+    "이웃끼리 서로 인사하는 것이 중요하다.",
+    "아픈 이웃을 돌보는 제도가 필요하다."
+   ],
+   "ans": 4,
+   "exp": [
+    "소음에 대한 말은 없다.",
+    "선물에 대한 말은 없다.",
+    "휴대폰은 남자가 인사하지 않은 이유로 나올 뿐이다.",
+    "잘 모르더라도 이웃에게 인사하는 것이 중요하고, 인사가 사람들을 가깝게 한다고 한다.",
+    "이웃이 수프를 가져다준 것은 인사로 친해진 예이다."
+   ],
+   "ev": [
+    [
+     "③",
+     "I just looked at my phone"
+    ],
+    [
+     "④",
+     "It's important to greet our neighbors"
+    ],
+    [
+     "④",
+     "make people feel closer"
+    ],
+    [
+     "⑤",
+     "a neighbor brought me soup"
+    ]
+   ],
+   "kb": [
+    [
+     "중요성 말하기",
+     "It's important to ~",
+     "~하는 것은 중요하다"
+    ],
+    [
+     "양보하기",
+     "even if ~",
+     "~하더라도"
+    ],
+    [
+     "어색함",
+     "It feels awkward.",
+     "어색해요"
+    ],
+    [
+     "확인하기",
+     "Do you really think so?",
+     "정말 그렇게 생각해?"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Chris, why didn't you say hello to Mr. Lee in the elevator?",
+     "Chris, 엘리베이터에서 왜 이 선생님께 인사 안 했니?"
+    ],
+    [
+     "M",
+     "Mr. Lee? Who's that, Mom?",
+     "이 선생님이요? 그게 누구예요, 엄마?"
+    ],
+    [
+     "W",
+     "He's our new neighbor. He moved in downstairs last week.",
+     "새 이웃이셔. 지난주에 아래층으로 이사 오셨어."
+    ],
+    [
+     "M",
+     "Oh, I didn't know him, so I just looked at my phone.",
+     "아, 모르는 분이라 그냥 휴대폰을 봤어요."
+    ],
+    [
+     "W",
+     "{It's important to} greet our neighbors, even if we don't know them well.",
+     "잘 모르더라도 이웃에게 인사하는 건 중요해."
+    ],
+    [
+     "M",
+     "But it feels {awkward}.",
+     "하지만 어색해요."
+    ],
+    [
+     "W",
+     "It does at first. But a simple \"hello\" can {make people feel closer}.",
+     "처음엔 그렇지. 하지만 간단한 인사 한마디가 사람들을 더 가깝게 느끼게 해."
+    ],
+    [
+     "M",
+     "Do you really think so?",
+     "정말 그렇게 생각하세요?"
+    ],
+    [
+     "W",
+     "Yes. When I was sick last year, a neighbor brought me soup. We became friends just by saying hello.",
+     "응. 작년에 아팠을 때 이웃이 수프를 가져다주셨어. 인사만 하다가 친해진 사이야."
+    ],
+    [
+     "M",
+     "I see. I'll say hello to him next time.",
+     "알겠어요. 다음엔 인사할게요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Dad, I can't decide what to do for the talent show.",
+    "M: What are you thinking about?",
+    "W: My friends want me to sing, but I love doing magic tricks.",
+    "M: Then why don't you do magic?",
+    "W: I'm worried that people will think it's boring.",
+    "M: If you ask me, you should choose what you enjoy, not what others want.",
+    "W: Even if my friends are disappointed?",
+    "M: They'll understand. When you do what you love, people can see it on your face.",
+    "W: That's true. I always smile when I practice magic.",
+    "M: See? Follow your heart."
+   ],
+   "opts": [
+    "무대에서는 웃는 표정을 짓는 것이 중요하다.",
+    "남이 원하는 것보다 자신이 즐기는 것을 선택해야 한다.",
+    "발표 전에는 가족 앞에서 연습해 보는 것이 좋다.",
+    "여러 가지 재능을 골고루 키워야 한다.",
+    "어려운 결정은 친구들과 의논해야 한다."
+   ],
+   "ans": 2,
+   "exp": [
+    "웃는 것은 좋아하는 일을 할 때 저절로 드러나는 모습이다.",
+    "다른 사람이 원하는 것이 아니라 자신이 즐기는 것을 고르라고 한다.",
+    "가족 앞에서 연습하라는 말은 없다.",
+    "여러 재능을 키우라는 말은 없다.",
+    "친구들의 바람보다 자신의 마음을 따르라고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I always smile when I practice magic"
+    ],
+    [
+     "②",
+     "you should choose what you enjoy"
+    ],
+    [
+     "②",
+     "Follow your heart"
+    ],
+    [
+     "⑤",
+     "They'll understand"
+    ]
+   ],
+   "kb": [
+    [
+     "의견 말하기",
+     "If you ask me, ~",
+     "내 생각을 말하자면"
+    ],
+    [
+     "걱정 말하기",
+     "I'm worried that ~",
+     "~할까 봐 걱정돼"
+    ],
+    [
+     "제안하기",
+     "Why don't you ~?",
+     "~하는 게 어때?"
+    ],
+    [
+     "격려하기",
+     "Follow your heart.",
+     "네 마음을 따르렴"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Dad, I can't decide what to do for the talent show.",
+     "아빠, 장기 자랑에서 뭘 할지 못 정하겠어요."
+    ],
+    [
+     "M",
+     "What are you thinking about?",
+     "뭘 생각하고 있니?"
+    ],
+    [
+     "W",
+     "My friends want me to sing, but I love doing magic tricks.",
+     "친구들은 제가 노래하길 바라는데, 전 마술하는 걸 정말 좋아해요."
+    ],
+    [
+     "M",
+     "Then why don't you do magic?",
+     "그럼 마술을 하지 그러니?"
+    ],
+    [
+     "W",
+     "I'm worried that people will think it's boring.",
+     "사람들이 지루해할까 봐 걱정돼요."
+    ],
+    [
+     "M",
+     "{If you ask me}, you should choose what you enjoy, not what others want.",
+     "내 생각을 말하자면, 다른 사람이 원하는 것 말고 네가 즐기는 걸 골라야 해."
+    ],
+    [
+     "W",
+     "Even if my friends {are disappointed}?",
+     "친구들이 실망하더라도요?"
+    ],
+    [
+     "M",
+     "{They'll understand}. When you do what you love, people can see it on your face.",
+     "이해해 줄 거야. 네가 좋아하는 걸 하면 사람들이 네 얼굴에서 그걸 알아볼 수 있어."
+    ],
+    [
+     "W",
+     "That's true. I always smile when I practice magic.",
+     "맞아요. 마술을 연습할 때 전 항상 웃어요."
+    ],
+    [
+     "M",
+     "See? {Follow your heart}.",
+     "봐. 네 마음을 따르렴."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 여자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Olivia, our group project isn't going well.",
+    "W: What's the problem?",
+    "M: Everyone is talking, but we don't know who should do what. We've met three times already.",
+    "W: Did you divide the work at the first meeting?",
+    "M: No. We just agreed to work hard together.",
+    "W: That's why. I'm sure that a group works better when each member has a clear role.",
+    "M: But some people might not like their roles.",
+    "W: You can talk it over and choose together. In my group, one person did the research and another made the slides.",
+    "M: And it worked well?",
+    "W: Yes. We finished in a week because everyone knew what to do.",
+    "M: Okay. I'll bring that up tomorrow."
+   ],
+   "opts": [
+    "조장은 선생님이 정해 주는 것이 공평하다.",
+    "친한 친구끼리 조를 만드는 것이 좋다.",
+    "발표 자료는 한눈에 보이게 만들어야 한다.",
+    "조별 과제는 자주 만날수록 결과가 좋아진다.",
+    "조별 활동에서는 각자의 역할을 분명히 정해야 한다."
+   ],
+   "ans": 5,
+   "exp": [
+    "조장을 정하는 말은 없다.",
+    "조를 짜는 방법에 대한 말은 없다.",
+    "슬라이드는 역할을 나눈 예로 나올 뿐이다.",
+    "벌써 세 번이나 만났지만 잘되지 않고 있다.",
+    "구성원마다 역할이 분명할 때 조가 더 잘 돌아간다고 한다."
+   ],
+   "ev": [
+    [
+     "③",
+     "another made the slides"
+    ],
+    [
+     "④",
+     "We've met three times already"
+    ],
+    [
+     "⑤",
+     "each member has a clear role"
+    ],
+    [
+     "⑤",
+     "everyone knew what to do"
+    ]
+   ],
+   "kb": [
+    [
+     "확신하는 의견",
+     "I'm sure that ~",
+     "~라고 확신해"
+    ],
+    [
+     "나누다",
+     "divide the work",
+     "일을 나누다"
+    ],
+    [
+     "의논하다",
+     "talk it over",
+     "그것을 의논하다"
+    ],
+    [
+     "이유 짚기",
+     "That's why.",
+     "그래서 그래"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Olivia, our group project isn't going well.",
+     "Olivia, 우리 조별 과제가 잘 안되고 있어."
+    ],
+    [
+     "W",
+     "What's the problem?",
+     "뭐가 문제야?"
+    ],
+    [
+     "M",
+     "Everyone is talking, but we don't know who should do what. We've met three times already.",
+     "다들 말은 하는데 누가 뭘 해야 하는지 모르겠어. 벌써 세 번이나 만났는데."
+    ],
+    [
+     "W",
+     "Did you {divide the work} at the first meeting?",
+     "첫 모임에서 일을 나눴어?"
+    ],
+    [
+     "M",
+     "No. We just agreed to work hard together.",
+     "아니. 그냥 같이 열심히 하자고만 했어."
+    ],
+    [
+     "W",
+     "That's why. {I'm sure that} a group works better when each member has a clear role.",
+     "그래서 그래. 난 각자 맡은 역할이 분명할 때 조가 더 잘 돌아간다고 확신해."
+    ],
+    [
+     "M",
+     "But some people might not like their roles.",
+     "하지만 자기 역할이 마음에 안 드는 사람도 있을 수 있잖아."
+    ],
+    [
+     "W",
+     "You can {talk it over} and choose together. In my group, one person did the research and another made the slides.",
+     "의논해서 같이 고르면 돼. 우리 조는 한 사람은 자료 조사를 하고 다른 사람은 슬라이드를 만들었어."
+    ],
+    [
+     "M",
+     "And it worked well?",
+     "그래서 잘됐어?"
+    ],
+    [
+     "W",
+     "Yes. We finished in a week because everyone {knew what to do}.",
+     "응. 다들 뭘 할지 알아서 일주일 만에 끝냈어."
+    ],
+    [
+     "M",
+     "Okay. I'll bring that up tomorrow.",
+     "알았어. 내일 그 얘기를 꺼내 볼게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Good morning, Nina. Are you having only coffee again?",
+    "W: Yes. I don't have time for breakfast. I'm always busy in the morning.",
+    "M: I used to skip it, too. But I had trouble focusing at work.",
+    "W: Really? I feel sleepy in the morning, too.",
+    "M: You need to eat something in the morning. Your brain needs energy to work.",
+    "W: But cooking takes too much time.",
+    "M: It doesn't have to be a big meal. A banana or some yogurt is enough.",
+    "W: I could do that. Do you feel any difference?",
+    "M: Absolutely. I can concentrate much better now.",
+    "W: Then I'll buy some bananas today."
+   ],
+   "opts": [
+    "집중력을 위해 아침을 먹어야 한다.",
+    "직접 요리한 음식을 먹는 것이 좋다.",
+    "일찍 자야 아침에 피곤하지 않다.",
+    "과일은 식사하기 전에 먹는 것이 좋다.",
+    "커피를 많이 마시면 건강에 해롭다."
+   ],
+   "ans": 1,
+   "exp": [
+    "뇌가 일하려면 에너지가 필요하니 아침에 뭔가 먹어야 하고, 먹으니 집중이 훨씬 잘된다고 한다.",
+    "요리하지 않아도 되는 간단한 음식이면 충분하다고 한다.",
+    "일찍 자라는 말은 없다.",
+    "바나나는 간단한 아침의 예일 뿐이다.",
+    "커피가 해롭다는 말은 없다."
+   ],
+   "ev": [
+    [
+     "①",
+     "eat something in the morning"
+    ],
+    [
+     "①",
+     "I can concentrate much better"
+    ],
+    [
+     "②",
+     "It doesn't have to be a big meal"
+    ],
+    [
+     "④",
+     "A banana or some yogurt is enough"
+    ],
+    [
+     "⑤",
+     "having only coffee again"
+    ]
+   ],
+   "kb": [
+    [
+     "충고하기",
+     "You need to ~",
+     "~해야 해"
+    ],
+    [
+     "과거 습관",
+     "used to ~",
+     "(예전에) ~하곤 했다"
+    ],
+    [
+     "어려움",
+     "have trouble ~ing",
+     "~하는 데 어려움을 겪다"
+    ],
+    [
+     "강한 긍정",
+     "Absolutely.",
+     "물론이죠"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Good morning, Nina. Are you having only coffee again?",
+     "안녕하세요, Nina. 또 커피만 마셔요?"
+    ],
+    [
+     "W",
+     "Yes. I don't have time for breakfast. I'm always busy in the morning.",
+     "네. 아침 먹을 시간이 없어요. 아침엔 항상 바빠요."
+    ],
+    [
+     "M",
+     "I used to skip it, too. But I had trouble focusing at work.",
+     "저도 예전엔 걸렀어요. 그런데 일할 때 집중이 잘 안되더라고요."
+    ],
+    [
+     "W",
+     "Really? I feel sleepy in the morning, too.",
+     "정말요? 저도 오전에 졸려요."
+    ],
+    [
+     "M",
+     "{You need to} eat something in the morning. Your brain needs energy to work.",
+     "아침에 뭔가 먹어야 해요. 뇌가 일하려면 에너지가 필요하거든요."
+    ],
+    [
+     "W",
+     "But cooking takes too much time.",
+     "하지만 요리하는 데 시간이 너무 많이 걸려요."
+    ],
+    [
+     "M",
+     "{It doesn't have to be} a big meal. A banana or some yogurt is enough.",
+     "거창한 식사일 필요는 없어요. 바나나나 요구르트면 충분해요."
+    ],
+    [
+     "W",
+     "I could do that. Do you feel any difference?",
+     "그건 할 수 있겠네요. 차이가 느껴져요?"
+    ],
+    [
+     "M",
+     "{Absolutely}. I can {concentrate} much better now.",
+     "물론이죠. 이제 집중이 훨씬 잘돼요."
+    ],
+    [
+     "W",
+     "Then I'll buy some bananas today.",
+     "그럼 오늘 바나나를 좀 사야겠어요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Mom, can I quit the piano? I'm not good at it.",
+    "W: You started only two months ago, honey.",
+    "M: But Jina plays much better than me, and she started at the same time.",
+    "W: There's no need to compare yourself with Jina.",
+    "M: Why not?",
+    "W: Everyone learns at a different speed. You should compare yourself with who you were yesterday.",
+    "M: What do you mean?",
+    "W: You couldn't read music two months ago, but now you can play three songs.",
+    "M: Oh, that's true. I didn't notice that.",
+    "W: You're getting better every day. That's what matters.",
+    "M: Okay. I'll keep practicing."
+   ],
+   "opts": [
+    "소질이 없는 일은 빨리 그만두는 것이 낫다.",
+    "연습 시간을 정해 두고 지켜야 한다.",
+    "악기는 어릴 때 배울수록 좋다.",
+    "친구와 함께 배우면 실력이 빨리 는다.",
+    "남이 아니라 과거의 자신과 비교해야 한다."
+   ],
+   "ans": 5,
+   "exp": [
+    "그만두고 싶다는 아들에게 계속하도록 격려한다.",
+    "연습 시간에 대한 말은 없다.",
+    "배우는 나이에 대한 말은 없다.",
+    "친구는 비교의 대상으로 나올 뿐이다.",
+    "사람마다 배우는 속도가 다르니 어제의 자신과 비교하라고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "You're getting better every day"
+    ],
+    [
+     "④",
+     "There's no need to compare yourself with Jina"
+    ],
+    [
+     "⑤",
+     "compare yourself with who you were yesterday"
+    ]
+   ],
+   "kb": [
+    [
+     "필요 없음",
+     "There's no need to ~",
+     "~할 필요는 없어"
+    ],
+    [
+     "비교하다",
+     "compare A with B",
+     "A를 B와 비교하다"
+    ],
+    [
+     "나아지다",
+     "get better",
+     "나아지다"
+    ],
+    [
+     "중요한 것",
+     "That's what matters.",
+     "중요한 건 그거야"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Mom, can I quit the piano? I'm not good at it.",
+     "엄마, 피아노 그만둬도 돼요? 전 잘 못해요."
+    ],
+    [
+     "W",
+     "You started only two months ago, honey.",
+     "시작한 지 두 달밖에 안 됐잖니, 얘야."
+    ],
+    [
+     "M",
+     "But Jina plays much better than me, and she started at the same time.",
+     "하지만 지나는 저보다 훨씬 잘 치는데, 같은 때 시작했단 말이에요."
+    ],
+    [
+     "W",
+     "{There's no need to} compare yourself with Jina.",
+     "지나랑 너를 비교할 필요는 없어."
+    ],
+    [
+     "M",
+     "Why not?",
+     "왜요?"
+    ],
+    [
+     "W",
+     "Everyone learns {at a different speed}. You should compare yourself with who you were yesterday.",
+     "사람마다 배우는 속도가 달라. 어제의 너와 비교해야지."
+    ],
+    [
+     "M",
+     "What do you mean?",
+     "무슨 뜻이에요?"
+    ],
+    [
+     "W",
+     "You couldn't read music two months ago, but {now you can play} three songs.",
+     "두 달 전엔 악보도 못 읽었는데 지금은 세 곡이나 칠 수 있잖아."
+    ],
+    [
+     "M",
+     "Oh, that's true. I didn't notice that.",
+     "아, 맞아요. 그건 몰랐어요."
+    ],
+    [
+     "W",
+     "You're {getting better} every day. That's what matters.",
+     "너는 매일 나아지고 있어. 중요한 건 그거야."
+    ],
+    [
+     "M",
+     "Okay. I'll keep practicing.",
+     "알겠어요. 계속 연습할게요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자의 의견으로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Mr. Han, thanks for taking the time to see me.",
+    "M: No problem, Minji. What's on your mind?",
+    "W: I take notes in every class, but I still get low scores.",
+    "M: Can I see your notebook? Hmm, you wrote down everything I said.",
+    "W: Yes. I didn't want to miss anything.",
+    "M: I'd say good notes should have only the key points in your own words.",
+    "W: But what if I leave out something important?",
+    "M: The more you write, the less you listen. When you pick out the main ideas, you have to think.",
+    "W: So choosing is part of studying.",
+    "M: Exactly. Try it in my class tomorrow."
+   ],
+   "opts": [
+    "수업 내용을 빠짐없이 받아 적어야 한다.",
+    "복습은 수업이 끝난 직후에 해야 한다.",
+    "필기할 때는 핵심만 자기 말로 적어야 한다.",
+    "모르는 것은 바로 선생님께 질문해야 한다.",
+    "친구와 공책을 바꿔 보는 것이 도움이 된다."
+   ],
+   "ans": 3,
+   "exp": [
+    "많이 적을수록 덜 듣게 된다며 반대로 말한다.",
+    "복습에 대한 말은 없다.",
+    "좋은 필기는 요점만 자기 말로 적은 것이라고 한다.",
+    "질문하라는 말은 없다.",
+    "공책은 선생님이 확인하려고 본 것이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "The more you write, the less you listen"
+    ],
+    [
+     "③",
+     "only the key points in your own words"
+    ],
+    [
+     "⑤",
+     "Can I see your notebook?"
+    ]
+   ],
+   "kb": [
+    [
+     "부드럽게 의견 말하기",
+     "I'd say ~",
+     "~라고 생각해, ~인 것 같아"
+    ],
+    [
+     "고민 묻기",
+     "What's on your mind?",
+     "무슨 고민이 있니?"
+    ],
+    [
+     "빠뜨리다",
+     "leave out",
+     "빠뜨리다"
+    ],
+    [
+     "동의·강조하기",
+     "Exactly.",
+     "바로 그거야"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Mr. Han, thanks for {taking the time} to see me.",
+     "한 선생님, 시간 내서 만나 주셔서 감사해요."
+    ],
+    [
+     "M",
+     "No problem, Minji. What's on your mind?",
+     "괜찮아, 민지야. 무슨 고민이 있니?"
+    ],
+    [
+     "W",
+     "I take notes in every class, but I still get low scores.",
+     "수업마다 필기를 하는데도 점수가 낮아요."
+    ],
+    [
+     "M",
+     "Can I see your notebook? Hmm, you wrote down everything I said.",
+     "공책 좀 볼까? 음, 내가 한 말을 전부 적었구나."
+    ],
+    [
+     "W",
+     "Yes. I didn't want to miss anything.",
+     "네. 아무것도 놓치고 싶지 않았거든요."
+    ],
+    [
+     "M",
+     "{I'd say} good notes should have only the key points {in your own words}.",
+     "좋은 필기는 요점만 자기 말로 적은 거라고 생각해."
+    ],
+    [
+     "W",
+     "But what if I leave out something important?",
+     "하지만 중요한 걸 빠뜨리면요?"
+    ],
+    [
+     "M",
+     "{The more you write, the less you listen}. When you pick out the main ideas, you have to think.",
+     "많이 적을수록 덜 듣게 돼. 핵심을 골라낼 때는 생각을 해야 하지."
+    ],
+    [
+     "W",
+     "So choosing is part of studying.",
+     "그러니까 고르는 것도 공부군요."
+    ],
+    [
+     "M",
+     "{Exactly}. Try it in my class tomorrow.",
+     "바로 그거야. 내일 내 수업에서 해 보렴."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1082 @@
+{
+ "title": "유형 09 세트형 문항",
+ "type": "유형 09",
+ "typeName": "세트형 문항",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "남자가 하는 말의 주제로 가장 적절한 것은?",
+   "aud": 1,
+   "grp": "[1~2] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "M: Hello, class. Last time, we talked about how animals find food. Today, we'll learn about how animals protect themselves from danger. First, turtles hide inside their hard shells when an enemy comes near. Second, some frogs have bright colors that say, \"Don't eat me. I'm poisonous.\" Next, zebras stay in large groups, so it is hard for a lion to choose just one. Finally, an octopus shoots out black ink and swims away quickly. Isn't it amazing? Each animal has its own way to stay safe. Now, let's watch a short video about them."
+   ],
+   "opts": [
+    "animals that are in danger of dying out",
+    "how animals search for food",
+    "reasons animals live in groups",
+    "ways animals protect themselves",
+    "effects of climate on animals"
+   ],
+   "ans": 4,
+   "exp": [
+    "(멸종 위기에 있는 동물) danger는 적에게서 오는 위험을 뜻한다.",
+    "(동물이 먹이를 찾는 방법) 지난 시간에 다룬 내용이다.",
+    "(동물이 무리 지어 사는 이유) 얼룩말의 예에만 해당한다.",
+    "(동물이 자신을 지키는 방법) 동물이 위험에서 스스로를 지키는 방법을 배우겠다고 한다.",
+    "(기후가 동물에 미치는 영향) 기후에 대한 말은 없다."
+   ],
+   "ev": [
+    [
+     "②",
+     "how animals find food"
+    ],
+    [
+     "③",
+     "zebras stay in large groups"
+    ],
+    [
+     "④",
+     "how animals protect themselves from danger"
+    ],
+    [
+     "④",
+     "its own way to stay safe"
+    ]
+   ],
+   "kb": [
+    [
+     "주제 꺼내기",
+     "Today, we'll learn about ~",
+     "오늘은 ~에 대해 배우겠습니다"
+    ],
+    [
+     "어려움 말하기",
+     "It is hard for A to ~",
+     "A가 ~하기는 어렵다"
+    ],
+    [
+     "차례 말하기",
+     "First, ~ Second, ~ Finally, ~",
+     "첫째, 둘째, 마지막으로"
+    ],
+    [
+     "자기만의",
+     "one's own way",
+     "자기만의 방법"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hello, class. Last time, we talked about how animals find food.",
+     "안녕하세요, 여러분. 지난 시간에는 동물이 먹이를 찾는 방법에 대해 이야기했죠."
+    ],
+    [
+     "M",
+     "Today, {we'll learn about} how animals protect themselves from danger.",
+     "오늘은 동물이 위험에서 스스로를 지키는 방법을 배우겠습니다."
+    ],
+    [
+     "M",
+     "First, turtles hide inside their hard shells when an enemy comes near.",
+     "먼저, 거북은 적이 가까이 오면 단단한 등딱지 안에 숨습니다."
+    ],
+    [
+     "M",
+     "Second, some frogs have bright colors that say, \"Don't eat me. I'm poisonous.\"",
+     "둘째, 어떤 개구리는 \"먹지 마, 독이 있어.\"라고 알리는 밝은색을 띱니다."
+    ],
+    [
+     "M",
+     "Next, zebras stay in large groups, so {it is hard for} a lion {to} choose just one.",
+     "다음으로 얼룩말은 큰 무리를 지어 다녀서 사자가 한 마리만 고르기 어렵습니다."
+    ],
+    [
+     "M",
+     "Finally, an octopus {shoots out} black ink and swims away quickly.",
+     "마지막으로 문어는 검은 먹물을 쏘고 재빨리 헤엄쳐 달아납니다."
+    ],
+    [
+     "M",
+     "Isn't it amazing? Each animal has its own way to stay safe.",
+     "놀랍지 않나요? 동물마다 안전을 지키는 자기만의 방법이 있습니다."
+    ],
+    [
+     "M",
+     "Now, {let's watch} a short video about them.",
+     "이제 이 동물들에 관한 짧은 영상을 보겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "언급된 동물이 아닌 것은?",
+   "aud": 1,
+   "grp": "[1~2] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "M: Hello, class. Last time, we talked about how animals find food. Today, we'll learn about how animals protect themselves from danger. First, turtles hide inside their hard shells when an enemy comes near. Second, some frogs have bright colors that say, \"Don't eat me. I'm poisonous.\" Next, zebras stay in large groups, so it is hard for a lion to choose just one. Finally, an octopus shoots out black ink and swims away quickly. Isn't it amazing? Each animal has its own way to stay safe. Now, let's watch a short video about them."
+   ],
+   "opts": [
+    "turtles",
+    "frogs",
+    "zebras",
+    "snakes",
+    "octopuses"
+   ],
+   "ans": 4,
+   "exp": [
+    "(거북) 단단한 등딱지 안에 숨는다고 한다.",
+    "(개구리) 밝은색으로 독이 있음을 알린다고 한다.",
+    "(얼룩말) 큰 무리를 지어 다닌다고 한다.",
+    "(뱀) 뱀은 언급되지 않는다. 독이 있다는 말은 개구리에 대한 설명이다.",
+    "(문어) 검은 먹물을 쏘고 달아난다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "turtles hide inside"
+    ],
+    [
+     "②",
+     "some frogs have bright colors"
+    ],
+    [
+     "③",
+     "zebras stay in large groups"
+    ],
+    [
+     "⑤",
+     "an octopus shoots out"
+    ]
+   ],
+   "kb": [
+    [
+     "주제 꺼내기",
+     "Today, we'll learn about ~",
+     "오늘은 ~에 대해 배우겠습니다"
+    ],
+    [
+     "어려움 말하기",
+     "It is hard for A to ~",
+     "A가 ~하기는 어렵다"
+    ],
+    [
+     "차례 말하기",
+     "First, ~ Second, ~ Finally, ~",
+     "첫째, 둘째, 마지막으로"
+    ],
+    [
+     "자기만의",
+     "one's own way",
+     "자기만의 방법"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hello, class. Last time, we talked about how animals find food.",
+     "안녕하세요, 여러분. 지난 시간에는 동물이 먹이를 찾는 방법에 대해 이야기했죠."
+    ],
+    [
+     "M",
+     "Today, {we'll learn about} how animals protect themselves from danger.",
+     "오늘은 동물이 위험에서 스스로를 지키는 방법을 배우겠습니다."
+    ],
+    [
+     "M",
+     "First, turtles hide inside their hard shells when an enemy comes near.",
+     "먼저, 거북은 적이 가까이 오면 단단한 등딱지 안에 숨습니다."
+    ],
+    [
+     "M",
+     "Second, some frogs have bright colors that say, \"Don't eat me. I'm poisonous.\"",
+     "둘째, 어떤 개구리는 \"먹지 마, 독이 있어.\"라고 알리는 밝은색을 띱니다."
+    ],
+    [
+     "M",
+     "Next, zebras stay in large groups, so {it is hard for} a lion {to} choose just one.",
+     "다음으로 얼룩말은 큰 무리를 지어 다녀서 사자가 한 마리만 고르기 어렵습니다."
+    ],
+    [
+     "M",
+     "Finally, an octopus {shoots out} black ink and swims away quickly.",
+     "마지막으로 문어는 검은 먹물을 쏘고 재빨리 헤엄쳐 달아납니다."
+    ],
+    [
+     "M",
+     "Isn't it amazing? Each animal has its own way to stay safe.",
+     "놀랍지 않나요? 동물마다 안전을 지키는 자기만의 방법이 있습니다."
+    ],
+    [
+     "M",
+     "Now, {let's watch} a short video about them.",
+     "이제 이 동물들에 관한 짧은 영상을 보겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "여자가 하는 말의 주제로 가장 적절한 것은?",
+   "aud": 2,
+   "grp": "[3~4] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "W: Good morning, viewers. I'm Dr. Susan Lee. Do you suffer from stress at work or school? You may think you need a long vacation, but small activities can help. Today, I'd like to talk about simple activities that lower your stress. First, try walking. Just twenty minutes in a park can calm your mind. Drawing is also helpful. You don't have to be good at it. Next, spend some time gardening. Taking care of plants makes people feel relaxed. Lastly, how about baking? The sweet smell will cheer you up. Choose one of these and start today."
+   ],
+   "opts": [
+    "how to choose a job you enjoy",
+    "common causes of stress",
+    "benefits of growing plants indoors",
+    "importance of taking a long vacation",
+    "easy activities that reduce stress"
+   ],
+   "ans": 5,
+   "exp": [
+    "(즐길 수 있는 직업을 고르는 법) 직장은 스트레스를 받는 곳으로만 나온다.",
+    "(스트레스의 흔한 원인) 원인이 아니라 줄이는 방법을 말한다.",
+    "(실내에서 식물을 기르는 것의 장점) 정원 가꾸기는 활동의 한 예이다.",
+    "(긴 휴가의 중요성) 긴 휴가가 아니라 작은 활동도 도움이 된다고 한다.",
+    "(스트레스를 줄이는 쉬운 활동) 스트레스를 낮추는 간단한 활동을 말하겠다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "stress at work or school"
+    ],
+    [
+     "③",
+     "Taking care of plants"
+    ],
+    [
+     "④",
+     "you need a long vacation"
+    ],
+    [
+     "⑤",
+     "simple activities that lower your stress"
+    ]
+   ],
+   "kb": [
+    [
+     "시달리다",
+     "suffer from ~",
+     "~에 시달리다"
+    ],
+    [
+     "주제 꺼내기",
+     "I'd like to talk about ~",
+     "~에 대해 말씀드리겠습니다"
+    ],
+    [
+     "부담 덜어 주기",
+     "You don't have to be good at it.",
+     "잘할 필요는 없습니다"
+    ],
+    [
+     "기운 북돋다",
+     "cheer ~ up",
+     "~의 기운을 북돋다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Good morning, viewers. I'm Dr. Susan Lee.",
+     "안녕하세요, 시청자 여러분. Susan Lee 박사입니다."
+    ],
+    [
+     "W",
+     "Do you {suffer from} stress at work or school?",
+     "직장이나 학교에서 스트레스에 시달리시나요?"
+    ],
+    [
+     "W",
+     "You may think you need a long vacation, but {small activities can help}.",
+     "긴 휴가가 필요하다고 생각하실 수 있지만 작은 활동도 도움이 됩니다."
+    ],
+    [
+     "W",
+     "Today, I'd like to talk about simple activities that lower your stress.",
+     "오늘은 스트레스를 낮춰 주는 간단한 활동에 대해 말씀드리겠습니다."
+    ],
+    [
+     "W",
+     "First, try walking. Just twenty minutes in a park can calm your mind.",
+     "먼저, 걸어 보세요. 공원에서 20분만 걸어도 마음이 차분해집니다."
+    ],
+    [
+     "W",
+     "Drawing is also helpful. {You don't have to be good at it}.",
+     "그림 그리기도 도움이 됩니다. 잘 그릴 필요는 없습니다."
+    ],
+    [
+     "W",
+     "Next, spend some time gardening. Taking care of plants makes people feel relaxed.",
+     "다음으로, 정원을 가꿔 보세요. 식물을 돌보면 마음이 편안해집니다."
+    ],
+    [
+     "W",
+     "Lastly, how about baking? The sweet smell will {cheer you up}.",
+     "마지막으로 빵 굽기는 어떨까요? 달콤한 냄새가 기운을 북돋아 줄 거예요."
+    ],
+    [
+     "W",
+     "Choose one of these and start today.",
+     "이 중 하나를 골라 오늘 시작해 보세요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "언급된 활동이 아닌 것은?",
+   "aud": 2,
+   "grp": "[3~4] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "W: Good morning, viewers. I'm Dr. Susan Lee. Do you suffer from stress at work or school? You may think you need a long vacation, but small activities can help. Today, I'd like to talk about simple activities that lower your stress. First, try walking. Just twenty minutes in a park can calm your mind. Drawing is also helpful. You don't have to be good at it. Next, spend some time gardening. Taking care of plants makes people feel relaxed. Lastly, how about baking? The sweet smell will cheer you up. Choose one of these and start today."
+   ],
+   "opts": [
+    "walking",
+    "drawing",
+    "reading",
+    "gardening",
+    "baking"
+   ],
+   "ans": 3,
+   "exp": [
+    "(걷기) 공원에서 20분만 걸어도 마음이 차분해진다고 한다.",
+    "(그림 그리기) 잘 그리지 못해도 도움이 된다고 한다.",
+    "(독서) 책 읽기는 언급되지 않는다.",
+    "(정원 가꾸기) 식물을 돌보면 편안해진다고 한다.",
+    "(빵 굽기) 달콤한 냄새가 기운을 북돋는다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "try walking"
+    ],
+    [
+     "②",
+     "Drawing is also helpful"
+    ],
+    [
+     "④",
+     "spend some time gardening"
+    ],
+    [
+     "⑤",
+     "how about baking?"
+    ]
+   ],
+   "kb": [
+    [
+     "시달리다",
+     "suffer from ~",
+     "~에 시달리다"
+    ],
+    [
+     "주제 꺼내기",
+     "I'd like to talk about ~",
+     "~에 대해 말씀드리겠습니다"
+    ],
+    [
+     "부담 덜어 주기",
+     "You don't have to be good at it.",
+     "잘할 필요는 없습니다"
+    ],
+    [
+     "기운 북돋다",
+     "cheer ~ up",
+     "~의 기운을 북돋다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Good morning, viewers. I'm Dr. Susan Lee.",
+     "안녕하세요, 시청자 여러분. Susan Lee 박사입니다."
+    ],
+    [
+     "W",
+     "Do you {suffer from} stress at work or school?",
+     "직장이나 학교에서 스트레스에 시달리시나요?"
+    ],
+    [
+     "W",
+     "You may think you need a long vacation, but {small activities can help}.",
+     "긴 휴가가 필요하다고 생각하실 수 있지만 작은 활동도 도움이 됩니다."
+    ],
+    [
+     "W",
+     "Today, I'd like to talk about simple activities that lower your stress.",
+     "오늘은 스트레스를 낮춰 주는 간단한 활동에 대해 말씀드리겠습니다."
+    ],
+    [
+     "W",
+     "First, try walking. Just twenty minutes in a park can calm your mind.",
+     "먼저, 걸어 보세요. 공원에서 20분만 걸어도 마음이 차분해집니다."
+    ],
+    [
+     "W",
+     "Drawing is also helpful. {You don't have to be good at it}.",
+     "그림 그리기도 도움이 됩니다. 잘 그릴 필요는 없습니다."
+    ],
+    [
+     "W",
+     "Next, spend some time gardening. Taking care of plants makes people feel relaxed.",
+     "다음으로, 정원을 가꿔 보세요. 식물을 돌보면 마음이 편안해집니다."
+    ],
+    [
+     "W",
+     "Lastly, how about baking? The sweet smell will {cheer you up}.",
+     "마지막으로 빵 굽기는 어떨까요? 달콤한 냄새가 기운을 북돋아 줄 거예요."
+    ],
+    [
+     "W",
+     "Choose one of these and start today.",
+     "이 중 하나를 골라 오늘 시작해 보세요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "남자가 하는 말의 주제로 가장 적절한 것은?",
+   "aud": 3,
+   "grp": "[5~6] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "M: Hi, everyone. Welcome to Smart Home. What do you do with old things? Do you just throw them away? Today, I'll tell you how to give old things a new life. Let's start with glass jars. Wash them well, and use them as flower vases. Old T-shirts can become shopping bags. You just need scissors. You can also turn newspapers into wrapping paper for gifts. And don't throw away toothbrushes. They're great for cleaning small places like windows. With a little creativity, you can save money and protect the environment."
+   ],
+   "opts": [
+    "tips for cleaning your house quickly",
+    "advantages of shopping online",
+    "creative ways to reuse old things",
+    "how to choose the right gift",
+    "problems caused by plastic waste"
+   ],
+   "ans": 3,
+   "exp": [
+    "(집을 빨리 청소하는 요령) 청소는 칫솔을 다시 쓰는 예에만 나온다.",
+    "(온라인 쇼핑의 장점) 온라인 쇼핑에 대한 말은 없다.",
+    "(낡은 물건을 다시 쓰는 창의적인 방법) 낡은 물건에 새 생명을 주는 방법을 알려 주겠다고 한다.",
+    "(알맞은 선물을 고르는 법) 선물은 신문지로 포장할 물건으로 나온다.",
+    "(플라스틱 쓰레기로 생기는 문제) 플라스틱 문제에 대한 말은 없다."
+   ],
+   "ev": [
+    [
+     "①",
+     "cleaning small places"
+    ],
+    [
+     "③",
+     "give old things a new life"
+    ],
+    [
+     "④",
+     "wrapping paper for gifts"
+    ]
+   ],
+   "kb": [
+    [
+     "처리 묻기",
+     "What do you do with ~?",
+     "~을 어떻게 하나요?"
+    ],
+    [
+     "~로 쓰다",
+     "use A as B",
+     "A를 B로 사용하다"
+    ],
+    [
+     "바꾸다",
+     "turn A into B",
+     "A를 B로 바꾸다"
+    ],
+    [
+     "시작하기",
+     "Let's start with ~",
+     "~부터 시작해 봅시다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, everyone. Welcome to Smart Home.",
+     "안녕하세요, 여러분. Smart Home에 오신 것을 환영합니다."
+    ],
+    [
+     "M",
+     "{What do you do with} old things? Do you just throw them away?",
+     "낡은 물건을 어떻게 하시나요? 그냥 버리시나요?"
+    ],
+    [
+     "M",
+     "Today, I'll tell you how to {give} old things {a new life}.",
+     "오늘은 낡은 물건에 새 생명을 주는 방법을 알려 드리겠습니다."
+    ],
+    [
+     "M",
+     "Let's start with glass jars. Wash them well, and {use them as} flower vases.",
+     "유리병부터 시작해 볼까요? 깨끗이 씻어서 꽃병으로 써 보세요."
+    ],
+    [
+     "M",
+     "Old T-shirts can become shopping bags. You just need scissors.",
+     "낡은 티셔츠는 장바구니가 될 수 있습니다. 가위만 있으면 됩니다."
+    ],
+    [
+     "M",
+     "You can also turn newspapers into wrapping paper for gifts.",
+     "신문지를 선물 포장지로 바꿀 수도 있습니다."
+    ],
+    [
+     "M",
+     "And don't throw away toothbrushes. They're great for cleaning small places like windows.",
+     "칫솔도 버리지 마세요. 창틀 같은 좁은 곳을 청소하기에 아주 좋습니다."
+    ],
+    [
+     "M",
+     "With a little creativity, you can save money and protect the environment.",
+     "조금만 창의력을 발휘하면 돈도 아끼고 환경도 지킬 수 있습니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "언급된 물건이 아닌 것은?",
+   "aud": 3,
+   "grp": "[5~6] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "M: Hi, everyone. Welcome to Smart Home. What do you do with old things? Do you just throw them away? Today, I'll tell you how to give old things a new life. Let's start with glass jars. Wash them well, and use them as flower vases. Old T-shirts can become shopping bags. You just need scissors. You can also turn newspapers into wrapping paper for gifts. And don't throw away toothbrushes. They're great for cleaning small places like windows. With a little creativity, you can save money and protect the environment."
+   ],
+   "opts": [
+    "glass jars",
+    "T-shirts",
+    "newspapers",
+    "toothbrushes",
+    "shoe boxes"
+   ],
+   "ans": 5,
+   "exp": [
+    "(유리병) 꽃병으로 쓸 수 있다고 한다.",
+    "(티셔츠) 장바구니가 될 수 있다고 한다.",
+    "(신문지) 포장지로 바꿀 수 있다고 한다.",
+    "(칫솔) 좁은 곳을 청소하기 좋다고 한다.",
+    "(신발 상자) 신발 상자는 언급되지 않는다."
+   ],
+   "ev": [
+    [
+     "①",
+     "glass jars"
+    ],
+    [
+     "②",
+     "Old T-shirts"
+    ],
+    [
+     "③",
+     "turn newspapers into"
+    ],
+    [
+     "④",
+     "toothbrushes"
+    ]
+   ],
+   "kb": [
+    [
+     "처리 묻기",
+     "What do you do with ~?",
+     "~을 어떻게 하나요?"
+    ],
+    [
+     "~로 쓰다",
+     "use A as B",
+     "A를 B로 사용하다"
+    ],
+    [
+     "바꾸다",
+     "turn A into B",
+     "A를 B로 바꾸다"
+    ],
+    [
+     "시작하기",
+     "Let's start with ~",
+     "~부터 시작해 봅시다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, everyone. Welcome to Smart Home.",
+     "안녕하세요, 여러분. Smart Home에 오신 것을 환영합니다."
+    ],
+    [
+     "M",
+     "{What do you do with} old things? Do you just throw them away?",
+     "낡은 물건을 어떻게 하시나요? 그냥 버리시나요?"
+    ],
+    [
+     "M",
+     "Today, I'll tell you how to {give} old things {a new life}.",
+     "오늘은 낡은 물건에 새 생명을 주는 방법을 알려 드리겠습니다."
+    ],
+    [
+     "M",
+     "Let's start with glass jars. Wash them well, and {use them as} flower vases.",
+     "유리병부터 시작해 볼까요? 깨끗이 씻어서 꽃병으로 써 보세요."
+    ],
+    [
+     "M",
+     "Old T-shirts can become shopping bags. You just need scissors.",
+     "낡은 티셔츠는 장바구니가 될 수 있습니다. 가위만 있으면 됩니다."
+    ],
+    [
+     "M",
+     "You can also turn newspapers into wrapping paper for gifts.",
+     "신문지를 선물 포장지로 바꿀 수도 있습니다."
+    ],
+    [
+     "M",
+     "And don't throw away toothbrushes. They're great for cleaning small places like windows.",
+     "칫솔도 버리지 마세요. 창틀 같은 좁은 곳을 청소하기에 아주 좋습니다."
+    ],
+    [
+     "M",
+     "With a little creativity, you can save money and protect the environment.",
+     "조금만 창의력을 발휘하면 돈도 아끼고 환경도 지킬 수 있습니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "여자가 하는 말의 주제로 가장 적절한 것은?",
+   "aud": 4,
+   "grp": "[7~8] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "W: Hello, students. Yesterday, we learned about famous festivals in Asia. Today, let's take a look at how people greet each other in different countries. In Japan, people usually bow to show respect. In France, friends often kiss each other lightly on the cheek. In Thailand, people put their hands together in front of their chest and smile. And in New Zealand, the Maori people touch their noses together. These greetings look different, but they have the same meaning: \"I'm happy to meet you.\" Now, let's practice them with your partner."
+   ],
+   "opts": [
+    "body language that shows anger",
+    "table manners in different cultures",
+    "famous festivals in Asian countries",
+    "various greetings around the world",
+    "how to make friends in a new school"
+   ],
+   "ans": 4,
+   "exp": [
+    "(분노를 나타내는 몸짓) 분노가 아니라 반가움과 존경을 나타낸다.",
+    "(여러 문화의 식사 예절) 식사 예절에 대한 말은 없다.",
+    "(아시아 국가의 유명한 축제) 어제 배운 내용이다.",
+    "(세계의 다양한 인사법) 여러 나라에서 사람들이 서로 어떻게 인사하는지 살펴보자고 한다.",
+    "(새 학교에서 친구 사귀는 법) 친구 사귀는 법에 대한 말은 없다."
+   ],
+   "ev": [
+    [
+     "①",
+     "to show respect"
+    ],
+    [
+     "③",
+     "famous festivals in Asia"
+    ],
+    [
+     "④",
+     "how people greet each other in different countries"
+    ]
+   ],
+   "kb": [
+    [
+     "살펴보다",
+     "take a look at ~",
+     "~을 살펴보다"
+    ],
+    [
+     "인사하다",
+     "greet each other",
+     "서로 인사하다"
+    ],
+    [
+     "존경 나타내기",
+     "show respect",
+     "존경을 나타내다"
+    ],
+    [
+     "뜻이 같다",
+     "have the same meaning",
+     "같은 의미를 가지다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello, students. Yesterday, we learned about famous festivals in Asia.",
+     "안녕하세요, 여러분. 어제는 아시아의 유명한 축제를 배웠습니다."
+    ],
+    [
+     "W",
+     "Today, let's {take a look at} how people greet each other in different countries.",
+     "오늘은 여러 나라에서 사람들이 서로 어떻게 인사하는지 살펴봅시다."
+    ],
+    [
+     "W",
+     "In Japan, people usually {bow} to show respect.",
+     "일본에서는 존경을 나타내려고 보통 고개를 숙여 인사합니다."
+    ],
+    [
+     "W",
+     "In France, friends often kiss each other lightly on the cheek.",
+     "프랑스에서는 친구끼리 흔히 볼에 가볍게 입을 맞춥니다."
+    ],
+    [
+     "W",
+     "In Thailand, people {put their hands together} in front of their chest and smile.",
+     "태국에서는 가슴 앞에 두 손을 모으고 미소를 짓습니다."
+    ],
+    [
+     "W",
+     "And in New Zealand, the Maori people touch their noses together.",
+     "그리고 뉴질랜드의 마오리족은 서로 코를 맞댑니다."
+    ],
+    [
+     "W",
+     "These greetings look different, but they {have the same meaning}: \"I'm happy to meet you.\"",
+     "이 인사들은 달라 보이지만 \"만나서 반가워요.\"라는 같은 뜻을 가지고 있습니다."
+    ],
+    [
+     "W",
+     "Now, let's practice them with your partner.",
+     "이제 짝과 함께 연습해 봅시다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "언급된 나라가 아닌 것은?",
+   "aud": 4,
+   "grp": "[7~8] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "W: Hello, students. Yesterday, we learned about famous festivals in Asia. Today, let's take a look at how people greet each other in different countries. In Japan, people usually bow to show respect. In France, friends often kiss each other lightly on the cheek. In Thailand, people put their hands together in front of their chest and smile. And in New Zealand, the Maori people touch their noses together. These greetings look different, but they have the same meaning: \"I'm happy to meet you.\" Now, let's practice them with your partner."
+   ],
+   "opts": [
+    "Japan",
+    "India",
+    "France",
+    "Thailand",
+    "New Zealand"
+   ],
+   "ans": 2,
+   "exp": [
+    "(일본) 고개를 숙여 인사한다고 한다.",
+    "(인도) 인도는 언급되지 않는다. 두 손을 모으는 인사는 태국의 예로 나온다.",
+    "(프랑스) 볼에 가볍게 입을 맞춘다고 한다.",
+    "(태국) 두 손을 모으고 미소를 짓는다고 한다.",
+    "(뉴질랜드) 마오리족이 코를 맞댄다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "In Japan"
+    ],
+    [
+     "③",
+     "In France"
+    ],
+    [
+     "④",
+     "In Thailand"
+    ],
+    [
+     "⑤",
+     "in New Zealand"
+    ]
+   ],
+   "kb": [
+    [
+     "살펴보다",
+     "take a look at ~",
+     "~을 살펴보다"
+    ],
+    [
+     "인사하다",
+     "greet each other",
+     "서로 인사하다"
+    ],
+    [
+     "존경 나타내기",
+     "show respect",
+     "존경을 나타내다"
+    ],
+    [
+     "뜻이 같다",
+     "have the same meaning",
+     "같은 의미를 가지다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello, students. Yesterday, we learned about famous festivals in Asia.",
+     "안녕하세요, 여러분. 어제는 아시아의 유명한 축제를 배웠습니다."
+    ],
+    [
+     "W",
+     "Today, let's {take a look at} how people greet each other in different countries.",
+     "오늘은 여러 나라에서 사람들이 서로 어떻게 인사하는지 살펴봅시다."
+    ],
+    [
+     "W",
+     "In Japan, people usually {bow} to show respect.",
+     "일본에서는 존경을 나타내려고 보통 고개를 숙여 인사합니다."
+    ],
+    [
+     "W",
+     "In France, friends often kiss each other lightly on the cheek.",
+     "프랑스에서는 친구끼리 흔히 볼에 가볍게 입을 맞춥니다."
+    ],
+    [
+     "W",
+     "In Thailand, people {put their hands together} in front of their chest and smile.",
+     "태국에서는 가슴 앞에 두 손을 모으고 미소를 짓습니다."
+    ],
+    [
+     "W",
+     "And in New Zealand, the Maori people touch their noses together.",
+     "그리고 뉴질랜드의 마오리족은 서로 코를 맞댑니다."
+    ],
+    [
+     "W",
+     "These greetings look different, but they {have the same meaning}: \"I'm happy to meet you.\"",
+     "이 인사들은 달라 보이지만 \"만나서 반가워요.\"라는 같은 뜻을 가지고 있습니다."
+    ],
+    [
+     "W",
+     "Now, let's practice them with your partner.",
+     "이제 짝과 함께 연습해 봅시다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "남자가 하는 말의 주제로 가장 적절한 것은?",
+   "aud": 5,
+   "grp": "[9~10] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "M: Good afternoon, everyone. I'm Daniel Ross, a food scientist. People usually choose food by its taste, but color also gives us useful information. Today, I'll explain how the color of fruits and vegetables is related to our health. Red ones, such as tomatoes, are good for your heart. Orange foods like carrots help you see better at night. Green vegetables such as spinach make your bones stronger. Purple ones, including blueberries, help improve your memory. So the more colors you have on your plate, the better. Now, let's look at some colorful recipes."
+   ],
+   "opts": [
+    "health benefits of foods by color",
+    "ways to keep vegetables fresh",
+    "why children dislike vegetables",
+    "vegetables that are easy to grow at home",
+    "how colors change people's feelings"
+   ],
+   "ans": 1,
+   "exp": [
+    "(색깔별 식품의 건강상 이점) 과일과 채소의 색이 건강과 어떤 관련이 있는지 설명하겠다고 한다.",
+    "(채소를 신선하게 보관하는 방법) 보관 방법에 대한 말은 없다.",
+    "(아이들이 채소를 싫어하는 이유) 아이들에 대한 말은 없다.",
+    "(집에서 기르기 쉬운 채소) 기르는 것에 대한 말은 없다.",
+    "(색이 사람의 기분을 바꾸는 방식) 기분이 아니라 건강과의 관계를 말한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "the color of fruits and vegetables is related to our health"
+    ],
+    [
+     "⑤",
+     "color also gives us useful information"
+    ]
+   ],
+   "kb": [
+    [
+     "관련",
+     "be related to ~",
+     "~와 관련이 있다"
+    ],
+    [
+     "예 들기",
+     "such as ~",
+     "~와 같은"
+    ],
+    [
+     "비례 말하기",
+     "the more ~, the better",
+     "~이 많을수록 더 좋다"
+    ],
+    [
+     "향상시키다",
+     "improve your memory",
+     "기억력을 높이다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Good afternoon, everyone. I'm Daniel Ross, a food scientist.",
+     "안녕하세요, 여러분. 식품 과학자 Daniel Ross입니다."
+    ],
+    [
+     "M",
+     "People usually choose food by its taste, but color also {gives us useful information}.",
+     "사람들은 보통 맛으로 음식을 고르지만, 색도 유용한 정보를 줍니다."
+    ],
+    [
+     "M",
+     "Today, I'll explain how the color of fruits and vegetables is {related to} our health.",
+     "오늘은 과일과 채소의 색이 건강과 어떤 관련이 있는지 설명하겠습니다."
+    ],
+    [
+     "M",
+     "Red ones, such as tomatoes, are good for your heart.",
+     "토마토 같은 빨간색 식품은 심장에 좋습니다."
+    ],
+    [
+     "M",
+     "Orange foods like carrots help you see better at night.",
+     "당근 같은 주황색 식품은 밤에 더 잘 보도록 도와줍니다."
+    ],
+    [
+     "M",
+     "Green vegetables such as spinach {make your bones stronger}.",
+     "시금치 같은 초록색 채소는 뼈를 더 튼튼하게 합니다."
+    ],
+    [
+     "M",
+     "Purple ones, including blueberries, help improve your memory.",
+     "블루베리를 포함한 보라색 식품은 기억력을 높이는 데 도움이 됩니다."
+    ],
+    [
+     "M",
+     "So {the more colors} you have on your plate, {the better}.",
+     "그러니 접시에 색이 많을수록 좋습니다."
+    ],
+    [
+     "M",
+     "Now, let's look at some colorful recipes.",
+     "이제 다채로운 요리법을 살펴보겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "언급된 식품이 아닌 것은?",
+   "aud": 5,
+   "grp": "[9~10] 다음을 듣고, 물음에 답하시오.",
+   "s": [
+    "M: Good afternoon, everyone. I'm Daniel Ross, a food scientist. People usually choose food by its taste, but color also gives us useful information. Today, I'll explain how the color of fruits and vegetables is related to our health. Red ones, such as tomatoes, are good for your heart. Orange foods like carrots help you see better at night. Green vegetables such as spinach make your bones stronger. Purple ones, including blueberries, help improve your memory. So the more colors you have on your plate, the better. Now, let's look at some colorful recipes."
+   ],
+   "opts": [
+    "tomatoes",
+    "bananas",
+    "carrots",
+    "spinach",
+    "blueberries"
+   ],
+   "ans": 2,
+   "exp": [
+    "(토마토) 심장에 좋다고 한다.",
+    "(바나나) 바나나는 언급되지 않는다.",
+    "(당근) 밤에 더 잘 보도록 도와준다고 한다.",
+    "(시금치) 뼈를 튼튼하게 한다고 한다.",
+    "(블루베리) 기억력을 높이는 데 도움이 된다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "tomatoes"
+    ],
+    [
+     "③",
+     "carrots"
+    ],
+    [
+     "④",
+     "spinach"
+    ],
+    [
+     "⑤",
+     "blueberries"
+    ]
+   ],
+   "kb": [
+    [
+     "관련",
+     "be related to ~",
+     "~와 관련이 있다"
+    ],
+    [
+     "예 들기",
+     "such as ~",
+     "~와 같은"
+    ],
+    [
+     "비례 말하기",
+     "the more ~, the better",
+     "~이 많을수록 더 좋다"
+    ],
+    [
+     "향상시키다",
+     "improve your memory",
+     "기억력을 높이다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Good afternoon, everyone. I'm Daniel Ross, a food scientist.",
+     "안녕하세요, 여러분. 식품 과학자 Daniel Ross입니다."
+    ],
+    [
+     "M",
+     "People usually choose food by its taste, but color also {gives us useful information}.",
+     "사람들은 보통 맛으로 음식을 고르지만, 색도 유용한 정보를 줍니다."
+    ],
+    [
+     "M",
+     "Today, I'll explain how the color of fruits and vegetables is {related to} our health.",
+     "오늘은 과일과 채소의 색이 건강과 어떤 관련이 있는지 설명하겠습니다."
+    ],
+    [
+     "M",
+     "Red ones, such as tomatoes, are good for your heart.",
+     "토마토 같은 빨간색 식품은 심장에 좋습니다."
+    ],
+    [
+     "M",
+     "Orange foods like carrots help you see better at night.",
+     "당근 같은 주황색 식품은 밤에 더 잘 보도록 도와줍니다."
+    ],
+    [
+     "M",
+     "Green vegetables such as spinach {make your bones stronger}.",
+     "시금치 같은 초록색 채소는 뼈를 더 튼튼하게 합니다."
+    ],
+    [
+     "M",
+     "Purple ones, including blueberries, help improve your memory.",
+     "블루베리를 포함한 보라색 식품은 기억력을 높이는 데 도움이 됩니다."
+    ],
+    [
+     "M",
+     "So {the more colors} you have on your plate, {the better}.",
+     "그러니 접시에 색이 많을수록 좋습니다."
+    ],
+    [
+     "M",
+     "Now, let's look at some colorful recipes.",
+     "이제 다채로운 요리법을 살펴보겠습니다."
+    ]
+   ]
+  }
+ ]
+}

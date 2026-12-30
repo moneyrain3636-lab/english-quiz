@@ -1,0 +1,1287 @@
+{
+ "title": "유형 02 화자가 할 일·부탁한 일",
+ "type": "유형 02",
+ "typeName": "화자가 할 일·부탁한 일",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 남자를 위해 할 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Hi, Jake. Is that a new desk?",
+    "M: Yes, it just arrived. I have to take it up to my room on the third floor.",
+    "W: Do you want me to help you carry it?",
+    "M: Thanks, but my brother is coming to help me.",
+    "W: Okay. What are you going to do with your old desk?",
+    "M: I already sold it online. The buyer will pick it up tonight.",
+    "W: Good. Is there anything else I can do?",
+    "M: Well, I need to put this desk together, but I can't find my toolbox.",
+    "W: I have one at home. I'll go and get it for you.",
+    "M: Really? That would be a big help."
+   ],
+   "opts": [
+    "공구 상자 가져다주기",
+    "방 청소 도와주기",
+    "예전 책상 팔기",
+    "새 책상 주문하기",
+    "책상 옮기기"
+   ],
+   "ans": 1,
+   "exp": [
+    "조립할 공구 상자가 없다고 하자, 여자가 집에 하나 있다며 가서 가져다주겠다고 한다.",
+    "방 청소에 대한 말은 나오지 않는다.",
+    "예전 책상은 남자가 벌써 온라인으로 팔았다.",
+    "새 책상은 이미 도착했다.",
+    "나르는 것을 도와줄지 묻지만, 남자의 형이 도와주러 오고 있다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I'll go and get it for you"
+    ],
+    [
+     "③",
+     "I already sold it online"
+    ],
+    [
+     "④",
+     "it just arrived"
+    ],
+    [
+     "⑤",
+     "my brother is coming to help me"
+    ]
+   ],
+   "kb": [
+    [
+     "도움 제안하기",
+     "Do you want me to ~?",
+     "내가 ~해 줄까?"
+    ],
+    [
+     "도움 제안하기",
+     "Is there anything else I can do?",
+     "내가 할 수 있는 다른 일 있어?"
+    ],
+    [
+     "조립하다",
+     "put ~ together",
+     "~을 조립하다"
+    ],
+    [
+     "찾아가다",
+     "pick ~ up",
+     "~을 가지러 오다, 찾아가다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hi, Jake. Is that a new desk?",
+     "안녕, Jake. 그거 새 책상이야?"
+    ],
+    [
+     "M",
+     "Yes, it just arrived. I have to take it up to my room on the third floor.",
+     "응, 방금 도착했어. 3층 내 방까지 올려야 해."
+    ],
+    [
+     "W",
+     "{Do you want me to} help you carry it?",
+     "나르는 거 도와줄까?"
+    ],
+    [
+     "M",
+     "Thanks, but my brother is coming to help me.",
+     "고맙지만 형이 도와주러 오고 있어."
+    ],
+    [
+     "W",
+     "Okay. What are you going to do with your old desk?",
+     "그래. 예전 책상은 어떻게 할 거야?"
+    ],
+    [
+     "M",
+     "I already sold it online. The buyer will {pick it up} tonight.",
+     "벌써 온라인으로 팔았어. 산 사람이 오늘 밤에 가지러 올 거야."
+    ],
+    [
+     "W",
+     "Good. {Is there anything else I can do}?",
+     "잘됐네. 내가 할 수 있는 다른 일 있어?"
+    ],
+    [
+     "M",
+     "Well, I need to {put} this desk {together}, but I can't find my toolbox.",
+     "음, 이 책상을 조립해야 하는데 공구 상자를 못 찾겠어."
+    ],
+    [
+     "W",
+     "I have one at home. I'll go and get it for you.",
+     "우리 집에 하나 있어. 가서 가져다줄게."
+    ],
+    [
+     "M",
+     "Really? That would be a big help.",
+     "정말? 큰 도움이 될 거야."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 남자가 할 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Honey, are you done packing for the trip?",
+    "W: Almost. I packed our clothes and swimsuits.",
+    "M: Good. Did you put the sunscreen in the bag?",
+    "W: Yes, it's in the side pocket. What about the train tickets?",
+    "M: They're on my phone. I printed them out, too, just in case.",
+    "W: Great. Oh, who's going to take care of our cat?",
+    "M: My sister will come by every day. I gave her the key yesterday.",
+    "W: Then the only thing left is to water the plants.",
+    "M: I'll do that now. You still have to call the hotel, right?",
+    "W: Oh, that's right. I need to let them know we'll arrive late."
+   ],
+   "opts": [
+    "호텔에 전화하기",
+    "기차표 출력하기",
+    "누나에게 열쇠 주기",
+    "가방에 선크림 넣기",
+    "화분에 물 주기"
+   ],
+   "ans": 5,
+   "exp": [
+    "호텔에 전화할 사람은 남자가 아니라 여자이다.",
+    "기차표는 남자가 이미 출력해 두었다.",
+    "열쇠는 어제 이미 주었다.",
+    "선크림은 이미 가방 옆 주머니에 있다.",
+    "화분에 물 주는 일만 남았다고 하자 남자가 지금 하겠다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "You still have to call the hotel"
+    ],
+    [
+     "②",
+     "I printed them out"
+    ],
+    [
+     "③",
+     "I gave her the key yesterday"
+    ],
+    [
+     "④",
+     "it's in the side pocket"
+    ],
+    [
+     "⑤",
+     "to water the plants"
+    ],
+    [
+     "⑤",
+     "I'll do that now"
+    ]
+   ],
+   "kb": [
+    [
+     "되묻기",
+     "What about ~?",
+     "~은 어때? ~은?"
+    ],
+    [
+     "대비하기",
+     "just in case",
+     "혹시 모르니까"
+    ],
+    [
+     "알려 주다",
+     "let + 사람 + know",
+     "~에게 알려 주다"
+    ],
+    [
+     "남은 일 말하기",
+     "The only thing left is to ~",
+     "~하는 것만 남았어"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Honey, are you done packing for the trip?",
+     "여보, 여행 짐 다 쌌어요?"
+    ],
+    [
+     "W",
+     "{Almost}. I packed our clothes and swimsuits.",
+     "거의요. 우리 옷이랑 수영복은 챙겼어요."
+    ],
+    [
+     "M",
+     "Good. Did you put the sunscreen in the bag?",
+     "좋아요. 가방에 선크림 넣었어요?"
+    ],
+    [
+     "W",
+     "Yes, it's in the side pocket. {What about} the train tickets?",
+     "네, 옆 주머니에 있어요. 기차표는요?"
+    ],
+    [
+     "M",
+     "They're on my phone. I printed them out, too, {just in case}.",
+     "내 휴대폰에 있어요. 혹시 몰라서 출력도 해 뒀어요."
+    ],
+    [
+     "W",
+     "Great. Oh, who's going to take care of our cat?",
+     "잘했어요. 아, 우리 고양이는 누가 돌봐 줘요?"
+    ],
+    [
+     "M",
+     "My sister will come by every day. I gave her the key yesterday.",
+     "누나가 매일 들를 거예요. 어제 열쇠를 줬어요."
+    ],
+    [
+     "W",
+     "Then the only thing left is to water the plants.",
+     "그럼 화분에 물 주는 것만 남았네요."
+    ],
+    [
+     "M",
+     "I'll do that now. You still have to call the hotel, right?",
+     "그건 내가 지금 할게요. 당신은 아직 호텔에 전화해야 하죠?"
+    ],
+    [
+     "W",
+     "Oh, that's right. I need to {let them know} we'll arrive late.",
+     "아, 맞아요. 우리가 늦게 도착한다고 알려야 해요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 할 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Hello. May I help you?",
+    "M: Hi. I'm looking for a science fiction novel called Blue Planet.",
+    "W: Did you check the shelf by the window? That's our science fiction section.",
+    "M: Yes, I did, but I couldn't find it there.",
+    "W: Let me check the computer. Hmm, we ran out of copies this morning.",
+    "M: Oh, no. I need it for my book club this Saturday.",
+    "W: I could order one, but it would take a week.",
+    "M: That's too late for me.",
+    "W: Then I'll call our downtown store and ask if they have one.",
+    "M: That would be great. Thank you."
+   ],
+   "opts": [
+    "창가 책장 살펴보기",
+    "컴퓨터로 재고 확인하기",
+    "다른 지점에 전화하기",
+    "독서 모임에 참석하기",
+    "책 주문하기"
+   ],
+   "ans": 3,
+   "exp": [
+    "창가 책장은 남자가 이미 살펴본 곳이다.",
+    "재고는 이미 컴퓨터로 확인했다.",
+    "주문하면 너무 늦는다고 하자, 시내 지점에 전화해서 책이 있는지 물어보겠다고 한다.",
+    "독서 모임은 남자가 가는 모임이다.",
+    "주문하면 일주일이 걸려 남자에게 너무 늦다."
+   ],
+   "ev": [
+    [
+     "①",
+     "the shelf by the window"
+    ],
+    [
+     "②",
+     "Let me check the computer"
+    ],
+    [
+     "③",
+     "I'll call our downtown store"
+    ],
+    [
+     "④",
+     "my book club this Saturday"
+    ],
+    [
+     "⑤",
+     "it would take a week"
+    ]
+   ],
+   "kb": [
+    [
+     "도움 제안하기",
+     "May I help you?",
+     "도와드릴까요?"
+    ],
+    [
+     "다 떨어지다",
+     "run out of ~",
+     "~이 다 떨어지다"
+    ],
+    [
+     "확인하기",
+     "Let me check ~",
+     "~을 확인해 볼게요"
+    ],
+    [
+     "반기며 받아들이기",
+     "That would be great.",
+     "그러면 좋겠어요"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello. {May I help you}?",
+     "안녕하세요. 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Hi. I'm looking for a science fiction novel called Blue Planet.",
+     "안녕하세요. Blue Planet이라는 공상 과학 소설을 찾고 있어요."
+    ],
+    [
+     "W",
+     "Did you check the shelf by the window? That's our science fiction section.",
+     "창가 쪽 책장은 보셨어요? 거기가 공상 과학 코너예요."
+    ],
+    [
+     "M",
+     "Yes, I did, but I couldn't find it there.",
+     "네, 봤는데 거기 없었어요."
+    ],
+    [
+     "W",
+     "Let me check the computer. Hmm, we {ran out of} copies this morning.",
+     "컴퓨터로 확인해 볼게요. 음, 오늘 아침에 다 팔렸네요."
+    ],
+    [
+     "M",
+     "Oh, no. I need it for my book club this Saturday.",
+     "저런. 이번 토요일 독서 모임에 필요한데요."
+    ],
+    [
+     "W",
+     "I could order one, but it would take a week.",
+     "주문해 드릴 수는 있지만 일주일이 걸려요."
+    ],
+    [
+     "M",
+     "That's too late for me.",
+     "저한테는 너무 늦어요."
+    ],
+    [
+     "W",
+     "Then I'll call our downtown store and ask if they have one.",
+     "그럼 시내 지점에 전화해서 있는지 물어볼게요."
+    ],
+    [
+     "M",
+     "That would be great. Thank you.",
+     "그러면 좋겠어요. 감사합니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 여자를 위해 할 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Mina, why are you in such a rush?",
+    "W: My flight leaves in three hours, and I still have to get to the airport.",
+    "M: Do you need a ride?",
+    "W: No, thanks. My dad is going to drive me there.",
+    "M: Okay. Did you print out your boarding pass?",
+    "W: I don't have to. It's on my phone.",
+    "M: Good. Is there anything you're worried about?",
+    "W: Actually, I borrowed two books from the school library, and they're due tomorrow.",
+    "M: Don't worry. I'll return them for you. Just give them to me.",
+    "W: Thank you so much! I'll bring you a gift from Singapore."
+   ],
+   "opts": [
+    "탑승권 출력하기",
+    "여행 선물 사 오기",
+    "공항까지 태워다 주기",
+    "학교 도서관에서 책 빌리기",
+    "책 반납해 주기"
+   ],
+   "ans": 5,
+   "exp": [
+    "탑승권은 휴대폰에 있어서 출력할 필요가 없다.",
+    "선물은 여자가 사 오겠다고 한 것이다.",
+    "아빠가 태워다 주실 거라며 여자가 거절했다.",
+    "책은 여자가 이미 빌린 것이다.",
+    "빌린 책을 내일까지 반납해야 한다고 하자 남자가 대신 반납해 주겠다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "It's on my phone"
+    ],
+    [
+     "②",
+     "I'll bring you a gift"
+    ],
+    [
+     "③",
+     "My dad is going to drive me there"
+    ],
+    [
+     "④",
+     "I borrowed two books"
+    ],
+    [
+     "⑤",
+     "I'll return them for you"
+    ]
+   ],
+   "kb": [
+    [
+     "이유 묻기",
+     "Why are you in such a rush?",
+     "왜 그렇게 서둘러?"
+    ],
+    [
+     "태워 주겠다고 하기",
+     "Do you need a ride?",
+     "태워다 줄까?"
+    ],
+    [
+     "마감 말하기",
+     "be due tomorrow",
+     "내일까지이다"
+    ],
+    [
+     "대신 해 주기",
+     "I'll return them for you.",
+     "내가 대신 반납해 줄게",
+     1
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Mina, {why are you in such a rush}?",
+     "미나야, 왜 그렇게 서둘러?"
+    ],
+    [
+     "W",
+     "My flight leaves in three hours, and I still have to get to the airport.",
+     "비행기가 세 시간 뒤에 떠나는데 아직 공항에 가야 해."
+    ],
+    [
+     "M",
+     "{Do you need a ride}?",
+     "태워다 줄까?"
+    ],
+    [
+     "W",
+     "No, thanks. My dad is going to drive me there.",
+     "아니, 괜찮아. 아빠가 태워다 주실 거야."
+    ],
+    [
+     "M",
+     "Okay. Did you print out your boarding pass?",
+     "그래. 탑승권은 출력했어?"
+    ],
+    [
+     "W",
+     "I don't have to. It's on my phone.",
+     "그럴 필요 없어. 휴대폰에 있어."
+    ],
+    [
+     "M",
+     "Good. Is there anything you're worried about?",
+     "좋아. 걱정되는 거 있어?"
+    ],
+    [
+     "W",
+     "Actually, I borrowed two books from the school library, and they're {due} tomorrow.",
+     "사실 학교 도서관에서 책 두 권을 빌렸는데 내일까지 반납해야 해."
+    ],
+    [
+     "M",
+     "Don't worry. I'll {return} them {for you}. Just give them to me.",
+     "걱정하지 마. 내가 대신 반납해 줄게. 나한테 줘."
+    ],
+    [
+     "W",
+     "Thank you so much! I'll bring you a gift from Singapore.",
+     "정말 고마워! 싱가포르에서 선물 사 올게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 할 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Hello, Daniel. Are you at the movie theater already?",
+    "M: Yes, I just got here. Where are you?",
+    "W: I'm on the bus, but I'm stuck in traffic. I'm so sorry.",
+    "M: It's okay. The movie starts at seven, so we have some time.",
+    "W: Did you pick up the tickets?",
+    "M: I'm standing in line for them right now.",
+    "W: Thanks. Should I buy some popcorn when I get there?",
+    "M: No, I'll get it after this. Hmm, but we need a place to eat after the movie.",
+    "W: Leave it to me. I'll book a table at the Italian restaurant next door.",
+    "M: Perfect. See you soon."
+   ],
+   "opts": [
+    "버스 시간 확인하기",
+    "식당 예약하기",
+    "영화표 받기",
+    "팝콘 사기",
+    "영화 시간 바꾸기"
+   ],
+   "ans": 2,
+   "exp": [
+    "여자는 이미 버스를 타고 있다.",
+    "영화 뒤에 먹을 곳이 필요하다고 하자, 여자가 옆 식당에 자리를 예약하겠다고 한다.",
+    "표는 남자가 지금 줄을 서서 받고 있다.",
+    "팝콘은 남자가 사겠다고 한다.",
+    "영화 시작까지 시간이 있어서 바꿀 필요가 없다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I'm on the bus"
+    ],
+    [
+     "②",
+     "I'll book a table"
+    ],
+    [
+     "③",
+     "I'm standing in line"
+    ],
+    [
+     "④",
+     "I'll get it after this"
+    ],
+    [
+     "⑤",
+     "we have some time"
+    ]
+   ],
+   "kb": [
+    [
+     "교통 체증",
+     "be stuck in traffic",
+     "길이 막혀 꼼짝 못 하다"
+    ],
+    [
+     "줄 서다",
+     "stand in line",
+     "줄을 서다"
+    ],
+    [
+     "맡으라고 하기",
+     "Leave it to me.",
+     "나한테 맡겨"
+    ],
+    [
+     "예약하다",
+     "book a table",
+     "(식당) 자리를 예약하다",
+     1
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello, Daniel. Are you at the movie theater already?",
+     "여보세요, Daniel. 벌써 영화관이야?"
+    ],
+    [
+     "M",
+     "Yes, I just got here. Where are you?",
+     "응, 방금 왔어. 어디야?"
+    ],
+    [
+     "W",
+     "I'm on the bus, but {I'm stuck in traffic}. I'm so sorry.",
+     "버스 안인데 길이 막혀. 정말 미안해."
+    ],
+    [
+     "M",
+     "It's okay. The movie starts at seven, so we have some time.",
+     "괜찮아. 영화가 일곱 시에 시작하니까 시간이 좀 있어."
+    ],
+    [
+     "W",
+     "Did you pick up the tickets?",
+     "표는 받았어?"
+    ],
+    [
+     "M",
+     "I'm {standing in line} for them right now.",
+     "지금 받으려고 줄 서 있어."
+    ],
+    [
+     "W",
+     "Thanks. {Should I} buy some popcorn when I get there?",
+     "고마워. 도착하면 내가 팝콘 살까?"
+    ],
+    [
+     "M",
+     "No, I'll get it after this. Hmm, but we need a place to eat after the movie.",
+     "아니, 이거 하고 내가 살게. 음, 그런데 영화 끝나고 먹을 곳이 필요해."
+    ],
+    [
+     "W",
+     "{Leave it to me}. I'll book a table at the Italian restaurant next door.",
+     "나한테 맡겨. 옆에 있는 이탈리아 식당에 자리를 예약할게."
+    ],
+    [
+     "M",
+     "Perfect. See you soon.",
+     "완벽해. 곧 보자."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 할 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: We've been studying for three hours. I'm starving.",
+    "W: Me, too. Let's take a break and have lunch.",
+    "M: How about the sandwich shop across the street?",
+    "W: Sounds good, but it's always crowded at this time.",
+    "M: Then we can order online and pick up the food.",
+    "W: Good idea. I have their app, so I'll order for us.",
+    "M: Thanks. A chicken sandwich and orange juice for me, please.",
+    "W: Okay. Could you save our seats while I go and get the food?",
+    "M: Sure, but I'll pay for lunch. You paid last time.",
+    "W: No, it's my treat. I got a gift card from my uncle."
+   ],
+   "opts": [
+    "점심값 내기",
+    "음식 찾아오기",
+    "상품권 사기",
+    "자리 맡아 두기",
+    "음식 주문하기"
+   ],
+   "ans": 4,
+   "exp": [
+    "남자가 내겠다고 하지만 여자가 자신이 사겠다고 한다.",
+    "음식은 여자가 가지러 간다.",
+    "상품권은 여자가 삼촌에게 받은 것이다.",
+    "음식을 가지러 간 동안 자리를 맡아 달라는 부탁에 남자가 Sure라고 답한다.",
+    "주문은 앱이 있는 여자가 하기로 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "it's my treat"
+    ],
+    [
+     "②",
+     "while I go and get the food"
+    ],
+    [
+     "③",
+     "I got a gift card from my uncle"
+    ],
+    [
+     "④",
+     "Could you save our seats"
+    ],
+    [
+     "⑤",
+     "I'll order for us"
+    ]
+   ],
+   "kb": [
+    [
+     "배고픔 말하기",
+     "I'm starving.",
+     "배고파 죽겠어"
+    ],
+    [
+     "쉬다",
+     "take a break",
+     "잠깐 쉬다"
+    ],
+    [
+     "한턱내기",
+     "It's my treat.",
+     "내가 살게"
+    ],
+    [
+     "자리 맡기",
+     "save a seat",
+     "자리를 맡아 두다",
+     1
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "We've been studying for three hours. {I'm starving}.",
+     "우리 세 시간째 공부하고 있어. 배고파 죽겠다."
+    ],
+    [
+     "W",
+     "Me, too. Let's {take a break} and have lunch.",
+     "나도. 잠깐 쉬면서 점심 먹자."
+    ],
+    [
+     "M",
+     "{How about} the sandwich shop across the street?",
+     "길 건너 샌드위치 가게 어때?"
+    ],
+    [
+     "W",
+     "Sounds good, but it's always crowded at this time.",
+     "좋은데, 이 시간엔 항상 붐벼."
+    ],
+    [
+     "M",
+     "Then we can order online and pick up the food.",
+     "그럼 온라인으로 주문하고 찾아오면 돼."
+    ],
+    [
+     "W",
+     "Good idea. I have their app, so I'll order for us.",
+     "좋은 생각이야. 나한테 그 가게 앱이 있으니까 내가 주문할게."
+    ],
+    [
+     "M",
+     "Thanks. A chicken sandwich and orange juice for me, please.",
+     "고마워. 난 치킨 샌드위치랑 오렌지 주스로 부탁해."
+    ],
+    [
+     "W",
+     "Okay. Could you {save our seats} while I go and get the food?",
+     "알았어. 내가 음식 가지러 간 동안 우리 자리 좀 맡아 줄래?"
+    ],
+    [
+     "M",
+     "Sure, but I'll pay for lunch. You paid last time.",
+     "그래, 하지만 점심값은 내가 낼게. 지난번엔 네가 냈잖아."
+    ],
+    [
+     "W",
+     "No, {it's my treat}. I got a gift card from my uncle.",
+     "아니야, 내가 살게. 삼촌한테 상품권을 받았거든."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 남자에게 부탁한 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Good evening. How can I help you?",
+    "W: Hi. I'm staying in Room 507. What time is breakfast served?",
+    "M: It's from seven to ten in the restaurant on the first floor.",
+    "W: Thank you. And could you tell me how to get to the City Museum?",
+    "M: You can take the number 12 bus in front of the hotel. Would you like me to call a taxi for you?",
+    "W: No, thanks. I'd like to take the bus.",
+    "M: All right. Is there anything else you need?",
+    "W: Yes. The air conditioner in my room is very noisy. Could you please send someone to look at it?",
+    "M: I'm sorry about that. I'll send someone up right away.",
+    "W: Thank you. I'll be in my room."
+   ],
+   "opts": [
+    "다른 방으로 바꿔 주기",
+    "택시 불러 주기",
+    "에어컨 점검해 주기",
+    "박물관 입장권 예매하기",
+    "아침 식사 가져다주기"
+   ],
+   "ans": 3,
+   "exp": [
+    "방을 바꿔 달라는 말은 없고, 방에서 기다리겠다고 한다.",
+    "남자가 택시를 불러 줄지 묻지만 여자가 거절한다.",
+    "에어컨이 시끄럽다며 사람을 보내서 봐 달라고 부탁한다.",
+    "박물관은 가는 방법만 물어보았다.",
+    "아침 식사는 시간만 물어보았다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I'll be in my room"
+    ],
+    [
+     "②",
+     "I'd like to take the bus"
+    ],
+    [
+     "③",
+     "send someone to look at it"
+    ],
+    [
+     "④",
+     "how to get to the City Museum"
+    ],
+    [
+     "⑤",
+     "What time is breakfast served?"
+    ]
+   ],
+   "kb": [
+    [
+     "도움 제안하기",
+     "Would you like me to ~?",
+     "제가 ~해 드릴까요?"
+    ],
+    [
+     "공손히 부탁하기",
+     "Could you please ~?",
+     "~해 주시겠어요?"
+    ],
+    [
+     "길 묻기",
+     "Could you tell me how to get to ~?",
+     "~에 어떻게 가는지 알려 주시겠어요?"
+    ],
+    [
+     "곧바로",
+     "right away",
+     "바로, 즉시"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Good evening. How can I help you?",
+     "안녕하세요. 무엇을 도와드릴까요?"
+    ],
+    [
+     "W",
+     "Hi. I'm staying in Room 507. What time is breakfast served?",
+     "안녕하세요. 507호에 묵고 있어요. 아침 식사는 몇 시에 하나요?"
+    ],
+    [
+     "M",
+     "It's from seven to ten in the restaurant on the first floor.",
+     "1층 식당에서 7시부터 10시까지입니다."
+    ],
+    [
+     "W",
+     "Thank you. And could you tell me how to get to the City Museum?",
+     "감사합니다. 그리고 시립 박물관에 어떻게 가는지 알려 주시겠어요?"
+    ],
+    [
+     "M",
+     "You can take the number 12 bus in front of the hotel. {Would you like me to} call a taxi for you?",
+     "호텔 앞에서 12번 버스를 타시면 됩니다. 택시를 불러 드릴까요?"
+    ],
+    [
+     "W",
+     "No, thanks. I'd like to take the bus.",
+     "아니요, 괜찮아요. 버스를 탈게요."
+    ],
+    [
+     "M",
+     "All right. Is there {anything else you need}?",
+     "알겠습니다. 더 필요하신 게 있나요?"
+    ],
+    [
+     "W",
+     "Yes. The air conditioner in my room is very noisy. {Could you please} send someone to look at it?",
+     "네. 제 방 에어컨이 너무 시끄러워요. 사람을 보내서 봐 주시겠어요?"
+    ],
+    [
+     "M",
+     "I'm sorry about that. I'll {send someone up} right away.",
+     "죄송합니다. 바로 사람을 올려 보내겠습니다."
+    ],
+    [
+     "W",
+     "Thank you. I'll be in my room.",
+     "감사합니다. 방에 있을게요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "대화를 듣고, 남자가 여자에게 부탁한 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "M: Hey, Emma. I'm glad I ran into you.",
+    "W: Hi, Leo. What's up?",
+    "M: I have to give a presentation in history class this afternoon, and I'm really nervous.",
+    "W: You'll be fine. Do you want me to check your slides?",
+    "M: Mr. Kim already looked at them, but thanks. The problem is my laptop.",
+    "W: What's wrong with it?",
+    "M: It won't turn on. I tried everything, but nothing worked.",
+    "W: Did you take it to the computer room?",
+    "M: Yes. They said it would take two days to fix. So I was wondering if I could use yours.",
+    "W: Sure. I don't need it until four. Just bring it back after class."
+   ],
+   "opts": [
+    "to fix his computer",
+    "to lend him her laptop",
+    "to check his slides",
+    "to take him to the computer room",
+    "to practice the presentation with him"
+   ],
+   "ans": 2,
+   "exp": [
+    "(컴퓨터를 고쳐 주는 것) 컴퓨터실에서 고치는 데 이틀이 걸린다고 했다.",
+    "(노트북을 빌려주는 것) 노트북이 켜지지 않는다며 여자의 것을 쓸 수 있는지 묻는다.",
+    "(슬라이드를 봐 주는 것) 여자가 제안했지만 김 선생님이 이미 봐 주셨다.",
+    "(컴퓨터실에 데려다주는 것) 컴퓨터실에는 이미 다녀왔다.",
+    "(발표 연습을 함께하는 것) 떨린다고만 했을 뿐 연습을 부탁하지 않았다."
+   ],
+   "ev": [
+    [
+     "①",
+     "it would take two days to fix"
+    ],
+    [
+     "②",
+     "I could use yours"
+    ],
+    [
+     "③",
+     "Mr. Kim already looked at them"
+    ],
+    [
+     "④",
+     "the computer room"
+    ],
+    [
+     "⑤",
+     "I'm really nervous"
+    ]
+   ],
+   "kb": [
+    [
+     "만나서 반가움",
+     "I'm glad I ran into you.",
+     "마침 잘 만났다"
+    ],
+    [
+     "조심스럽게 부탁하기",
+     "I was wondering if I could ~",
+     "~할 수 있을까 해서"
+    ],
+    [
+     "켜다",
+     "turn on",
+     "(전원이) 켜지다"
+    ],
+    [
+     "문제 말하기",
+     "The problem is ~",
+     "문제는 ~이야"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hey, Emma. {I'm glad I ran into you}.",
+     "안녕, Emma. 마침 잘 만났다."
+    ],
+    [
+     "W",
+     "Hi, Leo. What's up?",
+     "안녕, Leo. 무슨 일이야?"
+    ],
+    [
+     "M",
+     "I have to give a presentation in history class this afternoon, and I'm really nervous.",
+     "오늘 오후 역사 시간에 발표를 해야 하는데 너무 떨려."
+    ],
+    [
+     "W",
+     "You'll be fine. Do you want me to check your slides?",
+     "잘할 거야. 슬라이드 봐 줄까?"
+    ],
+    [
+     "M",
+     "Mr. Kim already looked at them, but thanks. The problem is my laptop.",
+     "김 선생님이 벌써 봐 주셨어. 그래도 고마워. 문제는 내 노트북이야."
+    ],
+    [
+     "W",
+     "What's wrong with it?",
+     "노트북이 왜?"
+    ],
+    [
+     "M",
+     "It won't {turn on}. I tried everything, but nothing worked.",
+     "켜지질 않아. 다 해 봤는데 소용이 없었어."
+    ],
+    [
+     "W",
+     "Did you take it to the computer room?",
+     "컴퓨터실에 가져가 봤어?"
+    ],
+    [
+     "M",
+     "Yes. They said it would take two days to fix. So {I was wondering if} I could use yours.",
+     "응. 고치는 데 이틀이 걸린대. 그래서 네 걸 쓸 수 있을까 해서."
+    ],
+    [
+     "W",
+     "Sure. I don't need it {until} four. Just bring it back after class.",
+     "물론이지. 난 네 시까지는 필요 없어. 수업 끝나고 돌려주기만 해."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 여자가 남자에게 부탁한 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: I think we have everything for the camping trip.",
+    "M: Let me see. Meat, vegetables, and water. That's a lot of food.",
+    "W: Well, there are six of us. Let's put it all in the car.",
+    "M: I'll do that. What about the tent?",
+    "W: My cousin is bringing a big one, so we don't need ours.",
+    "M: Great. Did you check the weather?",
+    "W: Yes, it's going to be sunny but cold at night. Oh, we forgot about blankets!",
+    "M: There are some in the closet. How many do we need?",
+    "W: Four, I think. Can you go and get them? I'll make some sandwiches for the drive.",
+    "M: No problem. I'll be right back."
+   ],
+   "opts": [
+    "날씨 확인하기",
+    "텐트 빌려 오기",
+    "음식 사 오기",
+    "담요 가져오기",
+    "샌드위치 만들기"
+   ],
+   "ans": 4,
+   "exp": [
+    "날씨는 여자가 이미 확인했다.",
+    "텐트는 사촌이 큰 것을 가져온다.",
+    "음식은 이미 다 준비되어 있다.",
+    "옷장에 있는 담요 네 개를 가서 가져와 달라고 부탁한다.",
+    "샌드위치는 여자가 만들겠다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "it's going to be sunny"
+    ],
+    [
+     "②",
+     "My cousin is bringing a big one"
+    ],
+    [
+     "③",
+     "That's a lot of food."
+    ],
+    [
+     "④",
+     "Can you go and get them?"
+    ],
+    [
+     "⑤",
+     "I'll make some sandwiches"
+    ]
+   ],
+   "kb": [
+    [
+     "생각하며 말하기",
+     "Let me see.",
+     "어디 보자"
+    ],
+    [
+     "잊다",
+     "forget about ~",
+     "~을 깜빡하다"
+    ],
+    [
+     "부탁하기",
+     "Can you go and get ~?",
+     "가서 ~을 가져와 줄래?"
+    ],
+    [
+     "금방 온다고 하기",
+     "I'll be right back.",
+     "금방 올게"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "I think we have everything for the camping trip.",
+     "캠핑에 필요한 건 다 챙긴 것 같아."
+    ],
+    [
+     "M",
+     "{Let me see}. Meat, vegetables, and water. That's a lot of food.",
+     "어디 보자. 고기, 채소, 물. 음식이 많네."
+    ],
+    [
+     "W",
+     "Well, there are six of us. Let's put it all in the car.",
+     "음, 우리가 여섯 명이잖아. 다 차에 싣자."
+    ],
+    [
+     "M",
+     "I'll do that. What about the tent?",
+     "내가 할게. 텐트는?"
+    ],
+    [
+     "W",
+     "My cousin is bringing a big one, so we don't need ours.",
+     "사촌이 큰 걸 가져올 거라서 우리 건 필요 없어."
+    ],
+    [
+     "M",
+     "Great. Did you {check the weather}?",
+     "좋아. 날씨는 확인했어?"
+    ],
+    [
+     "W",
+     "Yes, it's going to be sunny but cold at night. Oh, we {forgot about} blankets!",
+     "응, 맑지만 밤에는 추울 거래. 아, 담요를 깜빡했다!"
+    ],
+    [
+     "M",
+     "There are some in the closet. How many do we need?",
+     "옷장에 좀 있어. 몇 개 필요해?"
+    ],
+    [
+     "W",
+     "Four, I think. {Can you go and get them}? I'll make some sandwiches for the drive.",
+     "네 개일 거야. 가서 가져와 줄래? 난 가는 길에 먹을 샌드위치를 만들게."
+    ],
+    [
+     "M",
+     "No problem. I'll be right back.",
+     "문제없어. 금방 올게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, 남자가 여자에게 부탁한 일로 가장 적절한 것을 고르시오.",
+   "s": [
+    "W: Hi, Ryan. You look worried. Is something wrong?",
+    "M: My cat hasn't eaten anything since yesterday.",
+    "W: Oh, poor thing. Did you take her to the vet?",
+    "M: I called, but my vet is on vacation this week.",
+    "W: That's too bad. Maybe she doesn't like her new food.",
+    "M: I thought so, too, so I gave her the old food, but she still won't eat.",
+    "W: Then you should see another vet. My cat goes to a really good one.",
+    "M: Really? Can you give me the phone number?",
+    "W: Of course. I'll text it to you now. Do you want me to go with you?",
+    "M: That's okay. My mom is going to drive us there."
+   ],
+   "opts": [
+    "to tell him a vet's phone number",
+    "to take care of his cat",
+    "to buy some cat food",
+    "to go to the vet with him",
+    "to call his vet for him"
+   ],
+   "ans": 1,
+   "exp": [
+    "(수의사의 전화번호를 알려 주는 것) 여자가 좋은 수의사가 있다고 하자 전화번호를 알려 달라고 부탁한다.",
+    "(고양이를 돌봐 주는 것) 고양이를 맡아 달라는 말은 없다.",
+    "(고양이 사료를 사 주는 것) 예전 사료를 이미 줘 봤다.",
+    "(동물 병원에 같이 가는 것) 여자가 제안했지만 엄마가 태워다 주신다며 거절했다.",
+    "(남자의 수의사에게 대신 전화하는 것) 이미 전화했고 휴가 중이라고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "Can you give me the phone number?"
+    ],
+    [
+     "③",
+     "I gave her the old food"
+    ],
+    [
+     "④",
+     "My mom is going to drive us there"
+    ],
+    [
+     "⑤",
+     "my vet is on vacation"
+    ]
+   ],
+   "kb": [
+    [
+     "걱정스럽게 묻기",
+     "Is something wrong?",
+     "무슨 일 있어?"
+    ],
+    [
+     "휴가 중",
+     "be on vacation",
+     "휴가 중이다"
+    ],
+    [
+     "위로하기",
+     "That's too bad.",
+     "안됐다"
+    ],
+    [
+     "제안하기",
+     "Do you want me to ~?",
+     "내가 ~해 줄까?"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hi, Ryan. You look worried. {Is something wrong}?",
+     "안녕, Ryan. 걱정 있어 보여. 무슨 일 있어?"
+    ],
+    [
+     "M",
+     "My cat hasn't eaten anything since yesterday.",
+     "우리 고양이가 어제부터 아무것도 안 먹어."
+    ],
+    [
+     "W",
+     "Oh, poor thing. Did you take her to the vet?",
+     "저런, 불쌍해라. 동물 병원에 데려갔어?"
+    ],
+    [
+     "M",
+     "I called, but my vet {is on vacation} this week.",
+     "전화했는데 내가 다니는 수의사 선생님이 이번 주에 휴가래."
+    ],
+    [
+     "W",
+     "That's too bad. Maybe she doesn't like her new food.",
+     "안됐다. 새 사료가 마음에 안 드는 걸지도 몰라."
+    ],
+    [
+     "M",
+     "I thought so, too, so I gave her the old food, but she still won't eat.",
+     "나도 그렇게 생각해서 예전 사료를 줬는데 그래도 안 먹어."
+    ],
+    [
+     "W",
+     "Then you should see another vet. My cat goes to a really good one.",
+     "그럼 다른 수의사한테 가 봐야 해. 우리 고양이는 정말 좋은 곳에 다녀."
+    ],
+    [
+     "M",
+     "Really? {Can you give me} the phone number?",
+     "정말? 전화번호 좀 알려 줄래?"
+    ],
+    [
+     "W",
+     "Of course. I'll text it to you now. {Do you want me to go with you}?",
+     "물론이지. 지금 문자로 보낼게. 같이 가 줄까?"
+    ],
+    [
+     "M",
+     "That's okay. My mom is going to drive us there.",
+     "괜찮아. 엄마가 우리를 태워다 주실 거야."
+    ]
+   ]
+  }
+ ]
+}

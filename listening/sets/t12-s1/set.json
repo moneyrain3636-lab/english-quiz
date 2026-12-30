@@ -1,0 +1,1109 @@
+{
+ "title": "유형 12 담화 상황에 적절한 표현",
+ "type": "유형 12",
+ "typeName": "담화 상황에 적절한 표현",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Emma가 점원에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "This isn't what I ordered. Can I have an iced coffee?",
+    "이건 제가 주문한 게 아니에요. 아이스커피로 주시겠어요?"
+   ],
+   "who": "Emma",
+   "s": [
+    "M: Emma is at a café with her friend. She ordered an iced coffee and sat down at a table. When her drink comes out, she takes a sip and notices something wrong. It's a hot chocolate, not an iced coffee. She checks her receipt, and it clearly says \"iced coffee.\" Emma doesn't like sweet drinks, so she wants to get the drink she ordered. In this situation, what would Emma most likely say to the clerk?"
+   ],
+   "opts": [
+    "I lost my receipt. Can you print another one?",
+    "Excuse me. Is there an empty table for two?",
+    "This isn't what I ordered. Can I have an iced coffee?",
+    "I'd like to change my order to a large hot chocolate.",
+    "Could you make this drink a little sweeter?"
+   ],
+   "ans": 3,
+   "exp": [
+    "(영수증을 잃어버렸어요. 다시 출력해 주시겠어요?) 영수증을 가지고 확인했다.",
+    "(실례합니다. 두 명 앉을 자리가 있나요?) 이미 자리에 앉아 있다.",
+    "(이건 제가 주문한 게 아니에요. 아이스커피로 주시겠어요?) 잘못 나온 음료를 주문한 것으로 바꿔 달라고 하는 말이 알맞다.",
+    "(주문을 큰 핫초코로 바꾸고 싶어요.) 핫초코는 잘못 나온 음료이다.",
+    "(이 음료를 조금 더 달게 해 주시겠어요?) Emma는 단 음료를 좋아하지 않는다."
+   ],
+   "ev": [
+    [
+     "①",
+     "She checks her receipt"
+    ],
+    [
+     "②",
+     "sat down at a table"
+    ],
+    [
+     "③",
+     "she wants to get the drink she ordered"
+    ],
+    [
+     "④",
+     "It's a hot chocolate"
+    ],
+    [
+     "⑤",
+     "Emma doesn't like sweet drinks"
+    ]
+   ],
+   "kb": [
+    [
+     "상황 마무리",
+     "In this situation, what would ~ say?",
+     "이 상황에서 ~은 뭐라고 말할까요?"
+    ],
+    [
+     "한 모금 마시다",
+     "take a sip",
+     "한 모금 마시다"
+    ],
+    [
+     "주문한 것",
+     "what I ordered",
+     "내가 주문한 것"
+    ],
+    [
+     "알아차리다",
+     "notice",
+     "알아차리다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Emma is at a café with her friend.",
+     "Emma는 친구와 함께 카페에 있습니다."
+    ],
+    [
+     "M",
+     "She ordered an iced coffee and sat down at a table.",
+     "그녀는 아이스커피를 주문하고 자리에 앉았습니다."
+    ],
+    [
+     "M",
+     "When her drink comes out, she {takes a sip} and notices something wrong.",
+     "음료가 나오자 한 모금 마셔 보고 뭔가 잘못된 것을 알아차립니다."
+    ],
+    [
+     "M",
+     "It's a hot chocolate, not an iced coffee.",
+     "그것은 아이스커피가 아니라 핫초코입니다."
+    ],
+    [
+     "M",
+     "She checks her receipt, and it clearly says \"iced coffee.\"",
+     "영수증을 확인해 보니 분명히 \"아이스커피\"라고 쓰여 있습니다."
+    ],
+    [
+     "M",
+     "Emma doesn't like sweet drinks, so she wants to {get the drink she ordered}.",
+     "Emma는 단 음료를 좋아하지 않아서 자신이 주문한 음료를 받고 싶습니다."
+    ],
+    [
+     "M",
+     "{In this situation}, what would Emma most likely say to the clerk?",
+     "이 상황에서 Emma는 점원에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Mr. Wilson이 Tina에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "You're a great writer. Why don't you give it a try?",
+    "넌 훌륭한 작가야. 한번 해 보는 게 어떠니?"
+   ],
+   "who": "Mr. Wilson",
+   "s": [
+    "W: Mr. Wilson is an English teacher, and Tina is one of his students. Tina writes very well, but she is too shy to show her writing to others. One day, Mr. Wilson hears about a writing contest for students. He thinks it will be a good chance for Tina to gain confidence. When he tells her about it, Tina says that she's not good enough to win. Mr. Wilson wants to encourage her to enter the contest. In this situation, what would Mr. Wilson most likely say to Tina?"
+   ],
+   "opts": [
+    "You're a great writer. Why don't you give it a try?",
+    "Congratulations! You won first prize in the contest.",
+    "Can you tell me when the contest is held?",
+    "You should speak louder in English class.",
+    "I'm sorry, but you can't enter the contest."
+   ],
+   "ans": 1,
+   "exp": [
+    "(넌 훌륭한 작가야. 한번 해 보는 게 어떠니?) 대회에 나가 보라고 격려하는 말이 알맞다.",
+    "(축하해! 네가 대회에서 1등을 했어.) 아직 대회에 나가지 않았다.",
+    "(대회가 언제 열리는지 말해 줄래?) 대회 소식은 선생님이 알려 주었다.",
+    "(영어 시간에 더 크게 말해야 해.) 수줍음은 글을 보여 주는 것과 관련된다.",
+    "(미안하지만 넌 대회에 나갈 수 없어.) 나가라고 격려하려는 상황과 반대이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "encourage her to enter the contest"
+    ],
+    [
+     "②",
+     "a writing contest for students"
+    ],
+    [
+     "③",
+     "he tells her about it"
+    ],
+    [
+     "④",
+     "she is too shy"
+    ]
+   ],
+   "kb": [
+    [
+     "너무 ~해서 못 하다",
+     "too shy to ~",
+     "너무 수줍어서 ~하지 못하는"
+    ],
+    [
+     "자신감 얻다",
+     "gain confidence",
+     "자신감을 얻다"
+    ],
+    [
+     "격려하다",
+     "encourage A to ~",
+     "A에게 ~하라고 격려하다"
+    ],
+    [
+     "권하기",
+     "Why don't you give it a try?",
+     "한번 해 보는 게 어때?"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Mr. Wilson is an English teacher, and Tina is one of his students.",
+     "Wilson 선생님은 영어 교사이고, Tina는 그의 학생 중 한 명입니다."
+    ],
+    [
+     "W",
+     "Tina writes very well, but she is too shy to show her writing to others.",
+     "Tina는 글을 아주 잘 쓰지만, 너무 수줍어서 다른 사람에게 보여 주지 못합니다."
+    ],
+    [
+     "W",
+     "One day, Mr. Wilson {hears about} a writing contest for students.",
+     "어느 날 Wilson 선생님은 학생 글쓰기 대회 소식을 듣습니다."
+    ],
+    [
+     "W",
+     "He thinks it will be a good chance for Tina to {gain confidence}.",
+     "그는 Tina가 자신감을 얻을 좋은 기회라고 생각합니다."
+    ],
+    [
+     "W",
+     "When he tells her about it, Tina says that she's not good enough to win.",
+     "그가 대회 이야기를 하자 Tina는 자신이 상을 받을 만큼 잘하지 못한다고 말합니다."
+    ],
+    [
+     "W",
+     "Mr. Wilson wants to {encourage} her {to} enter the contest.",
+     "Wilson 선생님은 대회에 나가 보라고 그녀를 격려하고 싶습니다."
+    ],
+    [
+     "W",
+     "In this situation, what would Mr. Wilson most likely say to Tina?",
+     "이 상황에서 Wilson 선생님은 Tina에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Jason이 Mia에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "Could you turn the music down? I can hear it.",
+    "음악 소리 좀 줄여 줄래? 나한테도 들려."
+   ],
+   "who": "Jason",
+   "s": [
+    "M: Jason and Mia are classmates, and they study together in the library. Today, Mia is listening to music with her earphones. The volume is so high that Jason can hear the music, too. He tries to focus on his book, but he can't. Other students also look at her with annoyed faces. But Mia doesn't notice it at all. So, Jason wants to ask Mia to lower the volume. In this situation, what would Jason most likely say to Mia?"
+   ],
+   "opts": [
+    "Let's take a break and get something to eat.",
+    "What's the title of the song you're listening to?",
+    "Please be quiet. You're talking too loudly.",
+    "Can I borrow your earphones for a minute?",
+    "Could you turn the music down? I can hear it."
+   ],
+   "ans": 5,
+   "exp": [
+    "(잠깐 쉬면서 뭐 좀 먹자.) 쉬자는 말은 나오지 않았다.",
+    "(지금 듣는 노래 제목이 뭐야?) 노래에 관심이 있는 상황이 아니다.",
+    "(조용히 해 줘. 너무 크게 말하고 있어.) Mia는 말하는 것이 아니라 음악을 듣고 있다.",
+    "(이어폰 잠깐 빌려줄래?) 이어폰을 빌리려는 상황이 아니다.",
+    "(음악 소리 좀 줄여 줄래? 나한테도 들려.) 소리를 줄여 달라고 부탁하는 말이 알맞다."
+   ],
+   "ev": [
+    [
+     "②",
+     "listening to music"
+    ],
+    [
+     "③",
+     "The volume is so high"
+    ],
+    [
+     "④",
+     "with her earphones"
+    ],
+    [
+     "⑤",
+     "Jason wants to ask Mia to lower the volume"
+    ]
+   ],
+   "kb": [
+    [
+     "정도 말하기",
+     "so ~ that ...",
+     "너무 ~해서 …하다"
+    ],
+    [
+     "집중하다",
+     "focus on ~",
+     "~에 집중하다"
+    ],
+    [
+     "부탁하다",
+     "ask A to ~",
+     "A에게 ~해 달라고 부탁하다"
+    ],
+    [
+     "전혀 ~ 않다",
+     "not ~ at all",
+     "전혀 ~하지 않다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Jason and Mia are classmates, and they study together in the library.",
+     "Jason과 Mia는 같은 반 친구이고, 도서관에서 함께 공부합니다."
+    ],
+    [
+     "M",
+     "Today, Mia is listening to music with her earphones.",
+     "오늘 Mia는 이어폰으로 음악을 듣고 있습니다."
+    ],
+    [
+     "M",
+     "The volume is so high that Jason can hear the music, too.",
+     "소리가 너무 커서 Jason에게도 음악이 들립니다."
+    ],
+    [
+     "M",
+     "He tries to {focus on} his book, but he can't.",
+     "그는 책에 집중하려고 하지만 할 수가 없습니다."
+    ],
+    [
+     "M",
+     "Other students also {look at her with annoyed faces}.",
+     "다른 학생들도 짜증 난 얼굴로 그녀를 쳐다봅니다."
+    ],
+    [
+     "M",
+     "But Mia doesn't notice it at all.",
+     "하지만 Mia는 전혀 알아차리지 못합니다."
+    ],
+    [
+     "M",
+     "So, Jason wants to {ask} Mia {to lower} the volume.",
+     "그래서 Jason은 Mia에게 소리를 줄여 달라고 부탁하고 싶습니다."
+    ],
+    [
+     "M",
+     "In this situation, what would Jason most likely say to Mia?",
+     "이 상황에서 Jason은 Mia에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Sophia가 여동생에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Please get my permission before you wear my clothes.",
+    "내 옷을 입기 전에 허락을 받아 줘."
+   ],
+   "who": "Sophia",
+   "s": [
+    "W: Sophia and her younger sister, Lily, share a room. This morning, Sophia wanted to wear her white sweater to a friend's birthday party. But when she took it out of the closet, there was a big ketchup stain on it. Lily said that she wore it yesterday and forgot to tell Sophia. This isn't the first time that Lily has worn Sophia's clothes without asking. Sophia wants to tell Lily to ask her first before wearing her clothes. In this situation, what would Sophia most likely say to Lily?"
+   ],
+   "opts": [
+    "You look great in white. You should buy it.",
+    "I'm sorry. I'll wash your sweater right away.",
+    "Please get my permission before you wear my clothes.",
+    "Do you want to go to the birthday party with me?",
+    "Let's clean our closet together this weekend."
+   ],
+   "ans": 3,
+   "exp": [
+    "(넌 흰색이 잘 어울려. 그거 사.) 옷을 칭찬하는 상황이 아니다.",
+    "(미안해. 네 스웨터를 바로 빨아 줄게.) Lily가 할 만한 말이다.",
+    "(내 옷을 입기 전에 허락을 받아 줘.) 옷을 입기 전에 먼저 물어보라고 하는 말이 알맞다.",
+    "(나랑 같이 생일 파티에 갈래?) 파티에 초대하려는 상황이 아니다.",
+    "(이번 주말에 같이 옷장을 정리하자.) 옷장 정리에 대한 말은 없다."
+   ],
+   "ev": [
+    [
+     "①",
+     "her white sweater"
+    ],
+    [
+     "②",
+     "a big ketchup stain"
+    ],
+    [
+     "③",
+     "ask her first before wearing her clothes"
+    ],
+    [
+     "④",
+     "a friend's birthday party"
+    ],
+    [
+     "⑤",
+     "out of the closet"
+    ]
+   ],
+   "kb": [
+    [
+     "잊다",
+     "forget to ~",
+     "~할 것을 잊다"
+    ],
+    [
+     "처음이 아님",
+     "This isn't the first time that ~",
+     "~한 것은 이번이 처음이 아니다"
+    ],
+    [
+     "묻지 않고",
+     "without asking",
+     "묻지 않고"
+    ],
+    [
+     "허락받다",
+     "get one's permission",
+     "~의 허락을 받다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Sophia and her younger sister, Lily, share a room.",
+     "Sophia와 여동생 Lily는 방을 함께 씁니다."
+    ],
+    [
+     "W",
+     "This morning, Sophia wanted to wear her white sweater to a friend's birthday party.",
+     "오늘 아침 Sophia는 친구 생일 파티에 흰 스웨터를 입고 가고 싶었습니다."
+    ],
+    [
+     "W",
+     "But when she took it out of the closet, there was a big ketchup {stain} on it.",
+     "하지만 옷장에서 꺼내 보니 큰 케첩 얼룩이 있었습니다."
+    ],
+    [
+     "W",
+     "Lily said that she wore it yesterday and {forgot to} tell Sophia.",
+     "Lily는 어제 그 옷을 입었고 Sophia에게 말하는 것을 잊었다고 했습니다."
+    ],
+    [
+     "W",
+     "This isn't the first time that Lily has worn Sophia's clothes {without asking}.",
+     "Lily가 묻지 않고 Sophia의 옷을 입은 것은 이번이 처음이 아닙니다."
+    ],
+    [
+     "W",
+     "Sophia wants to tell Lily to ask her first before wearing her clothes.",
+     "Sophia는 자기 옷을 입기 전에 먼저 물어보라고 Lily에게 말하고 싶습니다."
+    ],
+    [
+     "W",
+     "In this situation, what would Sophia most likely say to Lily?",
+     "이 상황에서 Sophia는 Lily에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "다음 상황 설명을 듣고, Daniel의 어머니가 Daniel에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Nothing is more important than your health. Skip this game.",
+    "네 건강보다 중요한 건 없어. 이번 경기는 쉬렴."
+   ],
+   "who": "Daniel's mother",
+   "s": [
+    "M: Daniel is a middle school student who loves soccer. He has a big game this Sunday, so he practices every day. But on Friday, he twists his ankle while running. The doctor says that he has to rest for at least a week. Daniel tells his mother that he will play in the game anyway. She understands how much the game means to him, but she worries that his ankle may get worse. So, she wants to tell him that his health should come first. In this situation, what would Daniel's mother most likely say to Daniel?"
+   ],
+   "opts": [
+    "Practice makes perfect. You need to train harder.",
+    "Good luck on Sunday! I'll come and cheer for you.",
+    "Don't be sad. I'm sure your team will win the next game.",
+    "You should go to see a doctor as soon as possible.",
+    "Nothing is more important than your health. Skip this game."
+   ],
+   "ans": 5,
+   "exp": [
+    "(연습이 완벽을 만들지. 더 열심히 훈련해야 해.) 쉬어야 하는 상황과 반대이다.",
+    "(일요일에 행운을 빈다! 응원하러 갈게.) 경기에 나가는 것을 걱정하고 있다.",
+    "(슬퍼하지 마. 다음 경기는 분명 너희 팀이 이길 거야.) 경기는 아직 열리지 않았다.",
+    "(가능한 한 빨리 병원에 가야 해.) 이미 의사에게 진료를 받았다.",
+    "(네 건강보다 중요한 건 없어. 이번 경기는 쉬렴.) 건강이 먼저라고 말하고 싶어 하므로 경기를 쉬라는 말이 알맞다."
+   ],
+   "ev": [
+    [
+     "①",
+     "he has to rest for at least a week"
+    ],
+    [
+     "②",
+     "he will play in the game anyway"
+    ],
+    [
+     "③",
+     "a big game this Sunday"
+    ],
+    [
+     "④",
+     "The doctor says"
+    ],
+    [
+     "⑤",
+     "his health should come first"
+    ]
+   ],
+   "kb": [
+    [
+     "발목 삐다",
+     "twist one's ankle",
+     "발목을 삐다"
+    ],
+    [
+     "중요한 의미",
+     "mean a lot to ~",
+     "~에게 큰 의미가 있다"
+    ],
+    [
+     "나빠지다",
+     "get worse",
+     "더 나빠지다"
+    ],
+    [
+     "최우선",
+     "come first",
+     "가장 중요하다, 먼저이다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Daniel is a middle school student who loves soccer.",
+     "Daniel은 축구를 아주 좋아하는 중학생입니다."
+    ],
+    [
+     "M",
+     "He has a big game this Sunday, so he practices every day.",
+     "이번 일요일에 큰 경기가 있어서 매일 연습합니다."
+    ],
+    [
+     "M",
+     "But on Friday, he {twists his ankle} while running.",
+     "그런데 금요일에 달리다가 발목을 삡니다."
+    ],
+    [
+     "M",
+     "The doctor says that he has to rest for at least a week.",
+     "의사는 적어도 일주일은 쉬어야 한다고 말합니다."
+    ],
+    [
+     "M",
+     "Daniel tells his mother that he will play in the game {anyway}.",
+     "Daniel은 어머니에게 그래도 경기에 나가겠다고 말합니다."
+    ],
+    [
+     "M",
+     "She understands how much the game {means to} him, but she worries that his ankle may {get worse}.",
+     "어머니는 그 경기가 그에게 얼마나 중요한지 이해하지만, 발목이 더 나빠질까 봐 걱정합니다."
+    ],
+    [
+     "M",
+     "So, she wants to tell him that his health should come first.",
+     "그래서 건강이 먼저라고 말해 주고 싶습니다."
+    ],
+    [
+     "M",
+     "In this situation, what would Daniel's mother most likely say to Daniel?",
+     "이 상황에서 Daniel의 어머니는 Daniel에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Rachel이 Mr. Kim에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Do you have anything less expensive than this?",
+    "이보다 덜 비싼 곳이 있나요?"
+   ],
+   "who": "Rachel",
+   "s": [
+    "W: Rachel is a university student who is looking for a place to live. Mr. Kim, a real estate agent, shows her a small apartment near her school. The apartment is clean and close to the subway station. Rachel likes it a lot, but the rent is higher than she expected. She has a limited budget, so she can't pay that much every month. So, she wants to ask Mr. Kim to show her a cheaper place. In this situation, what would Rachel most likely say to Mr. Kim?"
+   ],
+   "opts": [
+    "This is perfect. When can I move in?",
+    "Do you have anything less expensive than this?",
+    "How long does it take to get to the school?",
+    "I'd like to live closer to the subway station.",
+    "Could you clean the apartment before I come?"
+   ],
+   "ans": 2,
+   "exp": [
+    "(완벽해요. 언제 이사 올 수 있나요?) 월세가 비싸서 계약할 수 없다.",
+    "(이보다 덜 비싼 곳이 있나요?) 더 싼 곳을 보여 달라고 부탁하는 말이 알맞다.",
+    "(학교까지 얼마나 걸리나요?) 학교 근처라고 했다.",
+    "(지하철역에 더 가까운 곳에 살고 싶어요.) 이미 지하철역에서 가깝다.",
+    "(제가 오기 전에 아파트를 청소해 주시겠어요?) 아파트는 깨끗하다."
+   ],
+   "ev": [
+    [
+     "①",
+     "she can't pay that much"
+    ],
+    [
+     "②",
+     "show her a cheaper place"
+    ],
+    [
+     "③",
+     "near her school"
+    ],
+    [
+     "④",
+     "close to the subway station"
+    ],
+    [
+     "⑤",
+     "The apartment is clean"
+    ]
+   ],
+   "kb": [
+    [
+     "구하다",
+     "look for a place to live",
+     "살 곳을 구하다"
+    ],
+    [
+     "예상보다",
+     "higher than she expected",
+     "그녀가 예상한 것보다 높은"
+    ],
+    [
+     "정해진 예산",
+     "a limited budget",
+     "제한된 예산"
+    ],
+    [
+     "더 싼 것 묻기",
+     "Do you have anything less expensive?",
+     "덜 비싼 것이 있나요?"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Rachel is a university student who is looking for a place to live.",
+     "Rachel은 살 집을 구하고 있는 대학생입니다."
+    ],
+    [
+     "W",
+     "Mr. Kim, a real estate agent, shows her a small apartment near her school.",
+     "부동산 중개인 김 씨가 학교 근처의 작은 아파트를 보여 줍니다."
+    ],
+    [
+     "W",
+     "The apartment is clean and close to the subway station.",
+     "아파트는 깨끗하고 지하철역에서 가깝습니다."
+    ],
+    [
+     "W",
+     "Rachel likes it a lot, but the rent is {higher than she expected}.",
+     "Rachel은 아주 마음에 들지만 월세가 생각보다 비쌉니다."
+    ],
+    [
+     "W",
+     "She has {a limited budget}, so she can't pay that much every month.",
+     "예산이 정해져 있어서 매달 그만큼 낼 수가 없습니다."
+    ],
+    [
+     "W",
+     "So, she wants to ask Mr. Kim to show her a cheaper place.",
+     "그래서 더 싼 곳을 보여 달라고 김 씨에게 부탁하고 싶습니다."
+    ],
+    [
+     "W",
+     "In this situation, what would Rachel most likely say to Mr. Kim?",
+     "이 상황에서 Rachel은 김 씨에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "다음 상황 설명을 듣고, Leo가 Anna에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "Don't worry. I'll finish the report, so get some rest.",
+    "걱정하지 마. 내가 보고서를 끝낼 테니 좀 쉬어."
+   ],
+   "who": "Leo",
+   "s": [
+    "M: Leo and Anna are working on a science project together. They have to hand in the report this Friday. They agreed that Leo would do the experiment and Anna would write the report. Leo finished the experiment on Monday, but on Thursday, Anna calls him. She says that she has a high fever and hasn't finished the report. She feels very sorry and doesn't know what to do. Leo has some free time tonight, so he wants to offer to complete the rest of the report. In this situation, what would Leo most likely say to Anna?"
+   ],
+   "opts": [
+    "Let's ask the teacher to change our partners.",
+    "I'm so sorry. I couldn't finish the experiment on time.",
+    "Why didn't you call me earlier? I'm so angry.",
+    "Don't worry. I'll finish the report, so get some rest.",
+    "You should do the experiment again tomorrow."
+   ],
+   "ans": 4,
+   "exp": [
+    "(선생님께 짝을 바꿔 달라고 하자.) 짝을 바꾸려는 상황이 아니다.",
+    "(정말 미안해. 실험을 제때 끝내지 못했어.) 끝내지 못한 것은 Anna의 보고서이다.",
+    "(왜 더 일찍 전화 안 했어? 정말 화가 나.) 화내려는 것이 아니라 도우려고 한다.",
+    "(걱정하지 마. 내가 보고서를 끝낼 테니 좀 쉬어.) 나머지 보고서를 자신이 끝내겠다고 제안하는 말이 알맞다.",
+    "(내일 실험을 다시 해야 해.) 실험은 이미 끝났다."
+   ],
+   "ev": [
+    [
+     "②",
+     "hasn't finished the report"
+    ],
+    [
+     "③",
+     "he wants to offer"
+    ],
+    [
+     "④",
+     "complete the rest of the report"
+    ],
+    [
+     "⑤",
+     "Leo finished the experiment on Monday"
+    ]
+   ],
+   "kb": [
+    [
+     "제출하다",
+     "hand in",
+     "제출하다"
+    ],
+    [
+     "열이 나다",
+     "have a high fever",
+     "열이 많이 나다"
+    ],
+    [
+     "제안하다",
+     "offer to ~",
+     "~하겠다고 제안하다"
+    ],
+    [
+     "나머지",
+     "the rest of ~",
+     "~의 나머지"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Leo and Anna are working on a science project together.",
+     "Leo와 Anna는 함께 과학 과제를 하고 있습니다."
+    ],
+    [
+     "M",
+     "They have to {hand in} the report this Friday.",
+     "이번 금요일까지 보고서를 내야 합니다."
+    ],
+    [
+     "M",
+     "They agreed that Leo would do the experiment and Anna would write the report.",
+     "Leo가 실험을 하고 Anna가 보고서를 쓰기로 했습니다."
+    ],
+    [
+     "M",
+     "Leo finished the experiment on Monday, but on Thursday, Anna calls him.",
+     "Leo는 월요일에 실험을 끝냈는데, 목요일에 Anna가 전화를 합니다."
+    ],
+    [
+     "M",
+     "She says that she {has a high fever} and hasn't finished the report.",
+     "열이 많이 나서 보고서를 다 쓰지 못했다고 합니다."
+    ],
+    [
+     "M",
+     "She feels very sorry and doesn't know what to do.",
+     "그녀는 매우 미안해하며 어떻게 해야 할지 모릅니다."
+    ],
+    [
+     "M",
+     "Leo has some free time tonight, so he wants to offer to {complete the rest of} the report.",
+     "Leo는 오늘 밤 시간이 있어서 보고서의 나머지를 자신이 끝내겠다고 제안하고 싶습니다."
+    ],
+    [
+     "M",
+     "In this situation, what would Leo most likely say to Anna?",
+     "이 상황에서 Leo는 Anna에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Olivia가 Ben에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "How about going on Sunday instead of Saturday?",
+    "토요일 말고 일요일에 가는 게 어때?"
+   ],
+   "who": "Olivia",
+   "s": [
+    "W: Olivia and Ben are planning to climb a mountain this Saturday. They have been waiting for this day for a month. On Friday night, Olivia checks the weather forecast. It says that there will be a thunderstorm on Saturday, but Sunday will be sunny. She thinks climbing in a storm is too dangerous. She knows that Ben is free on Sunday, too. So, she wants to suggest going one day later. In this situation, what would Olivia most likely say to Ben?"
+   ],
+   "opts": [
+    "How about going on Sunday instead of Saturday?",
+    "Let's go shopping for hiking boots tonight.",
+    "I can't go climbing because I'm busy on Sunday.",
+    "The view from the top of the mountain is great.",
+    "Don't forget to bring an umbrella on Saturday."
+   ],
+   "ans": 1,
+   "exp": [
+    "(토요일 말고 일요일에 가는 게 어때?) 하루 늦게 가자고 제안하는 말이 알맞다.",
+    "(오늘 밤에 등산화 사러 가자.) 등산화에 대한 말은 없다.",
+    "(일요일에 바빠서 등산을 못 가.) 일요일에 가자고 하려는 상황이다.",
+    "(산 정상에서 보는 경치가 멋져.) 아직 산에 오르지 않았다.",
+    "(토요일에 우산 가져오는 거 잊지 마.) 토요일에는 위험해서 가지 않으려고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "suggest going one day later"
+    ],
+    [
+     "④",
+     "planning to climb a mountain"
+    ],
+    [
+     "⑤",
+     "is too dangerous"
+    ]
+   ],
+   "kb": [
+    [
+     "계획하다",
+     "plan to ~",
+     "~할 계획이다"
+    ],
+    [
+     "일기 예보",
+     "weather forecast",
+     "일기 예보"
+    ],
+    [
+     "제안하다",
+     "suggest ~ing",
+     "~하자고 제안하다"
+    ],
+    [
+     "대신",
+     "instead of ~",
+     "~ 대신에"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Olivia and Ben are planning to climb a mountain this Saturday.",
+     "Olivia와 Ben은 이번 토요일에 등산을 할 계획입니다."
+    ],
+    [
+     "W",
+     "They have been waiting for this day for a month.",
+     "그들은 이날을 한 달 동안 기다려 왔습니다."
+    ],
+    [
+     "W",
+     "On Friday night, Olivia {checks the weather forecast}.",
+     "금요일 밤, Olivia는 일기 예보를 확인합니다."
+    ],
+    [
+     "W",
+     "It says that there will be a thunderstorm on Saturday, but Sunday will be sunny.",
+     "토요일에는 천둥 번개가 치지만 일요일은 맑을 거라고 합니다."
+    ],
+    [
+     "W",
+     "She thinks climbing in a storm {is too dangerous}.",
+     "그녀는 폭풍우 속에서 등산하는 것은 너무 위험하다고 생각합니다."
+    ],
+    [
+     "W",
+     "She knows that Ben is free on Sunday, too.",
+     "Ben이 일요일에도 시간이 있다는 것을 알고 있습니다."
+    ],
+    [
+     "W",
+     "So, she wants to suggest going one day later.",
+     "그래서 하루 늦게 가자고 제안하고 싶습니다."
+    ],
+    [
+     "W",
+     "In this situation, what would Olivia most likely say to Ben?",
+     "이 상황에서 Olivia는 Ben에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Henry가 옆자리 여자에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "M",
+    "Excuse me, but I think you're sitting in my seat.",
+    "실례지만 제 자리에 앉으신 것 같아요."
+   ],
+   "who": "Henry",
+   "s": [
+    "M: Henry is taking a train to visit his grandparents. He gets on the train and looks for his seat, 12A, by the window. But when he gets there, a woman is already sitting in it. He checks his ticket again to make sure, and it says 12A. He sees that the woman's ticket on the table says 12B. He wants to politely tell her that she is in his seat. In this situation, what would Henry most likely say to the woman?"
+   ],
+   "opts": [
+    "Can you help me find the ticket I lost?",
+    "Excuse me, but I think you're sitting in my seat.",
+    "I'm sorry. I didn't know this was your seat.",
+    "Do you know what time this train leaves?",
+    "Would you like to change seats with me?"
+   ],
+   "ans": 2,
+   "exp": [
+    "(제가 잃어버린 표를 찾는 걸 도와주실래요?) 표는 Henry가 가지고 있다.",
+    "(실례지만 제 자리에 앉으신 것 같아요.) 여자가 자기 자리에 앉아 있다고 공손하게 알리는 말이 알맞다.",
+    "(죄송해요. 여기가 당신 자리인 줄 몰랐어요.) 잘못 앉은 여자가 할 말이다.",
+    "(이 기차가 몇 시에 떠나는지 아세요?) 출발 시각을 묻는 상황이 아니다.",
+    "(저랑 자리를 바꾸시겠어요?) 자리를 바꾸자는 것이 아니라 잘못 앉았다고 말하려 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "He checks his ticket again"
+    ],
+    [
+     "②",
+     "she is in his seat"
+    ],
+    [
+     "③",
+     "a woman is already sitting in it"
+    ],
+    [
+     "④",
+     "He gets on the train"
+    ]
+   ],
+   "kb": [
+    [
+     "타다",
+     "get on ~",
+     "~에 타다"
+    ],
+    [
+     "확실히 하다",
+     "make sure",
+     "확실히 하다"
+    ],
+    [
+     "공손하게",
+     "politely",
+     "공손하게"
+    ],
+    [
+     "조심스레 말하기",
+     "Excuse me, but I think ~",
+     "실례지만 ~인 것 같아요"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Henry is taking a train to visit his grandparents.",
+     "Henry는 조부모님을 뵈러 기차를 타고 가고 있습니다."
+    ],
+    [
+     "M",
+     "He {gets on} the train and looks for his seat, 12A, by the window.",
+     "그는 기차에 올라 창가 쪽 자신의 자리인 12A를 찾습니다."
+    ],
+    [
+     "M",
+     "But when he gets there, a woman is already sitting in it.",
+     "하지만 그곳에 가 보니 한 여자가 이미 앉아 있습니다."
+    ],
+    [
+     "M",
+     "He checks his ticket again to {make sure}, and it says 12A.",
+     "확실히 하려고 표를 다시 확인해 보니 12A라고 쓰여 있습니다."
+    ],
+    [
+     "M",
+     "He sees that the woman's ticket on the table says 12B.",
+     "그는 탁자 위에 놓인 여자의 표에 12B라고 적힌 것을 봅니다."
+    ],
+    [
+     "M",
+     "He wants to {politely} tell her that she is in his seat.",
+     "그는 여자가 자기 자리에 앉아 있다고 공손하게 말하고 싶습니다."
+    ],
+    [
+     "M",
+     "In this situation, what would Henry most likely say to the woman?",
+     "이 상황에서 Henry는 여자에게 뭐라고 말할까요?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "다음 상황 설명을 듣고, Chloe가 James에게 할 말로 가장 적절한 것을 고르시오.",
+   "after": [
+    "W",
+    "Relax. You practiced hard, so you'll be great.",
+    "긴장 풀어. 열심히 연습했으니까 잘할 거야."
+   ],
+   "who": "Chloe",
+   "s": [
+    "W: Chloe and James are members of the school drama club. They will perform a play in front of the whole school tomorrow. James has the leading role, and he has practiced for two months. However, he is so nervous that he can't eat anything. He keeps saying, \"What if I forget my lines?\" Chloe knows that he has never made a mistake during practice. So, she wants to tell him that he will do well. In this situation, what would Chloe most likely say to James?"
+   ],
+   "opts": [
+    "Let's have dinner together after the practice.",
+    "You keep forgetting your lines. Practice more.",
+    "I want to play the leading role this time.",
+    "Relax. You practiced hard, so you'll be great.",
+    "You did a wonderful job in the play today."
+   ],
+   "ans": 4,
+   "exp": [
+    "(연습 끝나고 같이 저녁 먹자.) 저녁 약속을 하려는 상황이 아니다.",
+    "(넌 계속 대사를 잊어버려. 더 연습해.) 연습 때 실수한 적이 없다.",
+    "(이번에는 내가 주인공을 하고 싶어.) 주인공은 James가 맡았다.",
+    "(긴장 풀어. 열심히 연습했으니까 잘할 거야.) 긴장한 James에게 잘할 거라고 안심시키는 말이 알맞다.",
+    "(오늘 연극에서 정말 잘했어.) 공연은 내일이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "he can't eat anything"
+    ],
+    [
+     "②",
+     "he has never made a mistake"
+    ],
+    [
+     "③",
+     "James has the leading role"
+    ],
+    [
+     "④",
+     "she wants to tell him that he will do well"
+    ],
+    [
+     "⑤",
+     "the whole school tomorrow"
+    ]
+   ],
+   "kb": [
+    [
+     "주인공",
+     "the leading role",
+     "주인공 역"
+    ],
+    [
+     "걱정 말하기",
+     "What if I forget my lines?",
+     "대사를 잊으면 어떡하지?"
+    ],
+    [
+     "계속 ~하다",
+     "keep ~ing",
+     "계속 ~하다"
+    ],
+    [
+     "안심시키기",
+     "Relax.",
+     "긴장 풀어"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Chloe and James are members of the school drama club.",
+     "Chloe와 James는 학교 연극 동아리 부원입니다."
+    ],
+    [
+     "W",
+     "They will perform a play in front of the whole school tomorrow.",
+     "그들은 내일 전교생 앞에서 연극을 공연합니다."
+    ],
+    [
+     "W",
+     "James has {the leading role}, and he has practiced for two months.",
+     "James는 주인공을 맡았고 두 달 동안 연습했습니다."
+    ],
+    [
+     "W",
+     "However, he is so nervous that he can't eat anything.",
+     "하지만 너무 긴장해서 아무것도 먹지 못합니다."
+    ],
+    [
+     "W",
+     "He keeps saying, \"What if I forget my lines?\"",
+     "그는 계속 \"대사를 잊으면 어떡하지?\"라고 말합니다."
+    ],
+    [
+     "W",
+     "Chloe knows that he has never made a mistake {during practice}.",
+     "Chloe는 그가 연습하는 동안 한 번도 실수한 적이 없다는 것을 압니다."
+    ],
+    [
+     "W",
+     "So, she wants to tell him that he will do well.",
+     "그래서 잘할 거라고 말해 주고 싶습니다."
+    ],
+    [
+     "W",
+     "In this situation, what would Chloe most likely say to James?",
+     "이 상황에서 Chloe는 James에게 뭐라고 말할까요?"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1202 @@
+{
+ "title": "유형 06 언급되지 않은 내용·불일치하는 내용",
+ "type": "유형 06",
+ "typeName": "언급되지 않은 내용·불일치하는 내용",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, Harbor Film Festival에 관해 언급되지 않은 것을 고르시오.",
+   "s": [
+    "W: Tony, have you heard about the Harbor Film Festival?",
+    "M: No, I haven't. What is it?",
+    "W: It's a festival for movies made by students. It'll be held at the City Arts Center.",
+    "M: Sounds interesting. When does it start?",
+    "W: It starts on May 10th and lasts for five days.",
+    "M: How many movies will they show?",
+    "W: About thirty. You can also meet the directors after the movies.",
+    "M: Great! How can I get tickets?",
+    "W: You can buy them online. They're selling fast.",
+    "M: Then let's buy them tonight."
+   ],
+   "opts": [
+    "장소",
+    "기간",
+    "상영 편 수",
+    "표 구입 방법",
+    "수상작"
+   ],
+   "ans": 5,
+   "exp": [
+    "City Arts Center에서 열린다고 한다.",
+    "5월 10일부터 5일 동안이라고 한다.",
+    "30편쯤 상영한다고 한다.",
+    "온라인으로 살 수 있다고 한다.",
+    "상이나 수상작에 대한 말은 나오지 않는다."
+   ],
+   "ev": [
+    [
+     "①",
+     "at the City Arts Center"
+    ],
+    [
+     "②",
+     "on May 10th and lasts for five days"
+    ],
+    [
+     "③",
+     "About thirty"
+    ],
+    [
+     "④",
+     "buy them online"
+    ]
+   ],
+   "kb": [
+    [
+     "개최",
+     "It'll be held at ~",
+     "~에서 열릴 거야"
+    ],
+    [
+     "기간",
+     "last for five days",
+     "5일 동안 계속되다"
+    ],
+    [
+     "들어 봤는지 묻기",
+     "Have you heard about ~?",
+     "~에 대해 들어 봤어?"
+    ],
+    [
+     "제안하기",
+     "Let's ~",
+     "~하자"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Tony, have you heard about the Harbor Film Festival?",
+     "Tony, Harbor Film Festival이라고 들어 봤어?"
+    ],
+    [
+     "M",
+     "No, I haven't. What is it?",
+     "아니. 그게 뭐야?"
+    ],
+    [
+     "W",
+     "It's a festival for movies made by students. {It'll be held} at the City Arts Center.",
+     "학생들이 만든 영화 축제야. City Arts Center에서 열려."
+    ],
+    [
+     "M",
+     "Sounds interesting. When does it start?",
+     "재미있겠다. 언제 시작해?"
+    ],
+    [
+     "W",
+     "It starts on May 10th and {lasts for} five days.",
+     "5월 10일에 시작해서 5일 동안 해."
+    ],
+    [
+     "M",
+     "How many movies will they show?",
+     "영화를 몇 편 상영해?"
+    ],
+    [
+     "W",
+     "About thirty. You can also meet the directors after the movies.",
+     "30편쯤. 영화가 끝난 뒤에 감독들도 만날 수 있어."
+    ],
+    [
+     "M",
+     "Great! How can I get tickets?",
+     "좋다! 표는 어떻게 구해?"
+    ],
+    [
+     "W",
+     "You can {buy them online}. They're {selling fast}.",
+     "온라인으로 살 수 있어. 빨리 팔리고 있대."
+    ],
+    [
+     "M",
+     "Then let's buy them tonight.",
+     "그럼 오늘 밤에 사자."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, Pine Hill Library에 관해 언급되지 않은 것을 고르시오.",
+   "s": [
+    "M: Hi, Hana. Where are you going?",
+    "W: I'm going to Pine Hill Library. It opened last week.",
+    "M: Oh, the new one? Where is it?",
+    "W: It's right next to the post office.",
+    "M: That's close. What's it like inside?",
+    "W: It has a children's room, a café, and a garden on the roof.",
+    "M: A roof garden? I want to go there. Is it open late?",
+    "W: Yes, until ten on weekdays and six on weekends.",
+    "M: Good. How many books can I borrow at a time?",
+    "W: Up to seven books for two weeks.",
+    "M: Cool. Can I come with you?"
+   ],
+   "opts": [
+    "위치",
+    "보유 도서 수",
+    "시설",
+    "운영 시간",
+    "대출 가능 권수"
+   ],
+   "ans": 2,
+   "exp": [
+    "우체국 바로 옆이라고 한다.",
+    "한 번에 빌릴 수 있는 권수만 나오고, 도서관에 책이 몇 권 있는지는 나오지 않는다.",
+    "어린이 방, 카페, 옥상 정원이 있다고 한다.",
+    "평일은 10시, 주말은 6시까지라고 한다.",
+    "2주 동안 일곱 권까지라고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "right next to the post office"
+    ],
+    [
+     "③",
+     "a children's room, a café, and a garden"
+    ],
+    [
+     "④",
+     "until ten on weekdays"
+    ],
+    [
+     "⑤",
+     "Up to seven books"
+    ]
+   ],
+   "kb": [
+    [
+     "위치",
+     "right next to ~",
+     "~ 바로 옆에"
+    ],
+    [
+     "느낌 묻기",
+     "What's it like inside?",
+     "안은 어때?"
+    ],
+    [
+     "한 번에",
+     "at a time",
+     "한 번에"
+    ],
+    [
+     "최대",
+     "up to seven",
+     "일곱까지"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, Hana. Where are you going?",
+     "안녕, 하나야. 어디 가?"
+    ],
+    [
+     "W",
+     "I'm going to Pine Hill Library. It {opened} last week.",
+     "Pine Hill Library에 가. 지난주에 문을 열었어."
+    ],
+    [
+     "M",
+     "Oh, the new one? Where is it?",
+     "아, 새로 생긴 데? 어디에 있어?"
+    ],
+    [
+     "W",
+     "It's {right next to} the post office.",
+     "우체국 바로 옆이야."
+    ],
+    [
+     "M",
+     "That's close. What's it like inside?",
+     "가깝네. 안은 어때?"
+    ],
+    [
+     "W",
+     "It has a children's room, a café, and a garden on the roof.",
+     "어린이 방, 카페, 그리고 옥상 정원이 있어."
+    ],
+    [
+     "M",
+     "A roof garden? I want to go there. Is it open late?",
+     "옥상 정원? 가 보고 싶다. 늦게까지 열어?"
+    ],
+    [
+     "W",
+     "Yes, until ten on weekdays and six on weekends.",
+     "응, 평일은 열 시까지, 주말은 여섯 시까지야."
+    ],
+    [
+     "M",
+     "Good. How many books can I borrow {at a time}?",
+     "좋네. 한 번에 책을 몇 권 빌릴 수 있어?"
+    ],
+    [
+     "W",
+     "Up to seven books for two weeks.",
+     "2주 동안 일곱 권까지."
+    ],
+    [
+     "M",
+     "Cool. Can I {come with you}?",
+     "좋다. 같이 가도 돼?"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, Dr. Emma Reed에 관해 언급되지 않은 것을 고르시오.",
+   "s": [
+    "W: What are you reading, Jack?",
+    "M: It's an article about Dr. Emma Reed. She's coming to our school next month.",
+    "W: Who is she?",
+    "M: She's a scientist who studies whales. She was born in New Zealand.",
+    "W: Whales? How did she get interested in them?",
+    "M: When she was ten, she saved a baby whale with her father.",
+    "W: What a story! Has she written any books?",
+    "M: Yes, her best-known book is Songs of the Sea.",
+    "W: I think I saw it in the library. What is she doing these days?",
+    "M: She's making a documentary about blue whales.",
+    "W: I can't wait to meet her."
+   ],
+   "opts": [
+    "출생지",
+    "고래에 관심을 갖게 된 계기",
+    "대표 저서",
+    "출신 대학",
+    "최근 활동"
+   ],
+   "ans": 4,
+   "exp": [
+    "뉴질랜드에서 태어났다고 한다.",
+    "열 살 때 아버지와 새끼 고래를 구해 주었다고 한다.",
+    "Songs of the Sea라고 한다.",
+    "어느 대학을 나왔는지는 나오지 않는다.",
+    "대왕고래에 관한 다큐멘터리를 만들고 있다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "was born in New Zealand"
+    ],
+    [
+     "②",
+     "she saved a baby whale"
+    ],
+    [
+     "③",
+     "her best-known book"
+    ],
+    [
+     "⑤",
+     "making a documentary"
+    ]
+   ],
+   "kb": [
+    [
+     "출생",
+     "be born in ~",
+     "~에서 태어나다"
+    ],
+    [
+     "계기 묻기",
+     "How did she get interested in ~?",
+     "어떻게 ~에 관심을 갖게 됐어?"
+    ],
+    [
+     "대표작",
+     "best-known",
+     "가장 잘 알려진"
+    ],
+    [
+     "요즘",
+     "these days",
+     "요즘"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "What are you reading, Jack?",
+     "뭐 읽고 있어, Jack?"
+    ],
+    [
+     "M",
+     "It's an article about Dr. Emma Reed. She's coming to our school next month.",
+     "Emma Reed 박사님에 관한 기사야. 다음 달에 우리 학교에 오시거든."
+    ],
+    [
+     "W",
+     "Who is she?",
+     "누군데?"
+    ],
+    [
+     "M",
+     "She's a scientist who studies whales. She {was born in} New Zealand.",
+     "고래를 연구하는 과학자야. 뉴질랜드에서 태어나셨어."
+    ],
+    [
+     "W",
+     "Whales? {How did she get interested in} them?",
+     "고래? 어떻게 고래에 관심을 갖게 되셨대?"
+    ],
+    [
+     "M",
+     "When she was ten, she saved a baby whale with her father.",
+     "열 살 때 아버지와 함께 새끼 고래를 구해 주셨대."
+    ],
+    [
+     "W",
+     "What a story! Has she written any books?",
+     "굉장한 이야기네! 쓴 책도 있어?"
+    ],
+    [
+     "M",
+     "Yes, {her best-known book} is Songs of the Sea.",
+     "응, 가장 유명한 책은 Songs of the Sea야."
+    ],
+    [
+     "W",
+     "I think I saw it in the library. What is she doing these days?",
+     "도서관에서 본 것 같아. 요즘은 뭘 하셔?"
+    ],
+    [
+     "M",
+     "She's {making a documentary} about blue whales.",
+     "대왕고래에 관한 다큐멘터리를 만들고 계셔."
+    ],
+    [
+     "W",
+     "I can't wait to meet her.",
+     "빨리 만나 뵙고 싶다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, Green Kitchen Class에 관해 언급되지 않은 것을 고르시오.",
+   "s": [
+    "M: Welcome to the community center. How may I help you?",
+    "W: Hi. I'd like to know about the Green Kitchen Class.",
+    "M: Sure. It's a cooking class that teaches vegetable dishes.",
+    "W: Good. I'm trying to eat healthy food. Who teaches it?",
+    "M: Chef Maria Lopez. She has her own restaurant.",
+    "W: Wow. How many people are in a class?",
+    "M: It's a small class. Only eight people can join.",
+    "W: That's nice. How much is it?",
+    "M: It's $60 for four lessons, and that includes all the ingredients.",
+    "W: Do I need to bring anything?",
+    "M: Just bring an apron, please."
+   ],
+   "opts": [
+    "수업 요일",
+    "강사",
+    "정원",
+    "수강료",
+    "준비물"
+   ],
+   "ans": 1,
+   "exp": [
+    "무슨 요일에 수업하는지는 나오지 않는다.",
+    "Maria Lopez 요리사가 가르친다고 한다.",
+    "여덟 명만 참여할 수 있다고 한다.",
+    "네 번 수업에 $60라고 한다.",
+    "앞치마만 가져오면 된다고 한다."
+   ],
+   "ev": [
+    [
+     "②",
+     "Chef Maria Lopez"
+    ],
+    [
+     "③",
+     "Only eight people can join"
+    ],
+    [
+     "④",
+     "It's $60 for four lessons"
+    ],
+    [
+     "⑤",
+     "bring an apron"
+    ]
+   ],
+   "kb": [
+    [
+     "정보 요청하기",
+     "I'd like to know about ~",
+     "~에 대해 알고 싶어요"
+    ],
+    [
+     "포함하다",
+     "include all the ingredients",
+     "모든 재료를 포함하다"
+    ],
+    [
+     "노력 중",
+     "I'm trying to ~",
+     "~하려고 노력 중이야"
+    ],
+    [
+     "준비물 묻기",
+     "Do I need to bring anything?",
+     "가져와야 할 게 있나요?"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Welcome to the community center. How may I help you?",
+     "주민 센터에 오신 것을 환영합니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "W",
+     "Hi. I'd like to know about the Green Kitchen Class.",
+     "안녕하세요. Green Kitchen Class에 대해 알고 싶어요."
+    ],
+    [
+     "M",
+     "Sure. It's a cooking class that teaches vegetable dishes.",
+     "네. 채소 요리를 가르치는 요리 수업이에요."
+    ],
+    [
+     "W",
+     "Good. I'm trying to eat healthy food. Who teaches it?",
+     "좋네요. 건강한 음식을 먹으려고 노력 중이거든요. 누가 가르치나요?"
+    ],
+    [
+     "M",
+     "Chef Maria Lopez. She has her own restaurant.",
+     "Maria Lopez 요리사요. 자기 식당도 있는 분이에요."
+    ],
+    [
+     "W",
+     "Wow. How many people are in a class?",
+     "와. 한 반에 몇 명인가요?"
+    ],
+    [
+     "M",
+     "It's a small class. {Only eight people can join}.",
+     "소규모예요. 여덟 명만 참여할 수 있어요."
+    ],
+    [
+     "W",
+     "That's nice. How much is it?",
+     "좋네요. 수강료는 얼마예요?"
+    ],
+    [
+     "M",
+     "It's $60 for four lessons, and that {includes} all the ingredients.",
+     "네 번 수업에 60달러이고, 모든 재료비가 포함돼 있어요."
+    ],
+    [
+     "W",
+     "Do I need to bring anything?",
+     "가져와야 할 게 있나요?"
+    ],
+    [
+     "M",
+     "{Just} bring an apron, please.",
+     "앞치마만 가져오세요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "대화를 듣고, Sky Bridge에 관해 언급되지 않은 것을 고르시오.",
+   "s": [
+    "W: Peter, where did you take this picture? The view is amazing.",
+    "M: I took it on Sky Bridge. I went there last weekend.",
+    "W: It looks really high. How high is it?",
+    "M: It's about 150 meters above the river.",
+    "W: Weren't you scared?",
+    "M: A little. The floor is made of glass, so you can see the water below.",
+    "W: Oh, my! When was it built?",
+    "M: It was built in 2019. It took three years to finish.",
+    "W: How did you get there?",
+    "M: There's a shuttle bus from the train station. It runs every thirty minutes.",
+    "W: I should go there with my family."
+   ],
+   "opts": [
+    "높이",
+    "바닥 재료",
+    "입장료",
+    "완공 시기",
+    "가는 방법"
+   ],
+   "ans": 3,
+   "exp": [
+    "강에서 150미터쯤 위에 있다고 한다.",
+    "바닥이 유리로 되어 있다고 한다.",
+    "입장료 이야기는 나오지 않는다.",
+    "2019년에 지어졌다고 한다.",
+    "기차역에서 셔틀버스가 다닌다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "about 150 meters above the river"
+    ],
+    [
+     "②",
+     "The floor is made of glass"
+    ],
+    [
+     "④",
+     "built in 2019"
+    ],
+    [
+     "⑤",
+     "a shuttle bus from the train station"
+    ]
+   ],
+   "kb": [
+    [
+     "높이 묻기",
+     "How high is it?",
+     "얼마나 높아?"
+    ],
+    [
+     "재료",
+     "be made of glass",
+     "유리로 만들어지다"
+    ],
+    [
+     "건설",
+     "be built in ~",
+     "~년에 지어지다"
+    ],
+    [
+     "운행 간격",
+     "run every thirty minutes",
+     "30분마다 다니다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Peter, where did you take this picture? The view is amazing.",
+     "Peter, 이 사진 어디서 찍었어? 경치가 놀랍다."
+    ],
+    [
+     "M",
+     "I took it on Sky Bridge. I went there last weekend.",
+     "Sky Bridge에서 찍었어. 지난 주말에 갔었어."
+    ],
+    [
+     "W",
+     "It looks really high. {How high is it}?",
+     "정말 높아 보인다. 얼마나 높아?"
+    ],
+    [
+     "M",
+     "It's about 150 meters above the river.",
+     "강에서 150미터쯤 위에 있어."
+    ],
+    [
+     "W",
+     "Weren't you scared?",
+     "안 무서웠어?"
+    ],
+    [
+     "M",
+     "A little. {The floor is made of glass}, so you can see the water below.",
+     "조금. 바닥이 유리로 되어 있어서 아래로 물이 보이거든."
+    ],
+    [
+     "W",
+     "Oh, my! When was it built?",
+     "세상에! 언제 지어졌어?"
+    ],
+    [
+     "M",
+     "It was built in 2019. It took three years to finish.",
+     "2019년에 지어졌어. 완성하는 데 3년이 걸렸대."
+    ],
+    [
+     "W",
+     "How did you get there?",
+     "거기 어떻게 갔어?"
+    ],
+    [
+     "M",
+     "There's a shuttle bus from the train station. It {runs every} thirty minutes.",
+     "기차역에서 셔틀버스가 있어. 30분마다 다녀."
+    ],
+    [
+     "W",
+     "I should go there with my family.",
+     "나도 가족이랑 가 봐야겠다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "Kids' Science Camp에 관한 다음 내용을 듣고, 일치하지 않는 것을 고르시오.",
+   "s": [
+    "W: Hello, parents! Are you looking for a fun summer activity for your children? Then send them to Kids' Science Camp! The camp will be held from July 20th to July 24th at Bakersfield College. It is open to children between eight and twelve. They will build robots, make volcanoes, and look at the stars at night. The fee is $150, and it includes lunch and a camp T-shirt. You can sign up only on our website, and you must do so by July 10th. For more information, please call us at the college. Thank you."
+   ],
+   "opts": [
+    "대학교에서 5일 동안 열린다.",
+    "8세에서 12세 어린이가 참가할 수 있다.",
+    "밤에 별을 관찰하는 활동이 있다.",
+    "참가비에 점심과 티셔츠가 포함된다.",
+    "전화로 신청할 수 있다."
+   ],
+   "ans": 5,
+   "exp": [
+    "7월 20일부터 24일까지 5일 동안 Bakersfield 대학에서 열린다.",
+    "8세에서 12세 어린이에게 열려 있다고 한다.",
+    "밤에 별을 본다고 한다.",
+    "점심과 캠프 티셔츠가 포함된다고 한다.",
+    "신청은 웹사이트에서만 가능하다. 전화는 더 많은 정보가 필요할 때 하는 것이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "from July 20th to July 24th"
+    ],
+    [
+     "②",
+     "between eight and twelve"
+    ],
+    [
+     "③",
+     "look at the stars at night"
+    ],
+    [
+     "④",
+     "includes lunch and a camp T-shirt"
+    ],
+    [
+     "⑤",
+     "sign up only on our website"
+    ]
+   ],
+   "kb": [
+    [
+     "개최",
+     "will be held from ~ to ...",
+     "~부터 …까지 열리다"
+    ],
+    [
+     "참가 대상",
+     "be open to ~",
+     "~가 참가할 수 있다"
+    ],
+    [
+     "신청하다",
+     "sign up",
+     "신청하다"
+    ],
+    [
+     "문의 안내",
+     "For more information",
+     "더 많은 정보를 원하시면"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello, parents! Are you looking for a fun summer activity for your children?",
+     "안녕하세요, 학부모님! 자녀를 위한 즐거운 여름 활동을 찾고 계신가요?"
+    ],
+    [
+     "W",
+     "Then send them to Kids' Science Camp!",
+     "그렇다면 Kids' Science Camp에 보내 주세요!"
+    ],
+    [
+     "W",
+     "The camp {will be held} from July 20th to July 24th at Bakersfield College.",
+     "캠프는 7월 20일부터 24일까지 Bakersfield 대학에서 열립니다."
+    ],
+    [
+     "W",
+     "It {is open to} children between eight and twelve.",
+     "8세에서 12세 어린이가 참가할 수 있습니다."
+    ],
+    [
+     "W",
+     "They will build robots, make volcanoes, and look at the stars at night.",
+     "아이들은 로봇을 만들고, 화산을 만들고, 밤에는 별을 관찰합니다."
+    ],
+    [
+     "W",
+     "The fee is $150, and it includes lunch and a camp T-shirt.",
+     "참가비는 150달러이며, 점심과 캠프 티셔츠가 포함됩니다."
+    ],
+    [
+     "W",
+     "You can {sign up} only on our website, and you must do so by July 10th.",
+     "신청은 웹사이트에서만 가능하며, 7월 10일까지 하셔야 합니다."
+    ],
+    [
+     "W",
+     "{For more information}, please call us at the college. Thank you.",
+     "더 많은 정보가 필요하시면 대학으로 전화 주세요. 감사합니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "Lakeside Night Market에 관한 다음 내용을 듣고, 일치하지 않는 것을 고르시오.",
+   "s": [
+    "M: Good evening, listeners. Are you tired of spending your weekends at home? Then come to the Lakeside Night Market! It opens every Friday and Saturday evening from April to October. You can enjoy food from more than fifteen countries. Local artists also sell their own jewelry and paintings. There is live music by the lake at eight o'clock every night. Please remember that most shops accept only cash. Parking is not free, so we recommend that you take the subway. Don't miss this chance to have a great night!"
+   ],
+   "opts": [
+    "4월부터 10월까지 열린다.",
+    "15개가 넘는 나라의 음식을 맛볼 수 있다.",
+    "지역 예술가들이 만든 작품을 판다.",
+    "대부분의 가게에서 현금만 받는다.",
+    "무료로 주차할 수 있다."
+   ],
+   "ans": 5,
+   "exp": [
+    "4월부터 10월까지 금요일과 토요일 저녁에 열린다.",
+    "15개가 넘는 나라의 음식을 즐길 수 있다고 한다.",
+    "지역 예술가들이 장신구와 그림을 판다고 한다.",
+    "대부분의 가게가 현금만 받는다고 한다.",
+    "주차는 무료가 아니라서 지하철을 권한다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "from April to October"
+    ],
+    [
+     "②",
+     "more than fifteen countries"
+    ],
+    [
+     "③",
+     "Local artists also sell"
+    ],
+    [
+     "④",
+     "accept only cash"
+    ],
+    [
+     "⑤",
+     "Parking is not free"
+    ]
+   ],
+   "kb": [
+    [
+     "지겨움",
+     "be tired of ~ing",
+     "~하는 데 싫증이 나다"
+    ],
+    [
+     "권하기",
+     "We recommend that you ~",
+     "~하시기를 권합니다"
+    ],
+    [
+     "받다",
+     "accept only cash",
+     "현금만 받다"
+    ],
+    [
+     "놓치지 말라고 하기",
+     "Don't miss this chance.",
+     "이 기회를 놓치지 마세요"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Good evening, listeners. {Are you tired of} spending your weekends at home?",
+     "안녕하세요, 청취자 여러분. 주말을 집에서만 보내는 게 지겨우신가요?"
+    ],
+    [
+     "M",
+     "Then come to the Lakeside Night Market!",
+     "그렇다면 Lakeside Night Market으로 오세요!"
+    ],
+    [
+     "M",
+     "It opens every Friday and Saturday evening {from} April {to} October.",
+     "4월부터 10월까지 매주 금요일과 토요일 저녁에 열립니다."
+    ],
+    [
+     "M",
+     "You can enjoy food from more than fifteen countries.",
+     "15개가 넘는 나라의 음식을 즐기실 수 있습니다."
+    ],
+    [
+     "M",
+     "Local artists also sell their own jewelry and paintings.",
+     "지역 예술가들이 직접 만든 장신구와 그림도 판매합니다."
+    ],
+    [
+     "M",
+     "There is {live music} by the lake at eight o'clock every night.",
+     "매일 밤 8시에는 호숫가에서 라이브 음악이 있습니다."
+    ],
+    [
+     "M",
+     "Please remember that most shops {accept only cash}.",
+     "대부분의 가게가 현금만 받는다는 점을 기억해 주세요."
+    ],
+    [
+     "M",
+     "Parking is not free, so we recommend that you take the subway.",
+     "주차는 무료가 아니니 지하철 이용을 권해 드립니다."
+    ],
+    [
+     "M",
+     "{Don't miss} this chance to have a great night!",
+     "멋진 밤을 보낼 기회를 놓치지 마세요!"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "Westwood High School Book Drive에 관한 다음 내용을 듣고, 일치하지 않는 것을 고르시오.",
+   "s": [
+    "W: Good morning, students. This is Sarah Kim, president of the book club. Next week, we're having the Westwood High School Book Drive. We'll collect used books from Monday to Friday. You can drop your books off in the box in front of the cafeteria. We need storybooks and picture books, but please don't bring textbooks. All the books will be sent to a children's hospital in our town. If you donate five books or more, you'll get a free movie ticket. Last year, we collected over 800 books. Let's make it 1,000 this year!"
+   ],
+   "opts": [
+    "월요일부터 금요일까지 진행된다.",
+    "급식실 앞에 있는 상자에 책을 넣으면 된다.",
+    "교과서도 기부할 수 있다.",
+    "모은 책은 어린이 병원에 보낸다.",
+    "다섯 권 이상 기부하면 영화표를 받는다."
+   ],
+   "ans": 3,
+   "exp": [
+    "월요일부터 금요일까지 헌책을 모은다고 한다.",
+    "급식실 앞 상자에 넣으면 된다고 한다.",
+    "교과서는 가져오지 말아 달라고 한다.",
+    "지역 어린이 병원에 보낸다고 한다.",
+    "다섯 권 이상 기부하면 무료 영화표를 준다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "from Monday to Friday"
+    ],
+    [
+     "②",
+     "in front of the cafeteria"
+    ],
+    [
+     "③",
+     "please don't bring textbooks"
+    ],
+    [
+     "④",
+     "sent to a children's hospital"
+    ],
+    [
+     "⑤",
+     "a free movie ticket"
+    ]
+   ],
+   "kb": [
+    [
+     "가져다 두다",
+     "drop ~ off",
+     "~을 가져다 놓다"
+    ],
+    [
+     "기부하다",
+     "donate",
+     "기부하다"
+    ],
+    [
+     "자제 부탁하기",
+     "Please don't bring ~",
+     "~은 가져오지 말아 주세요"
+    ],
+    [
+     "목표 말하기",
+     "Let's make it 1,000!",
+     "1,000권을 채워 봅시다!"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Good morning, students. This is Sarah Kim, president of the book club.",
+     "안녕하세요, 학생 여러분. 독서 동아리 회장 Sarah Kim입니다."
+    ],
+    [
+     "W",
+     "Next week, we're having the Westwood High School Book Drive.",
+     "다음 주에 Westwood 고등학교 책 모으기 행사를 합니다."
+    ],
+    [
+     "W",
+     "We'll collect used books from Monday to Friday.",
+     "월요일부터 금요일까지 헌책을 모을 거예요."
+    ],
+    [
+     "W",
+     "You can {drop} your books {off} in the box in front of the cafeteria.",
+     "책은 급식실 앞 상자에 넣어 주시면 됩니다."
+    ],
+    [
+     "W",
+     "We need storybooks and picture books, but {please don't bring} textbooks.",
+     "이야기책과 그림책이 필요하지만, 교과서는 가져오지 말아 주세요."
+    ],
+    [
+     "W",
+     "All the books will be sent to a children's hospital in our town.",
+     "모은 책은 모두 우리 지역 어린이 병원에 보낼 예정입니다."
+    ],
+    [
+     "W",
+     "If you {donate} five books or more, you'll get a free movie ticket.",
+     "다섯 권 이상 기부하면 무료 영화표를 드려요."
+    ],
+    [
+     "W",
+     "Last year, we collected over 800 books. {Let's make it} 1,000 this year!",
+     "작년에는 800권 넘게 모았어요. 올해는 1,000권을 채워 봅시다!"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "실전",
+   "prompt": "Riverside Marathon에 관한 다음 내용을 듣고, 일치하지 않는 것을 고르시오.",
+   "s": [
+    "M: Attention, runners! The tenth Riverside Marathon is just around the corner. It will take place on Sunday, October 3rd. There are two courses this year: 5 kilometers and 10 kilometers. The race starts at City Hall and ends at Riverside Park. Anyone can join, but children under ten must run with a parent. Every runner who finishes the race will receive a medal. All the money from the race will be used to plant trees along the river. Sign up today and run for a greener city!"
+   ],
+   "opts": [
+    "10월 첫째 일요일인 3일에 열린다.",
+    "세 가지 코스 중에서 고를 수 있다.",
+    "시청에서 출발한다.",
+    "10세 미만 어린이는 부모와 함께 달려야 한다.",
+    "완주한 사람은 모두 메달을 받는다."
+   ],
+   "ans": 2,
+   "exp": [
+    "10월 3일 일요일에 열린다고 한다.",
+    "올해는 5킬로미터와 10킬로미터, 두 코스만 있다고 한다.",
+    "시청에서 출발해 Riverside Park에서 끝난다고 한다.",
+    "열 살 미만 어린이는 부모와 함께 달려야 한다고 한다.",
+    "완주한 모든 참가자가 메달을 받는다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "on Sunday, October 3rd"
+    ],
+    [
+     "②",
+     "two courses this year"
+    ],
+    [
+     "③",
+     "starts at City Hall"
+    ],
+    [
+     "④",
+     "children under ten must run with a parent"
+    ],
+    [
+     "⑤",
+     "will receive a medal"
+    ]
+   ],
+   "kb": [
+    [
+     "임박함",
+     "be just around the corner",
+     "코앞으로 다가오다"
+    ],
+    [
+     "개최되다",
+     "take place",
+     "열리다, 개최되다"
+    ],
+    [
+     "받다",
+     "receive a medal",
+     "메달을 받다"
+    ],
+    [
+     "용도",
+     "be used to ~",
+     "~하는 데 쓰이다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Attention, runners! The tenth Riverside Marathon {is just around the corner}.",
+     "달리기를 좋아하시는 여러분, 주목해 주세요! 제10회 Riverside Marathon이 코앞으로 다가왔습니다."
+    ],
+    [
+     "M",
+     "It will take place on Sunday, October 3rd.",
+     "10월 3일 일요일에 열립니다."
+    ],
+    [
+     "M",
+     "There are {two courses} this year: 5 kilometers and 10 kilometers.",
+     "올해는 5킬로미터와 10킬로미터, 두 코스가 있습니다."
+    ],
+    [
+     "M",
+     "The race starts at City Hall and {ends at} Riverside Park.",
+     "시청에서 출발해 Riverside Park에서 끝납니다."
+    ],
+    [
+     "M",
+     "{Anyone can join}, but children under ten must run with a parent.",
+     "누구나 참가할 수 있지만, 열 살 미만 어린이는 부모와 함께 달려야 합니다."
+    ],
+    [
+     "M",
+     "Every runner who finishes the race will receive a medal.",
+     "완주한 모든 참가자는 메달을 받습니다."
+    ],
+    [
+     "M",
+     "All the money from the race will be used to plant trees along the river.",
+     "대회 수익금은 모두 강변에 나무를 심는 데 쓰입니다."
+    ],
+    [
+     "M",
+     "Sign up today and {run for a greener city}!",
+     "오늘 신청하시고 더 푸른 도시를 위해 달려 주세요!"
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "고난도",
+   "prompt": "Mango Phone Repair Service에 관한 다음 내용을 듣고, 일치하지 않는 것을 고르시오.",
+   "s": [
+    "W: Did you drop your phone? Don't panic! Mango Phone Repair Service is here to help. We've been fixing phones in this city for twelve years. We repair phones of all brands, not just the popular ones. It usually takes less than an hour to change a screen. If you're too busy to visit us, we'll come to your home or office for $10. After the repair, we offer a six-month guarantee. We're open every day, even on holidays. Students can get 15% off with their student ID. Call us now!"
+   ],
+   "opts": [
+    "12년 동안 휴대폰을 수리해 왔다.",
+    "모든 브랜드의 휴대폰을 수리한다.",
+    "출장 수리는 무료이다.",
+    "수리 후 6개월 동안 보증해 준다.",
+    "학생증이 있으면 할인을 받는다."
+   ],
+   "ans": 3,
+   "exp": [
+    "이 도시에서 12년 동안 수리해 왔다고 한다.",
+    "모든 브랜드의 휴대폰을 수리한다고 한다.",
+    "집이나 사무실로 찾아가는 데 $10를 받는다고 한다.",
+    "6개월 보증을 제공한다고 한다.",
+    "학생증이 있으면 15% 할인된다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "for twelve years"
+    ],
+    [
+     "②",
+     "phones of all brands"
+    ],
+    [
+     "③",
+     "for $10"
+    ],
+    [
+     "④",
+     "a six-month guarantee"
+    ],
+    [
+     "⑤",
+     "15% off with their student ID"
+    ]
+   ],
+   "kb": [
+    [
+     "안심시키기",
+     "Don't panic!",
+     "당황하지 마세요!"
+    ],
+    [
+     "걸리는 시간",
+     "It takes less than an hour to ~",
+     "~하는 데 한 시간도 안 걸린다"
+    ],
+    [
+     "너무 ~해서 못 하다",
+     "too busy to visit",
+     "너무 바빠서 방문할 수 없는"
+    ],
+    [
+     "보증",
+     "offer a guarantee",
+     "보증을 제공하다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Did you drop your phone? {Don't panic}! Mango Phone Repair Service is here to help.",
+     "휴대폰을 떨어뜨리셨나요? 당황하지 마세요! Mango Phone Repair Service가 도와드립니다."
+    ],
+    [
+     "W",
+     "We've been fixing phones in this city for twelve years.",
+     "저희는 이 도시에서 12년 동안 휴대폰을 수리해 왔습니다."
+    ],
+    [
+     "W",
+     "We repair phones {of all brands}, not just the popular ones.",
+     "인기 있는 제품뿐 아니라 모든 브랜드의 휴대폰을 수리합니다."
+    ],
+    [
+     "W",
+     "{It usually takes} less than an hour to change a screen.",
+     "화면 교체는 보통 한 시간도 걸리지 않습니다."
+    ],
+    [
+     "W",
+     "If you're too busy to visit us, we'll come to your home or office for $10.",
+     "너무 바빠서 방문하기 어려우시면, 10달러에 댁이나 사무실로 찾아갑니다."
+    ],
+    [
+     "W",
+     "After the repair, we {offer} a six-month {guarantee}.",
+     "수리 후에는 6개월 동안 품질을 보증해 드립니다."
+    ],
+    [
+     "W",
+     "We're open every day, even on holidays.",
+     "공휴일에도 매일 문을 엽니다."
+    ],
+    [
+     "W",
+     "Students can get 15% off with their student ID. Call us now!",
+     "학생은 학생증을 보여 주면 15% 할인받을 수 있습니다. 지금 전화 주세요!"
+    ]
+   ]
+  }
+ ]
+}
