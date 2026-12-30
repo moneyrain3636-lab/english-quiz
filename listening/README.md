@@ -6,6 +6,7 @@
 - `schedule.json` 날짜별 배정. `password`는 모든 학생의 해설 암호
 - `sets/<세트ID>/` `set.json`(문제·대본)과 `q01.mp3`…(음원). 세트ID: `t<유형 두 자리>-s<세트 번호>`
 
+- `version` `quiz.html`을 고치면 이 값도 바꾼다 (학생 브라우저에 저장된 옛 화면이 열리는 것을 막음)
 - `submitUrl` 제출을 받는 Apps Script 웹 앱 주소. 구글 시트 "듣기평가 과제 제출"로만 저장된다 (코드: `tools/submit_receiver.gs`)
 
 ## 매주 변형문제 넣기

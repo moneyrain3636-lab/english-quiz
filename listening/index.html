@@ -79,7 +79,7 @@ function day(){
   if(!it.length){ $("day").innerHTML=t+'<p class="msg">이 날은 등록된 듣기가 없습니다.</p>'; return; }
   if(sel>T&&!preview()){ $("day").innerHTML=t+'<p class="msg">🔒 이 날짜가 되면 열립니다.</p>'; return; }
   $("day").innerHTML=t+it.map(x=>{ const s=doneOf(sel,x);
-    return `<div class="it"><div><b>${esc(x.type)} ${esc(x.label)}</b><small>${esc(x.typeName)} · ${x.count}문항${s?" · 제출 완료 "+s:""}</small></div><a class="go ${s?"re":""}" href="quiz.html?d=${sel}&set=${encodeURIComponent(x.set)}">🎧 ${s?"다시 보기":"듣기 시작"}</a></div>`;}).join("");
+    return `<div class="it"><div><b>${esc(x.type)} ${esc(x.label)}</b><small>${esc(x.typeName)} · ${x.count}문항${s?" · 제출 완료 "+s:""}</small></div><a class="go ${s?"re":""}" href="quiz.html?d=${sel}&set=${encodeURIComponent(x.set)}&v=${encodeURIComponent(CFG.version||"1")}">🎧 ${s?"다시 보기":"듣기 시작"}</a></div>`;}).join("");
 }
 const move=k=>{M+=k;if(M<1){M=12;Y--;}if(M>12){M=1;Y++;}draw();};
 $("pv").onclick=()=>move(-1);$("nx").onclick=()=>move(1);
