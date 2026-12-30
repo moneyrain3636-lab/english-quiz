@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>첫단추 듣기유형편 유형 01 대화문 문제</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--navy:#1f3a68;--blue:#2f6fd6;--red:#e01b1b;--bg:#f3f5fa;--line:#d5dbe8;--beige:#fff7e6;--green:#1a8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+/* 시작 화면 */
+#start{max-width:480px;margin:8vh auto;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+#start h1{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#start .sub{color:#667;font-size:14px;margin-bottom:26px;line-height:1.5}
+.field{text-align:left;margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:none;font-family:inherit}
+.field input:focus{border-color:var(--blue)}
+.btn-save{padding:0 16px;border:none;background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+.pw-state{font-size:13px;margin-top:6px;min-height:18px}
+.pw-state.ok{color:var(--green);font-weight:700}
+.pw-state.no{color:#c0392b}
+#startBtn{width:100%;padding:14px;font-size:18px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;margin-top:6px}
+.hint{font-size:12.5px;color:#889;margin-top:14px;line-height:1.5}
+/* 관리자 */
+.adm{margin-top:20px;padding-top:8px;border-top:1px dashed #d5dbe8}
+.adm label{font-size:13px !important;color:#99a !important;margin:8px 0 6px !important}
+.adm input{font-size:15px !important;padding:10px 12px !important}
+.adm .btn-save{background:#64748b;font-size:14px;white-space:nowrap}
+.adm .btn-save.fin{background:#dc2626}
+.adm .pw-state{font-weight:700}
+/* 메인 */
+#main{display:none;max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.topbar .who{font-weight:700;font-size:16px}
+.topbar .tot{font-size:14px}
+.topbar button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;font-size:13px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.pager button{min-width:42px;padding:8px 10px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:15px;color:var(--navy);position:relative}
+.pager button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager button .dot{position:absolute;top:-6px;right:-6px;font-size:11px;background:var(--red);color:#fff;border-radius:10px;padding:0 5px;line-height:17px}
+.pager button .dot.g{background:var(--green)}
+#pageArea{background:#fff;border-radius:16px;padding:20px 20px 12px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.phead .t{font-size:19px;font-weight:800;color:var(--navy)}
+.phead .s{font-size:13px;color:#667;margin-top:2px}
+.psum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:20px;font-weight:800;font-size:15px;border:2px solid}
+.chip.o{color:var(--red);border-color:var(--red);background:#fff1f1}
+.chip.x{color:#444;border-color:#444;background:#f1f1f1}
+.chip.n{color:#888;border-color:#ccc;background:#fafafa}
+.strip{display:flex;gap:6px;margin:0 0 14px}
+.strip .c{flex:1;height:34px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#fafafa;color:#aaa}
+.strip .c.o{border-color:var(--red);color:var(--red);background:#fff1f1}
+.strip .c.x{border-color:#444;color:#333;background:#eee}
+/* 문제 카드 */
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:16px;background:#fff}
+.card.ok{border-color:#f3b4b4}
+.card.ng{border-color:#bbb;background:#fcfcfc}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.qnum{position:relative;flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;color:var(--navy)}
+.qnum svg{position:absolute;left:-9px;top:-9px;width:74px;height:74px;pointer-events:none}
+.qbody{flex:1;min-width:0}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.type{background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tag{background:#eef3fc;color:var(--navy);font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prompt{font-weight:700;margin-bottom:8px;line-height:1.5}
+.sent{white-space:normal;background:var(--beige);border-left:5px solid var(--blue);border-radius:6px;padding:9px 14px;margin-bottom:10px;line-height:1.7;font-size:17px}
+.sent u,.opt u{text-decoration-thickness:2px;text-underline-offset:3px}
+.sp{color:var(--navy)}
+.actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:108px}
+.abtn{padding:9px 12px;border:none;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--blue)}
+.abtn:disabled{background:#c5cbd8;cursor:not-allowed}
+.abtn.exp{background:var(--green)}
+.abtn.cap{background:#7a4cc2}
+.abtn.easy{background:#fff;color:#1d6fb8;border:2px solid #7fb6e8}
+.abtn.easy.on{background:#dbeeff;color:#0b4f8a;border-color:#4a98dc}
+mark.ev{background:#cfe6ff;color:inherit;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ruby.evh rt{font-size:12px;color:#1d6fb8;font-weight:700;ruby-position:under}
+ruby.evh{ruby-position:under}
+mark.ev.x{text-decoration:underline wavy #1d6fb8;text-underline-offset:4px;text-decoration-thickness:1.5px}
+mark.ev sup{font-size:11px;font-weight:800;color:#1d6fb8;margin-left:2px}
+.kbox{margin:0 0 10px;border:2px solid #9cc7ef;border-radius:10px;background:#f3f9ff;padding:8px 12px}
+.kbox .kt{font-size:13.5px;font-weight:800;color:#1d6fb8;margin-bottom:4px}
+.kbox .kr{padding:5px 0;border-top:1px dashed #cfe2f5;line-height:1.5}
+.kbox .kt+.kr{border-top:none}
+.kbox .kl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#4a98dc;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.kbox .ke{font-weight:800;color:var(--navy);margin-right:8px}
+.kbox .km{color:#556;font-size:15px}
+.kpoint{margin-top:12px;background:#fff;border:2px dashed #8bc9a4;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.6;color:#14633a}
+.kpoint .kh{font-weight:800;font-size:15px;margin-bottom:4px}
+.kpoint .kl{padding:2px 0 2px 4px}
+.kpoint .lb{font-weight:700}
+.kpoint b{color:var(--navy)}
+.kpoint .mn{color:#556}
+.easynote{font-size:13px;color:#1d6fb8;margin:-4px 0 8px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;padding:9px 12px;border:2px solid var(--line);background:#fff;border-radius:10px;font-size:17px;line-height:1.45;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f4f8ff}
+.opt .n{font-weight:800;color:var(--navy);flex:0 0 22px}
+.opt.sel{border-color:var(--blue);background:#e6f0ff}
+.opt:disabled{cursor:default;color:#222}
+.card.ng .opt.sel{border-color:#999;background:#eee}
+.card.ok .opt.sel{border-color:var(--red);background:#fff1f1}
+.expbox{margin-top:12px;border:2px solid #cfe8d8;background:#f4fbf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.expbox .pt{background:#fff;border:1px dashed #8bc9a4;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:700;color:#14633a}
+.expbox .e{margin:4px 0;padding-left:2px}
+.expbox .e b.o{color:var(--red)}
+.expbox .e b.x{color:#555}
+.lockmsg{font-size:12px;color:#999;text-align:center}
+.pagefoot{display:flex;justify-content:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.pagefoot button{padding:11px 22px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.pagefoot .capp{background:var(--navy);color:#fff}
+.capturing .noncap{display:none !important}
+/* 선생님 결과표 */
+#reportArea{margin-top:16px}
+.report{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+.report .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.report .rh .t{font-size:20px;font-weight:800;color:var(--navy)}
+.report .rh .d{font-size:13px;color:#667}
+.report .who2{font-size:17px;font-weight:700;margin-bottom:10px}
+.rscore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.rscore .big{font-size:34px;font-weight:900;color:var(--red);padding:2px 16px;border:3px solid var(--red);border-radius:14px;background:#fff1f1}
+.rscore .big small{font-size:18px;color:#444}
+.rnote{font-size:12.5px;color:#778;margin:4px 0 12px}
+.rtbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+.rtbl th{background:var(--navy);color:#fff;padding:8px;font-size:14px}
+.rtbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.rtbl td.my{color:#444;font-weight:700}
+.rtbl td.ans{color:var(--red);font-weight:800}
+.rperfect{text-align:center;font-size:18px;font-weight:800;color:var(--red);padding:14px;border:2px dashed #f3b4b4;border-radius:12px;margin-bottom:10px}
+.rnone{font-size:14.5px;color:#555;background:#fafafa;border:1px solid #e3e6ee;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.sendBtn{display:block;width:100%;padding:14px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#e0582b;color:#fff;margin-top:6px}
+.sendBtn:disabled{background:#c5cbd8;cursor:wait}
+.sendBtn.done{background:var(--green)}
+.sendMsg{font-size:13px;text-align:center;color:#889;margin-top:6px}
+.sendMsg.ok{color:var(--green);font-weight:700;font-size:14px}
+.sendMsg.no{color:#c0392b;font-weight:700;font-size:14px}
+@media(max-width:600px){
+ .qhead{flex-wrap:wrap}
+ .actions{flex-direction:row;width:100%;min-width:0}
+ .abtn{flex:1}
+ body{font-size:16px}
+}
+.abtn.scr{background:#c77700}
+.scbox{margin-top:12px;border:2px solid #f0d9a8;background:#fffdf6;border-radius:12px;padding:12px 14px}
+.scbox .sh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.scbox .sh b{color:#8a5a00;font-size:15px}
+.scbox .sb{display:flex;gap:6px}
+.scbox .sb button{padding:7px 12px;border:2px solid #e3b75c;background:#fff;color:#8a5a00;border-radius:8px;font-weight:700;font-size:13.5px}
+.scbox .sb button.on{background:#c77700;border-color:#c77700;color:#fff}
+.scl{display:flex;gap:8px;padding:7px 0;border-top:1px dashed #ecdcb8;line-height:1.55}
+.scl .en{font-size:17px}.scl .ko{font-size:15px;color:#556}
+.scl .en,.scl .ko{border-radius:6px;padding:0 3px;width:fit-content}
+.scl mark{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}
+.scl .hid{background:#e6e9f0;color:transparent;cursor:pointer;user-select:none}
+.scl .hid mark{background:transparent}
+.scnote{font-size:13px;color:#8a7a55;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <h1>첫단추 듣기유형편 유형 01 대화문</h1>
+  <div class="sub">화자가 한 행동의 이유 · 대화문 5지선다 10문항<br>이유파악 · 빈칸추론 · 대화흐름 · 한 페이지 5문제<br>막히면 <b>Easy 모드</b>로 근거 보기<br>다 풀면 <b>스크립트 외우기</b>로 대화문 암기<br>마지막 페이지에서 <b>선생님께 캡처보내기</b></div>
+  <div class="field">
+    <label for="nameIn">학생 이름</label>
+    <div class="row"><input id="nameIn" type="text" placeholder="이름을 입력하세요" autocomplete="off"></div>
+  </div>
+  <div class="field">
+    <label for="pwIn">암호 (해설 열기용)</label>
+    <div class="row">
+      <input id="pwIn" type="password" placeholder="암호를 입력하세요" autocomplete="off">
+      <button class="btn-save" id="pwSave" type="button">저장</button>
+    </div>
+    <div class="pw-state" id="pwState"></div>
+  </div>
+  <button id="startBtn" type="button">시작하기</button>
+  <div class="hint">※ 암호를 입력하고 <b>저장</b>한 경우에만 문제를 푼 뒤 <b>정답해설</b>이 보입니다.<br>
+  ※ 같은 이름으로 다시 들어오면 이전 채점 결과가 그대로 남아 있습니다.</div>
+  <div class="adm">
+    <div class="field">
+      <label>관리자</label>
+      <div class="row" id="admRow1">
+        <input id="admIn" type="password" placeholder="관리자코드" autocomplete="off">
+        <button class="btn-save" id="admBtn" type="button">확인</button>
+      </div>
+      <div class="row" id="admRow2" style="display:none">
+        <input id="newPw" type="password" placeholder="새 암호 입력" autocomplete="off">
+        <button class="btn-save" id="pwBtn" type="button">변경</button>
+      </div>
+      <div class="pw-state" id="admMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main">
+  <div class="topbar">
+    <div class="who" id="whoTxt"></div>
+    <div class="tot" id="totTxt"></div>
+    <div><button id="homeBtn" type="button">처음 화면</button> <button id="resetBtn" type="button">전체 초기화</button></div>
+  </div>
+  <div class="pager" id="pager"></div>
+  <div id="pageArea"></div>
+  <div id="reportArea"></div>
+  <div class="pagefoot">
+    <button id="prevBtn" type="button">◀ 이전 페이지</button>
+    <button id="capPageBtn" class="capp" type="button">📷 페이지 캡처</button>
+    <button id="nextBtn" type="button">다음 페이지 ▶</button>
+  </div>
+</div>
+
+<script>
+const ADMIN = "0000";      // 관리자코드 (변경하려면 이 값을 수정)
+const PW_KEY = "cheotdanchu_listen_t01_password";
+let PASSWORD = "1234";     // 해설 암호 기본값 (관리자 화면에서 변경하면 이 브라우저에 저장됨)
+try{ const s=localStorage.getItem(PW_KEY); if(s) PASSWORD=s; }catch(e){}
+
+/* ===== 선생님 결과 자동 수집 설정 ===== */
+// ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
+//   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const TEST_NAME = "첫단추 듣기유형편 유형 01 대화문";   // 시트의 '시험명' 칸에 기록되는 이름
+
+/* ---------- 문제 데이터 ----------
+ Easy 모드 ev 항목: [표시, 본문구절, (힌트)]
+  - ["근거", "just"]        → 파란 형광펜 (어법: just·once·gone 같은 단서어, 빈칸: 앞뒤 단서 단어)
+  - ["?", "don't have"]     → 파란 형광펜 + 물결 밑줄 + ? (어법: 틀린 부분이라고 느끼게)
+  - ["", "word", "힌트"]     → 단어 밑에 파란 힌트 글씨 (어휘)
+  - ["①", "..."]            → 보기 번호별 근거 (내용일치)
+---------------------------------- */
+const QS=[
+ {
+  "t": "C",
+  "tag": "STEP 1 01번 상황 변형 · 이유파악",
+  "prompt": "다음 대화에서 여자가 남자에게 자전거를 빌려줄 수 없는 이유로 알맞은 것은?",
+  "s": [
+   "M: Jenny, can I borrow your bike this Saturday?",
+   "W: I'd like to help you out, but I'm afraid I can't.",
+   "M: Why not? Is it still broken?",
+   "W: No, I had it fixed last week. It works perfectly now.",
+   "M: Oh, are you going to use it yourself?",
+   "W: No, I'm going to stay home all day. Actually, I already promised to lend it to my cousin.",
+   "M: I see. That's okay. I'll ask Brian instead."
+  ],
+  "opts": [
+   "자전거가 고장 나서",
+   "직접 타고 나갈 예정이어서",
+   "사촌에게 빌려주기로 해서",
+   "남자가 자전거를 잘 타지 못해서",
+   "자전거를 수리점에 맡겨서"
+  ],
+  "ans": 3,
+  "exp": [
+   "남자가 ‘아직 고장 나 있어?’라고 묻지만 여자는 지난주에 고쳤다고 답한다.",
+   "직접 탈 거냐는 질문에 No라고 답하고 하루 종일 집에 있을 거라고 한다.",
+   "Actually 뒤에 진짜 이유가 나온다. 사촌에게 빌려주기로 이미 약속했다(I already promised to lend it to my cousin)고 말한다.",
+   "남자의 자전거 실력은 대화에 나오지 않는다.",
+   "수리는 지난주에 이미 끝났으므로 지금 수리점에 있지 않다."
+  ],
+  "ev": [
+   [
+    "①",
+    "I had it fixed last week"
+   ],
+   [
+    "②",
+    "stay home all day"
+   ],
+   [
+    "③",
+    "promised to lend it to my cousin"
+   ]
+  ],
+  "kb": [
+   [
+    "정중한 거절",
+    "I'd like to help you out, but I'm afraid I can't.",
+    "도와주고 싶지만 안 될 것 같아"
+   ],
+   [
+    "이유 묻기",
+    "Why not?",
+    "왜 안 돼?"
+   ],
+   [
+    "진짜 이유 꺼내기",
+    "Actually, ~",
+    "사실은 ~"
+   ],
+   [
+    "맡겨서 고치다",
+    "have it fixed",
+    "그것을 수리받다"
+   ]
+  ],
+  "sc": [
+   [
+    "M",
+    "Jenny, can I borrow your bike this Saturday?",
+    "Jenny, 이번 토요일에 네 자전거 좀 빌릴 수 있을까?"
+   ],
+   [
+    "W",
+    "{I'd like to help you out, but I'm afraid I can't}.",
+    "도와주고 싶지만, 안 될 것 같아."
+   ],
+   [
+    "M",
+    "{Why not}? Is it still broken?",
+    "왜 안 돼? 아직 고장 나 있어?"
+   ],
+   [
+    "W",
+    "No, I {had it fixed} last week. It works perfectly now.",
+    "아니, 지난주에 고쳤어. 지금은 아주 잘 돼."
+   ],
+   [
+    "M",
+    "Oh, are you going to use it yourself?",
+    "아, 네가 직접 탈 거야?"
+   ],
+   [
+    "W",
+    "No, I'm going to stay home all day. {Actually}, I already {promised to lend} it to my cousin.",
+    "아니, 난 하루 종일 집에 있을 거야. 사실은 사촌에게 빌려주기로 이미 약속했어."
+   ],
+   [
+    "M",
+    "I see. That's okay. I'll ask Brian instead.",
+    "그렇구나. 괜찮아. 대신 Brian에게 물어볼게."
+   ]
+  ]
+ },
+ {
+  "t": "A",
+  "tag": "STEP 1 02번 상황 변형 · 빈칸추론",
+  "prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+  "s": [
+   "W: Daniel! ________?",
+   "M: I have to get to the library right away.",
+   "W: The library? Do you have a test tomorrow?",
+   "M: No, my exams are already over. I have to return these books before it closes.",
+   "W: What time does it close today?",
+   "M: At six. If I'm late, I can't borrow any books for a week.",
+   "W: Then you'd better run. You only have ten minutes left."
+  ],
+  "opts": [
+   "어디에서 그 책을 빌렸니",
+   "왜 그렇게 서두르고 있니",
+   "이번 시험은 잘 봤니",
+   "왜 도서관에 가지 않았니",
+   "도서관은 몇 시에 여니"
+  ],
+  "ans": 2,
+  "exp": [
+   "책을 빌린 장소를 묻는 말인데, 남자는 지금 가야 할 곳을 말하므로 맞지 않는다.",
+   "남자가 ‘지금 당장(right away) 가야 한다’고 답하고, 여자도 끝에 뛰는 게 좋겠다고 하므로 빈칸에는 Why are you in such a hurry(왜 그렇게 서두르고 있니)가 알맞다.",
+   "시험 이야기는 그다음에 나오며, 도서관에 가야 한다는 답과 이어지지 않는다.",
+   "남자는 지금 도서관에 가는 길이므로 가지 않은 이유를 묻는 말은 어색하다.",
+   "여는 시간을 물었다면 시각을 답해야 하는데 남자는 가야 한다고만 답한다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "right away"
+   ],
+   [
+    "근거",
+    "you'd better run"
+   ],
+   [
+    "근거",
+    "only have ten minutes left"
+   ]
+  ],
+  "kb": [
+   [
+    "이유 묻기",
+    "Why are you in such a hurry?",
+    "왜 그렇게 서두르니?"
+   ],
+   [
+    "급함 나타내기",
+    "right away",
+    "지금 당장, 바로"
+   ],
+   [
+    "충고하기",
+    "You'd better + 동사원형",
+    "~하는 게 좋겠다"
+   ]
+  ],
+  "sc": [
+   [
+    "W",
+    "Daniel! {Why are you in such a hurry}?",
+    "Daniel! 왜 그렇게 서두르고 있니?"
+   ],
+   [
+    "M",
+    "I have to get to the library {right away}.",
+    "지금 당장 도서관에 가야 해."
+   ],
+   [
+    "W",
+    "The library? Do you have a test tomorrow?",
+    "도서관? 내일 시험 있어?"
+   ],
+   [
+    "M",
+    "No, my exams are already over. I have to return these books before it closes.",
+    "아니, 시험은 벌써 끝났어. 문 닫기 전에 이 책들을 반납해야 해."
+   ],
+   [
+    "W",
+    "What time does it close today?",
+    "오늘은 몇 시에 닫는데?"
+   ],
+   [
+    "M",
+    "At six. If I'm late, I can't borrow any books for a week.",
+    "여섯 시. 늦으면 일주일 동안 책을 못 빌려."
+   ],
+   [
+    "W",
+    "Then {you'd better} run. You only have ten minutes left.",
+    "그럼 뛰는 게 좋겠다. 10분밖에 안 남았어."
+   ]
+  ]
+ },
+ {
+  "t": "C",
+  "tag": "STEP 1 03번 상황 변형 · 이유파악",
+  "prompt": "다음 대화에서 남자가 아르바이트를 그만둔 이유로 알맞은 것은?",
+  "s": [
+   "W: Hey, Kevin. I heard you quit your part-time job at the bakery.",
+   "M: Yes, I quit last week.",
+   "W: How come? I thought you liked working there.",
+   "M: I did. My boss was kind, and the pay was good, too.",
+   "W: Then what was the problem? Were the hours too long?",
+   "M: No, I only worked three hours a day. But the bakery moved to another city, and it took almost two hours to get there.",
+   "W: Two hours? That's too far.",
+   "M: Right. That's why I decided to quit."
+  ],
+  "opts": [
+   "급여가 적어서",
+   "사장님과 사이가 나빠서",
+   "근무 시간이 길어서",
+   "학교 공부에 집중하려고",
+   "일하러 가는 데 오래 걸려서"
+  ],
+  "ans": 5,
+  "exp": [
+   "급여도 괜찮았다(the pay was good)고 말한다.",
+   "사장님이 친절했다(My boss was kind)고 말한다.",
+   "근무 시간이 길었냐는 질문에 No라고 답하고 하루 세 시간만 일했다고 한다.",
+   "학교 공부 이야기는 나오지 않는다.",
+   "빵집이 다른 도시로 옮겨서 가는 데 거의 두 시간이 걸렸고, That's why(그래서) 그만두기로 했다고 말한다."
+  ],
+  "ev": [
+   [
+    "①",
+    "the pay was good"
+   ],
+   [
+    "②",
+    "My boss was kind"
+   ],
+   [
+    "③",
+    "only worked three hours a day"
+   ],
+   [
+    "⑤",
+    "it took almost two hours to get there"
+   ]
+  ],
+  "kb": [
+   [
+    "이유 묻기",
+    "How come?",
+    "어째서? 왜?"
+   ],
+   [
+    "문제 묻기",
+    "Then what was the problem?",
+    "그럼 뭐가 문제였어?"
+   ],
+   [
+    "걸리는 시간",
+    "It takes + 시간 + to ~",
+    "~하는 데 (시간)이 걸리다"
+   ],
+   [
+    "이유 → 결과",
+    "That's why ~",
+    "그래서 ~한 거야"
+   ]
+  ],
+  "sc": [
+   [
+    "W",
+    "Hey, Kevin. I heard you quit your part-time job at the bakery.",
+    "안녕, Kevin. 빵집 아르바이트를 그만뒀다고 들었어."
+   ],
+   [
+    "M",
+    "Yes, I quit last week.",
+    "응, 지난주에 그만뒀어."
+   ],
+   [
+    "W",
+    "{How come}? I thought you liked working there.",
+    "어째서? 거기서 일하는 거 좋아하는 줄 알았는데."
+   ],
+   [
+    "M",
+    "I did. My boss was kind, and the pay was good, too.",
+    "좋아했지. 사장님도 친절하셨고 급여도 괜찮았어."
+   ],
+   [
+    "W",
+    "{Then what was the problem}? Were the hours too long?",
+    "그럼 뭐가 문제였어? 근무 시간이 너무 길었어?"
+   ],
+   [
+    "M",
+    "No, I only worked three hours a day. But the bakery moved to another city, and {it took} almost two hours {to get there}.",
+    "아니, 하루에 세 시간만 일했어. 그런데 빵집이 다른 도시로 옮겨서 가는 데 거의 두 시간이 걸렸어."
+   ],
+   [
+    "W",
+    "Two hours? That's too far.",
+    "두 시간? 너무 멀다."
+   ],
+   [
+    "M",
+    "Right. {That's why} I decided to quit.",
+    "맞아. 그래서 그만두기로 한 거야."
+   ]
+  ]
+ },
+ {
+  "t": "F",
+  "tag": "STEP 1 04번 상황 변형 · 대화흐름",
+  "prompt": "다음 대화의 (A)~(C)를 순서대로 알맞게 배열한 것은?",
+  "s": [
+   "M: Hi, Sophie. You look upset. What's the matter?",
+   "(A) W: No, there were plenty of seats. But someone spilled coffee all over my bag.",
+   "(B) W: I had a bad morning on the subway.",
+   "(C) M: Why? Was it too crowded?",
+   "M: I'm sorry to hear that. I hope you can clean it."
+  ],
+  "opts": [
+   "(A)-(B)-(C)",
+   "(A)-(C)-(B)",
+   "(B)-(A)-(C)",
+   "(B)-(C)-(A)",
+   "(C)-(A)-(B)"
+  ],
+  "ans": 4,
+  "exp": [
+   "(A)의 No는 무언가를 묻는 질문에 대한 답인데, 앞에 예/아니요로 답할 질문이 없다.",
+   "(A)의 No는 무언가를 묻는 질문에 대한 답인데, 앞에 예/아니요로 답할 질문이 없다.",
+   "(B) 다음에 바로 (A)가 오면 여자가 연달아 말하게 되고, No가 무엇에 대한 답인지 알 수 없다.",
+   "무슨 일이냐고 묻자 (B) 지하철에서 안 좋은 일이 있었다고 하고, (C) 사람이 많았는지 묻자, (A) 아니라며 커피를 쏟은 일을 말한다. 마지막에 남자가 위로하는 흐름이 자연스럽다.",
+   "(C)가 맨 앞에 오면 남자가 연달아 말하게 되고, it이 무엇을 가리키는지 알 수 없다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "What's the matter?"
+   ],
+   [
+    "근거",
+    "No, there were plenty of seats."
+   ],
+   [
+    "근거",
+    "Was it too crowded?"
+   ]
+  ],
+  "kb": [
+   [
+    "무슨 일인지 묻기",
+    "What's the matter?",
+    "무슨 일이야?"
+   ],
+   [
+    "위로하기",
+    "I'm sorry to hear that.",
+    "정말 안됐다"
+   ],
+   [
+    "많음 나타내기",
+    "plenty of ~",
+    "많은 ~"
+   ],
+   [
+    "쏟다",
+    "spill A all over B",
+    "A를 B에 온통 쏟다"
+   ]
+  ],
+  "sc": [
+   [
+    "M",
+    "Hi, Sophie. You look upset. {What's the matter}?",
+    "안녕, Sophie. 속상해 보이네. 무슨 일이야?"
+   ],
+   [
+    "W",
+    "I had a bad morning on the subway.",
+    "오늘 아침에 지하철에서 안 좋은 일이 있었어."
+   ],
+   [
+    "M",
+    "Why? Was it too crowded?",
+    "왜? 사람이 너무 많았어?"
+   ],
+   [
+    "W",
+    "No, there were plenty of seats. But someone {spilled} coffee {all over} my bag.",
+    "아니, 자리는 많았어. 그런데 누가 내 가방에 커피를 다 쏟았어."
+   ],
+   [
+    "M",
+    "{I'm sorry to hear that}. I hope you can clean it.",
+    "정말 안됐다. 깨끗이 지워지면 좋겠다."
+   ]
+  ]
+ },
+ {
+  "t": "A",
+  "tag": "STEP 1 05번 상황 변형 · 빈칸추론",
+  "prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+  "s": [
+   "W: Hi, Minjun. Did you sign up for another month at the swimming pool?",
+   "M: No, I decided not to.",
+   "W: Why not? Does your knee still hurt?",
+   "M: No, my knee is completely fine now.",
+   "W: Then is it because of the price?",
+   "M: Not at all. It's cheaper than other pools. The problem is that ________.",
+   "W: Oh, so it's hard to swim freely.",
+   "M: Exactly. Sometimes ten of us have to share one lane."
+  ],
+  "opts": [
+   "사람이 너무 많다",
+   "한 달 회원권이 너무 비싸다",
+   "집에서 너무 멀다",
+   "샤워실이 너무 낡았다",
+   "물이 너무 차갑다"
+  ],
+  "ans": 1,
+  "exp": [
+   "여자가 ‘마음껏 수영하기 힘들겠다’고 하고 남자가 열 명이 한 레인을 같이 쓴다고 하므로, 빈칸에는 there are too many people(사람이 너무 많다)이 알맞다.",
+   "바로 앞에서 다른 수영장보다 싸다(cheaper than other pools)고 했다.",
+   "거리는 뒤에 나오는 ‘한 레인을 같이 쓴다’는 말과 이어지지 않는다.",
+   "샤워실 이야기는 나오지 않는다.",
+   "물 온도는 뒤에 나오는 ‘한 레인을 같이 쓴다’는 말과 이어지지 않는다."
+  ],
+  "ev": [
+   [
+    "②",
+    "cheaper than other pools"
+   ],
+   [
+    "근거",
+    "hard to swim freely"
+   ],
+   [
+    "근거",
+    "ten of us have to share one lane"
+   ]
+  ],
+  "kb": [
+   [
+    "등록하기",
+    "sign up for ~",
+    "~에 등록하다, 신청하다"
+   ],
+   [
+    "이유 확인하기",
+    "Is it because of ~?",
+    "~ 때문이야?"
+   ],
+   [
+    "진짜 이유 말하기",
+    "The problem is that ~",
+    "문제는 ~라는 거야"
+   ],
+   [
+    "강한 부정",
+    "Not at all.",
+    "전혀 아니야"
+   ]
+  ],
+  "sc": [
+   [
+    "W",
+    "Hi, Minjun. Did you {sign up for} another month at the swimming pool?",
+    "안녕, 민준아. 수영장 한 달 더 등록했어?"
+   ],
+   [
+    "M",
+    "No, I decided not to.",
+    "아니, 안 하기로 했어."
+   ],
+   [
+    "W",
+    "{Why not}? Does your knee still hurt?",
+    "왜? 무릎이 아직 아파?"
+   ],
+   [
+    "M",
+    "No, my knee is completely fine now.",
+    "아니, 무릎은 이제 완전히 괜찮아."
+   ],
+   [
+    "W",
+    "Then {is it because of} the price?",
+    "그럼 가격 때문이야?"
+   ],
+   [
+    "M",
+    "Not at all. It's cheaper than other pools. {The problem is that} there are too many people.",
+    "전혀 아니야. 다른 수영장보다 싸. 문제는 사람이 너무 많다는 거야."
+   ],
+   [
+    "W",
+    "Oh, so it's hard to swim freely.",
+    "아, 그래서 마음껏 수영하기 힘들구나."
+   ],
+   [
+    "M",
+    "Exactly. Sometimes ten of us have to share one lane.",
+    "맞아. 가끔은 열 명이 한 레인을 같이 써야 해."
+   ]
+  ]
+ },
+ {
+  "t": "C",
+  "tag": "STEP 1 06번 상황 변형 · 이유파악",
+  "prompt": "다음 대화에서 여자가 축제 공연에 참여할 수 없는 이유로 알맞은 것은?",
+  "s": [
+   "M: Hey, Grace. Do you want to dance with us at the school festival this Friday?",
+   "W: I'd love to, but I can't make it.",
+   "M: Why not? Are you nervous about dancing in front of people?",
+   "W: No, I actually enjoy being on stage. My family is having a special dinner that evening.",
+   "M: Oh, what's the occasion?",
+   "W: My grandmother is turning 70.",
+   "M: That's a big day! Then I'll ask Lily to join us."
+  ],
+  "opts": [
+   "시험을 준비해야 해서",
+   "사람들 앞에 서면 긴장되어서",
+   "춤 연습을 하지 못해서",
+   "할머니 생신 식사에 가야 해서",
+   "친구 Lily와 약속이 있어서"
+  ],
+  "ans": 4,
+  "exp": [
+   "시험 이야기는 나오지 않는다.",
+   "긴장되냐는 질문에 No라고 답하고 무대에 서는 것을 좋아한다고 한다.",
+   "춤 연습 이야기는 나오지 않는다.",
+   "그날 저녁 가족이 특별한 식사를 하는데, 무슨 날인지 묻자 할머니가 일흔 살이 되신다고 답한다.",
+   "Lily는 남자가 여자 대신 함께하자고 물어볼 사람이다."
+  ],
+  "ev": [
+   [
+    "②",
+    "enjoy being on stage"
+   ],
+   [
+    "④",
+    "having a special dinner that evening"
+   ],
+   [
+    "④",
+    "My grandmother is turning 70."
+   ],
+   [
+    "⑤",
+    "I'll ask Lily to join us"
+   ]
+  ],
+  "kb": [
+   [
+    "정중한 거절",
+    "I'd love to, but I can't make it.",
+    "그러고 싶은데 못 갈 것 같아"
+   ],
+   [
+    "무슨 날인지 묻기",
+    "What's the occasion?",
+    "무슨 날이야? 무슨 일이야?"
+   ],
+   [
+    "긴장 나타내기",
+    "be nervous about ~",
+    "~에 대해 긴장하다"
+   ],
+   [
+    "제안하기",
+    "Do you want to ~?",
+    "~할래?"
+   ]
+  ],
+  "sc": [
+   [
+    "M",
+    "Hey, Grace. {Do you want to} dance with us at the school festival this Friday?",
+    "안녕, Grace. 이번 금요일 학교 축제에서 우리랑 같이 춤출래?"
+   ],
+   [
+    "W",
+    "{I'd love to, but I can't make it}.",
+    "그러고 싶은데, 못 갈 것 같아."
+   ],
+   [
+    "M",
+    "{Why not}? Are you {nervous about} dancing in front of people?",
+    "왜? 사람들 앞에서 춤추는 게 긴장돼?"
+   ],
+   [
+    "W",
+    "No, I actually enjoy being on stage. My family is having a special dinner that evening.",
+    "아니, 난 사실 무대에 서는 거 좋아해. 그날 저녁에 우리 가족이 특별한 저녁 식사를 하거든."
+   ],
+   [
+    "M",
+    "Oh, {what's the occasion}?",
+    "아, 무슨 날인데?"
+   ],
+   [
+    "W",
+    "My grandmother is turning 70.",
+    "우리 할머니가 일흔 살이 되셔."
+   ],
+   [
+    "M",
+    "That's a big day! Then I'll ask Lily to join us.",
+    "정말 중요한 날이네! 그럼 Lily에게 같이하자고 할게."
+   ]
+  ]
+ },
+ {
+  "t": "F",
+  "tag": "STEP 1 07번 상황 변형 · 대화흐름",
+  "prompt": "다음 대화의 마지막에 이어질 남자의 응답으로 알맞은 것은?",
+  "s": [
+   "W: Paul, I saw you get out of a taxi this morning.",
+   "M: Yeah. I usually take the bus, but I couldn't today.",
+   "W: Did you get up late?",
+   "M: No, I got up earlier than usual.",
+   "W: Was the bus too crowded, then?",
+   "M: That wasn't the issue, either.",
+   "W: So, what's the reason?",
+   "M: ________"
+  ],
+  "opts": [
+   "늦잠을 자서 버스를 놓쳤어.",
+   "버스에 사람이 많아서 탈 수 없었어.",
+   "발을 다쳐서 정류장까지 걸을 수 없었어.",
+   "평소처럼 버스를 타고 왔어.",
+   "택시 요금은 생각보다 비쌌어."
+  ],
+  "ans": 3,
+  "exp": [
+   "평소보다 일찍 일어났다고 했으므로 맞지 않는다.",
+   "버스가 붐볐냐는 질문에 그것도 문제가 아니었다고 했으므로 맞지 않는다.",
+   "늦잠도 붐비는 버스도 아니라고 했으므로 새로운 이유가 나와야 한다. I hurt my foot, so I couldn't walk to the bus stop이 자연스럽다.",
+   "오늘은 버스를 탈 수 없었다고 했으므로 앞의 말과 맞지 않는다.",
+   "이유를 물었는데 요금을 말하므로 답이 되지 않는다."
+  ],
+  "ev": [
+   [
+    "④",
+    "but I couldn't today"
+   ],
+   [
+    "①",
+    "got up earlier than usual"
+   ],
+   [
+    "②",
+    "That wasn't the issue"
+   ],
+   [
+    "근거",
+    "what's the reason?"
+   ]
+  ],
+  "kb": [
+   [
+    "평소와 다른 일 말하기",
+    "I usually ~, but I couldn't today.",
+    "보통은 ~하는데 오늘은 못 했어"
+   ],
+   [
+    "아니라고 말하기",
+    "That wasn't the issue.",
+    "그건 문제가 아니었어"
+   ],
+   [
+    "이유 묻기",
+    "What's the reason?",
+    "이유가 뭐야?"
+   ],
+   [
+    "이유 말하기",
+    "~, so I couldn't ...",
+    "~해서 …할 수 없었어"
+   ]
+  ],
+  "sc": [
+   [
+    "W",
+    "Paul, I saw you get out of a taxi this morning.",
+    "Paul, 오늘 아침에 네가 택시에서 내리는 걸 봤어."
+   ],
+   [
+    "M",
+    "Yeah. {I usually} take the bus, {but I couldn't} today.",
+    "응. 보통은 버스를 타는데 오늘은 그럴 수 없었어."
+   ],
+   [
+    "W",
+    "Did you get up late?",
+    "늦게 일어났어?"
+   ],
+   [
+    "M",
+    "No, I got up earlier than usual.",
+    "아니, 평소보다 일찍 일어났어."
+   ],
+   [
+    "W",
+    "Was the bus too crowded, then?",
+    "그럼 버스에 사람이 너무 많았어?"
+   ],
+   [
+    "M",
+    "{That wasn't the issue}, either.",
+    "그것도 문제가 아니었어."
+   ],
+   [
+    "W",
+    "So, {what's the reason}?",
+    "그럼 이유가 뭐야?"
+   ],
+   [
+    "M",
+    "I hurt my foot, {so I couldn't} walk to the bus stop.",
+    "발을 다쳐서 버스 정류장까지 걸어갈 수가 없었어."
+   ]
+  ]
+ },
+ {
+  "t": "A",
+  "tag": "STEP 1 08번 상황 변형 · 빈칸추론",
+  "prompt": "다음 대화의 빈칸에 들어갈 말의 의미로 알맞은 것은?",
+  "s": [
+   "M: Amy, you look so tired.",
+   "W: That's because I skipped lunch today.",
+   "M: Oh, no. ________?",
+   "W: No, I had it in my bag.",
+   "M: Then how come you didn't eat?",
+   "W: I had to meet my homeroom teacher during lunch break, so I didn't have time to eat.",
+   "M: You must be really hungry. I have some cookies. Do you want some?",
+   "W: Yes, please. Thanks a lot."
+  ],
+  "opts": [
+   "점심으로 무엇을 먹었니",
+   "담임 선생님을 만났니",
+   "배가 아파서 못 먹었니",
+   "점심시간이 너무 짧았니",
+   "도시락을 집에 두고 왔니"
+  ],
+  "ans": 5,
+  "exp": [
+   "점심을 걸렀다고 했으므로 무엇을 먹었는지 묻는 말은 맞지 않는다.",
+   "여자는 점심시간에 담임 선생님을 만났으므로 No라는 답과 맞지 않는다.",
+   "답에 나온 it(그것)이 가리킬 말이 없어 ‘가방 안에 있었다’와 이어지지 않는다.",
+   "답에 나온 it(그것)을 점심시간으로 볼 수 없어 ‘가방 안에 있었다’와 이어지지 않는다.",
+   "여자가 ‘아니, 그것은 가방 안에 있었어(I had it in my bag)’라고 답하므로 it은 도시락이다. Did you leave your lunch box at home이 알맞다."
+  ],
+  "ev": [
+   [
+    "①",
+    "skipped lunch"
+   ],
+   [
+    "근거",
+    "No, I had it in my bag."
+   ],
+   [
+    "②",
+    "had to meet my homeroom teacher"
+   ]
+  ],
+  "kb": [
+   [
+    "이유 말하기",
+    "That's because ~",
+    "그건 ~이기 때문이야"
+   ],
+   [
+    "이유 묻기",
+    "How come you didn't ~?",
+    "왜 ~하지 않았어?"
+   ],
+   [
+    "시간 부족",
+    "didn't have time to ~",
+    "~할 시간이 없었다"
+   ],
+   [
+    "추측하기",
+    "You must be ~",
+    "너 (틀림없이) ~하겠다"
+   ]
+  ],
+  "sc": [
+   [
+    "M",
+    "Amy, you look so tired.",
+    "Amy, 너 정말 지쳐 보여."
+   ],
+   [
+    "W",
+    "{That's because} I {skipped} lunch today.",
+    "오늘 점심을 걸러서 그래."
+   ],
+   [
+    "M",
+    "Oh, no. Did you leave your lunch box at home?",
+    "저런. 도시락을 집에 두고 왔어?"
+   ],
+   [
+    "W",
+    "No, I had it in my bag.",
+    "아니, 가방 안에 있었어."
+   ],
+   [
+    "M",
+    "Then {how come} you didn't eat?",
+    "그럼 왜 안 먹었어?"
+   ],
+   [
+    "W",
+    "I had to meet my homeroom teacher during lunch break, so I {didn't have time to} eat.",
+    "점심시간에 담임 선생님을 만나야 해서 먹을 시간이 없었어."
+   ],
+   [
+    "M",
+    "{You must be} really hungry. I have some cookies. Do you want some?",
+    "정말 배고프겠다. 나 쿠키 있는데 좀 먹을래?"
+   ],
+   [
+    "W",
+    "Yes, please. Thanks a lot.",
+    "응, 줘. 정말 고마워."
+   ]
+  ]
+ },
+ {
+  "t": "C",
+  "tag": "STEP 1 09번 상황 변형 · 이유파악",
+  "prompt": "다음 대화에서 여자가 휴대폰을 수리받지 못한 이유로 알맞은 것은?",
+  "s": [
+   "M: You didn't answer my calls yesterday. What happened?",
+   "W: Sorry, Eric. I dropped my phone in the water, and it stopped working.",
+   "M: Oh, no. Did you take it to a repair shop?",
+   "W: I did, but I couldn't get it fixed.",
+   "M: Why? Did it cost too much?",
+   "W: No, the price was okay. But they didn't have the right part, so I have to go back on Monday.",
+   "M: That's too bad. You can use my old phone until then.",
+   "W: Really? That would be a big help."
+  ],
+  "opts": [
+   "필요한 부품이 없어서",
+   "수리비가 너무 비싸서",
+   "기다리는 손님이 많아서",
+   "수리점이 문을 닫아서",
+   "예약을 하지 않아서"
+  ],
+  "ans": 1,
+  "exp": [
+   "가격은 괜찮았지만 맞는 부품이 없었다(they didn't have the right part)고 말한다.",
+   "비용이 많이 들었냐는 질문에 No라고 답하고 가격은 괜찮았다고 한다.",
+   "기다리는 손님 이야기는 나오지 않는다.",
+   "수리점에 가서 가격까지 확인했으므로 문을 닫은 것이 아니다.",
+   "예약 이야기는 나오지 않는다. 월요일에 다시 가는 것은 부품 때문이다."
+  ],
+  "ev": [
+   [
+    "①",
+    "they didn't have the right part"
+   ],
+   [
+    "②",
+    "the price was okay"
+   ],
+   [
+    "④",
+    "I did, but I couldn't"
+   ]
+  ],
+  "kb": [
+   [
+    "무슨 일인지 묻기",
+    "What happened?",
+    "무슨 일이야?"
+   ],
+   [
+    "고장 나다",
+    "It stopped working.",
+    "그것이 고장 났어(작동을 멈췄어)"
+   ],
+   [
+    "수리받다",
+    "get it fixed",
+    "그것을 수리받다"
+   ],
+   [
+    "위로하기",
+    "That's too bad.",
+    "안됐다"
+   ]
+  ],
+  "sc": [
+   [
+    "M",
+    "You didn't answer my calls yesterday. {What happened}?",
+    "어제 내 전화 안 받았더라. 무슨 일 있었어?"
+   ],
+   [
+    "W",
+    "Sorry, Eric. I dropped my phone in the water, and it {stopped working}.",
+    "미안해, Eric. 휴대폰을 물에 빠뜨려서 고장이 났어."
+   ],
+   [
+    "M",
+    "Oh, no. Did you take it to a repair shop?",
+    "저런. 수리점에 가져갔어?"
+   ],
+   [
+    "W",
+    "I did, but I couldn't {get it fixed}.",
+    "가져갔는데 수리를 못 받았어."
+   ],
+   [
+    "M",
+    "Why? Did it cost too much?",
+    "왜? 비용이 너무 많이 들었어?"
+   ],
+   [
+    "W",
+    "No, the price was okay. But they didn't have the right part, so I have to go back on Monday.",
+    "아니, 가격은 괜찮았어. 그런데 맞는 부품이 없어서 월요일에 다시 가야 해."
+   ],
+   [
+    "M",
+    "{That's too bad}. You can use my old phone until then.",
+    "안됐다. 그때까지 내가 쓰던 휴대폰을 써도 돼."
+   ],
+   [
+    "W",
+    "Really? That would be a big help.",
+    "정말? 큰 도움이 될 거야."
+   ]
+  ]
+ },
+ {
+  "t": "F",
+  "tag": "STEP 1 10번 상황 변형 · 대화흐름",
+  "prompt": "다음 대화의 ⓐ~ⓔ 중 흐름상 어색한 것은?",
+  "s": [
+   "W: Hey, Jason. Are you going to run in the 10K race this Sunday?",
+   "M: ⓐ I wanted to, but I can't this time.",
+   "W: ⓑ That's great! I'll cheer for you.",
+   "M: ⓒ No, that's not it. I practiced hard for two months.",
+   "W: ⓓ Then what's wrong?",
+   "M: ⓔ I hurt my knee last week, and my doctor told me to rest.",
+   "W: I'm sorry to hear that. I hope you get better soon."
+  ],
+  "opts": [
+   "ⓐ",
+   "ⓑ",
+   "ⓒ",
+   "ⓓ",
+   "ⓔ"
+  ],
+  "ans": 2,
+  "exp": [
+   "대회에 나갈 거냐는 질문에 이번에는 안 된다고 답하므로 자연스럽다.",
+   "남자가 못 나간다고 했는데 ‘잘됐다! 응원할게’라고 하는 것은 어색하다. 뒤에서 남자가 No, that's not it이라고 답하므로 Why not? Didn't you practice enough?처럼 이유를 묻는 말이 와야 한다.",
+   "연습 부족이 이유가 아니라고 말하는 부분으로, 뒤의 질문과 잘 이어진다.",
+   "연습은 충분했다고 하니 그럼 무엇이 문제인지 묻는 말이 자연스럽다.",
+   "무릎을 다쳤다는 진짜 이유를 말하고, 여자가 위로하므로 자연스럽다."
+  ],
+  "ev": [
+   [
+    "근거",
+    "but I can't this time"
+   ],
+   [
+    "?",
+    "That's great!"
+   ],
+   [
+    "근거",
+    "No, that's not it."
+   ]
+  ],
+  "kb": [
+   [
+    "아쉬움 말하기",
+    "I wanted to, but I can't this time.",
+    "그러고 싶었는데 이번엔 안 돼"
+   ],
+   [
+    "아니라고 말하기",
+    "That's not it.",
+    "그게 아니야"
+   ],
+   [
+    "문제 묻기",
+    "What's wrong?",
+    "무슨 문제 있어?"
+   ],
+   [
+    "회복 빌어 주기",
+    "I hope you get better soon.",
+    "빨리 낫길 바랄게"
+   ]
+  ],
+  "sc": [
+   [
+    "W",
+    "Hey, Jason. Are you going to run in the 10K race this Sunday?",
+    "안녕, Jason. 이번 일요일 10킬로미터 달리기 대회에 나갈 거야?"
+   ],
+   [
+    "M",
+    "{I wanted to, but I can't} this time.",
+    "그러고 싶었는데 이번엔 안 돼."
+   ],
+   [
+    "W",
+    "{Why not}? Didn't you practice enough?",
+    "왜? 연습을 충분히 못 했어?"
+   ],
+   [
+    "M",
+    "No, {that's not it}. I practiced hard for two months.",
+    "아니, 그게 아니야. 두 달 동안 열심히 연습했어."
+   ],
+   [
+    "W",
+    "Then {what's wrong}?",
+    "그럼 무슨 문제가 있어?"
+   ],
+   [
+    "M",
+    "I hurt my knee last week, and my doctor {told me to rest}.",
+    "지난주에 무릎을 다쳤는데 의사 선생님이 쉬라고 하셨어."
+   ],
+   [
+    "W",
+    "I'm sorry to hear that. {I hope you get better soon}.",
+    "정말 안됐다. 빨리 낫길 바랄게."
+   ]
+  ]
+ }
+];
+const TYPE_NAME={A:"빈칸추론",F:"대화흐름",C:"이유파악"};
+const TYPE_SHORT={A:"빈칸추론",F:"대화흐름",C:"이유파악"};
+const SUBJ_T={};   // 주관식 없음
+const CIRC=["①","②","③","④","⑤"];
+const PER=5, PAGES=Math.ceil(QS.length/PER);
+QS.forEach((q,i)=>{ q.idx=i; q.no=i+1; });
+
+/* ---------- 상태 ---------- */
+let S={name:"",unlocked:false,ans:{},page:0};
+let pwSaved=false;
+const $=id=>document.getElementById(id);
+const key=()=>"cheotdanchu_t01dlg_"+S.name;
+function save(){ try{ localStorage.setItem(key(),JSON.stringify({ans:S.ans,page:S.page})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(key())||"null"); if(d){S.ans=d.ans||{};S.page=d.page||0;} }catch(e){} }
+
+/* ---------- 시작 화면 ---------- */
+$("pwSave").onclick=()=>{
+  const v=$("pwIn").value.trim();
+  const st=$("pwState");
+  if(v===PASSWORD){pwSaved=true;st.className="pw-state ok";st.textContent="✓ 암호가 저장되었습니다. 정답해설을 볼 수 있습니다.";}
+  else{pwSaved=false;st.className="pw-state no";st.textContent=v?"암호가 맞지 않습니다. (해설 없이 시작됩니다)":"암호를 입력하세요.";}
+};
+$("pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwSave").click();});
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pwIn").focus();});
+$("startBtn").onclick=()=>{
+  const n=$("nameIn").value.trim();
+  if(!n){alert("학생 이름을 입력하세요.");$("nameIn").focus();return;}
+  if($("pwIn").value.trim()===PASSWORD && !pwSaved){ $("pwSave").click(); }
+  S.name=n;S.unlocked=pwSaved;S.ans={};S.page=0;
+  load();
+  $("start").style.display="none";$("main").style.display="block";
+  $("whoTxt").textContent="👤 "+S.name+(S.unlocked?"  (해설 열림)":"  (해설 잠김)");
+  render();
+};
+$("homeBtn").onclick=()=>{ save(); $("main").style.display="none"; $("start").style.display="block"; $("pwIn").value=""; pwSaved=false; $("pwState").textContent=""; $("pwState").className="pw-state"; };
+$("resetBtn").onclick=()=>{ if(confirm("모든 채점 결과를 지우고 처음부터 다시 풀까요?")){S.ans={};S.page=0;save();render();} };
+
+/* ---------- 관리자: 암호 변경 ---------- */
+let admStep=0; // 0: 관리자코드 확인 전, 1: 새 암호 입력 대기, 2: 최종 변경 대기
+function admMsg(t,ok){const m=$("admMsg");m.textContent=t;m.className="pw-state "+(t?(ok?"ok":"no"):"");}
+function admReset(){
+  admStep=0;
+  $("admRow1").style.display="flex";$("admRow2").style.display="none";
+  $("admIn").value="";$("newPw").value="";
+  $("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");
+}
+function admCheck(){
+  if($("admIn").value.trim()===ADMIN){
+    admStep=1;
+    $("admRow1").style.display="none";$("admRow2").style.display="flex";
+    $("newPw").focus();
+    admMsg("✔ 관리자 확인 완료. 새 암호를 입력하세요.",true);
+  }else admMsg("✘ 관리자코드가 틀렸습니다.",false);
+}
+function pwChange(){
+  const v=$("newPw").value.trim();
+  if(admStep===1){
+    if(!v){admMsg("새 암호를 입력하세요.",false);return;}
+    admStep=2;
+    $("pwBtn").textContent="최종 변경";$("pwBtn").classList.add("fin");
+    admMsg("한 번 더 누르면 암호가 변경됩니다.",false);
+  }else if(admStep===2){
+    if(!v){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("새 암호를 입력하세요.",false);return;}
+    PASSWORD=v;
+    let saved=true;
+    try{localStorage.setItem(PW_KEY,v);}catch(e){saved=false;}
+    pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";
+    admReset();
+    admMsg(saved?"✔ 암호가 변경되었습니다.":"✔ 변경되었습니다. (이 브라우저에는 저장되지 않아 새로고침하면 원래대로 돌아갑니다)",true);
+  }
+}
+$("admBtn").onclick=admCheck;
+$("admIn").addEventListener("keydown",e=>{if(e.key==="Enter")admCheck();});
+$("pwBtn").onclick=pwChange;
+$("newPw").addEventListener("keydown",e=>{if(e.key==="Enter")pwChange();});
+$("newPw").addEventListener("input",()=>{if(admStep===2){admStep=1;$("pwBtn").textContent="변경";$("pwBtn").classList.remove("fin");admMsg("",true);}});
+
+/* ---------- 렌더 ---------- */
+function stats(from,to){
+  let o=0,x=0,n=0;
+  for(let i=from;i<to;i++){const a=S.ans[i]; if(a&&a.done){a.ok?o++:x++;}else n++;}
+  return {o,x,n};
+}
+function markSvg(ok){
+  return ok
+   ? `<svg viewBox="0 0 74 74"><ellipse cx="37" cy="37" rx="31" ry="28" transform="rotate(-10 37 37)" fill="none" stroke="#e01b1b" stroke-width="5" stroke-linecap="round"/></svg>`
+   : `<svg viewBox="0 0 74 74"><line x1="10" y1="10" x2="64" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/><line x1="64" y1="10" x2="10" y2="64" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* 대화문 표시: 화자 굵게, [[ ]] 밑줄, 줄바꿈 */
+function fmt(s){
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g,"<u>$1</u>")
+    .replace(/(^|\n)(G|B|M|W|A):/g,"$1<b class=\"sp\">$2:</b>")
+    .replace(/\n/g,"<br>");
+}
+
+function render(){
+  const from=S.page*PER, to=Math.min(from+PER,QS.length);
+  const ps=stats(from,to), ts=stats(0,QS.length);
+  const secs=[...new Set(QS.slice(from,to).map(q=>TYPE_NAME[q.t]))].join(" · ");
+  /* 상단 */
+  $("totTxt").innerHTML=`전체 <b>${ts.o}</b>개 맞음 · <b>${ts.x}</b>개 틀림 · ${ts.n}개 남음`;
+  /* 페이지 버튼 */
+  let ph="";
+  for(let p=0;p<PAGES;p++){
+    const st=stats(p*PER,Math.min(p*PER+PER,QS.length));
+    const dot=(st.o+st.x)===0?"":(st.n===0?`<span class="dot g">✓</span>`:`<span class="dot">${st.o+st.x}</span>`);
+    ph+=`<button type="button" class="${p===S.page?"cur":""}" data-p="${p}">${p+1}${dot}</button>`;
+  }
+  $("pager").innerHTML=ph;
+  $("pager").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.page=+b.dataset.p;save();render();window.scrollTo(0,0);});
+  /* 페이지 영역 */
+  let h=`<div class="phead"><div><div class="t">${secs}</div><div class="s">${esc(S.name)} · ${S.page+1} / ${PAGES} 페이지 · 첫단추 듣기유형편 유형 01 대화문</div></div>
+  <div class="psum"><span class="chip o">○ ${ps.o}</span><span class="chip x">✕ ${ps.x}</span>${ps.n?`<span class="chip n">미풀이 ${ps.n}</span>`:""}</div></div>`;
+  h+=`<div class="strip">`;
+  for(let i=from;i<to;i++){
+    const a=S.ans[i]; const c=a&&a.done?(a.ok?"o":"x"):"";
+    h+=`<div class="c ${c}">${QS[i].no}번 ${c==="o"?"○":c==="x"?"✕":"·"}</div>`;
+  }
+  h+=`</div>`;
+  for(let i=from;i<to;i++) h+=card(QS[i]);
+  $("pageArea").innerHTML=h;
+  bind();
+  $("reportArea").innerHTML=S.page===PAGES-1?report():"";
+  if(S.page===PAGES-1) $("sendBtn").onclick=sendTeacher;
+  $("prevBtn").style.visibility=S.page===0?"hidden":"visible";
+  $("nextBtn").style.visibility=S.page===PAGES-1?"hidden":"visible";
+}
+
+/* ---------- 선생님께 보내는 결과표 (객관식만) ---------- */
+function nowStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function report(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  const subjNos=QS.filter(q=>SUBJ_T[q.t]).map(q=>q.no).join("·");
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx]; if(a&&a.done){ if(a.ok)o++; else wrong.push({q,a}); } else undone.push(q.no);});
+  let h=`<div class="report" id="report">
+  <div class="rh"><div class="t">📋 선생님께 보내는 결과표</div><div class="d">첫단추 듣기유형편 유형 01 대화문 · ${nowStr()}</div></div>
+  <div class="who2">👤 ${esc(S.name)}</div>
+  <div class="rscore"><span class="big">${o} <small>/ ${obj.length}</small></span>
+   <span class="chip o">○ 맞음 ${o}</span><span class="chip x">✕ 틀림 ${wrong.length}</span>${undone.length?`<span class="chip n">미풀이 ${undone.length}</span>`:""}</div>
+  <div class="rnote">※ 객관식 ${obj.length}문항 기준${subjNos?` (주관식 ${subjNos}번 제외)`:""}</div>`;
+  if(wrong.length){
+    h+=`<table class="rtbl"><tr><th>틀린 문제</th><th>내가 고른 답</th><th>정답</th><th>Easy 모드</th></tr>`;
+    wrong.forEach(({q,a})=>{h+=`<tr><td><b>${q.no}번</b></td><td class="my">${CIRC[a.sel-1]}</td><td class="ans">${CIRC[q.ans-1]}</td><td>${a.usedEasy?"🔵 사용":"-"}</td></tr>`;});
+    h+=`</table>`;
+  }else if(!undone.length){
+    h+=`<div class="rperfect">🎉 객관식 전부 맞았습니다!</div>`;
+  }else{
+    h+=`<div class="rnone">틀린 문제: 없음</div>`;
+  }
+  if(undone.length) h+=`<div class="rnone">⚠ 아직 안 푼 객관식 문제: <b>${undone.join(", ")}번</b></div>`;
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
+  h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 선생님께 캡처보내기</button>
+  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과표가 선생님께 자동으로 전송됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  </div>`;
+  return h;
+}
+/* 결과 요약 데이터 (시트 기록용) */
+function reportData(){
+  const obj=QS.filter(q=>!SUBJ_T[q.t]);
+  let o=0,wrong=[],undone=[];
+  obj.forEach(q=>{const a=S.ans[q.idx];
+    if(a&&a.done){ if(a.ok)o++; else wrong.push(q.no+"번("+CIRC[a.sel-1]+"→"+CIRC[q.ans-1]+")"+(a.usedEasy?"[이지]":"")); }
+    else undone.push(q.no);});
+  const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
+  const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
+  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
+}
+/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
+function saveOrShare(cv,fname){
+  cv.toBlob(async bl=>{
+    try{
+      const f=new File([bl],fname,{type:"image/png"});
+      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
+        await navigator.share({files:[f],title:"유형 01 대화문 결과표",text:S.name+" 유형 01 대화문 결과"});
+        return;
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    const u=URL.createObjectURL(bl); const a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);
+  });
+}
+async function sendTeacher(){
+  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
+  const fname=`${S.name}_첫단추_유형01대화문_결과표.png`;
+  const label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  let cv;
+  el.classList.add("capturing");
+  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
+  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
+  el.classList.remove("capturing");
+
+  if(SEND_URL){
+    try{
+      const d=reportData();
+      const res=await fetch(SEND_URL,{method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
+          image:cv.toDataURL("image/png").split(",")[1]})});
+      const j=await res.json();
+      if(!j.ok) throw new Error(j.error||"전송 실패");
+      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 전송 완료 (다시 보내기)";
+      msg.className="sendMsg noncap ok"; msg.textContent="선생님께 결과표가 전달되었습니다! 👍";
+      return;
+    }catch(e){
+      btn.disabled=false; btn.textContent=label;
+      msg.className="sendMsg noncap no";
+      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
+      saveOrShare(cv,fname);
+      return;
+    }
+  }
+  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
+  saveOrShare(cv,fname);
+}
+
+function card(q){
+  const a=S.ans[q.idx]||{};
+  const done=!!a.done;
+  const cls=done?(a.ok?"ok":"ng"):"";
+  let h=`<div class="card ${cls}" id="card${q.idx}" data-i="${q.idx}">
+  <div class="qhead">
+    <div class="qnum">${q.no}${done?`<span class="mk">${markSvg(a.ok)}</span>`:""}</div>
+    <div class="qbody">
+      <div class="tagline"><span class="type">${TYPE_SHORT[q.t]}</span><span class="tag">${esc(q.tag)}</span></div>
+      <div class="prompt">${esc(q.prompt)}</div>`;
+  if(q.s.length){
+    let sh=q.s.map(fmt).join("<br>");
+    if(a.easy){ (q.ev||[]).forEach(function([lab,ph]){ const t=esc(ph); const i=sh.indexOf(t);
+      if(i<0) return;
+      const hint=arguments[0][2];
+      const rep=hint?`<ruby class="evh"><mark class="ev">${t}</mark><rt>${esc(hint)}</rt></ruby>`:lab==="?"?`<mark class="ev x">${t}<sup>?</sup></mark>`:`<mark class="ev">${t}${lab?`<sup>${lab}</sup>`:""}</mark>`;
+      sh=sh.slice(0,i)+rep+sh.slice(i+t.length); }); }
+    h+=`<div class="sent">${sh}</div>`;
+    if(a.easy) h+=`<div class="easynote noncap">🔵 Easy 모드: ${q.t==="A"?"빈칸 앞뒤의 파란 단어가 힌트예요.":q.t==="G"?"파란 부분에 틀린 곳이 있어요.":q.t==="V"?"단어 아래 파란 글씨가 힌트예요.":"파란 형광펜이 보기를 판단하는 근거예요."}</div>`;
+  }
+  h+=`</div><div class="actions noncap">`;
+  if(!done){
+    h+=`<button type="button" class="abtn fin" data-i="${q.idx}" ${a.sel?"":"disabled"}>최종선택</button>`;
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+  }else{
+    h+=`<button type="button" class="abtn easy ${a.easy?"on":""}" data-i="${q.idx}">${a.easy?"Easy 끄기":"🔵 Easy 모드"}</button>`;
+    if(S.unlocked) h+=`<button type="button" class="abtn exp" data-i="${q.idx}">${a.open?"해설 닫기":"정답해설"}</button>`;
+    else h+=`<div class="lockmsg">🔒 해설은<br>암호 저장 시 제공</div>`;
+    h+=`<button type="button" class="abtn scr" data-i="${q.idx}">${a.scr?"스크립트 닫기":"📝 스크립트 외우기"}</button>`;
+    if(!a.ok) h+=`<button type="button" class="abtn cap" data-i="${q.idx}">📷 문제 캡처</button>`;
+  }
+  h+=`</div></div><div class="opts" style="margin-top:6px">`;
+  q.opts.forEach((o,k)=>{
+    const sel=a.sel===k+1;
+    h+=`<button type="button" class="opt ${sel?"sel":""}" data-i="${q.idx}" data-k="${k+1}" ${done?"disabled":""}><span class="n">${CIRC[k]}</span><span>${fmt(o)}</span></button>`;
+  });
+  h+=`</div>`;
+  if(a.easy && q.kb && q.kb.length){
+    h+=`<div class="kpoint"><div class="kh">핵심 POINT</div>`;
+    q.kb.forEach(([lab,ex,m])=>{ h+=`<div class="kl">· <span class="lb">${esc(lab)}:</span> <b>${esc(ex)}</b> <span class="mn">(${esc(m)})</span></div>`; });
+    h+=`</div>`;
+  }
+  if(done && a.scr){
+    const hl=t=>esc(t).replace(/\{(.+?)\}/g,"<mark>$1</mark>");
+    h+=`<div class="scbox"><div class="sh"><b>스크립트 외우기</b><div class="sb noncap">
+      <button type="button" data-i="${q.idx}" data-h="en" class="${a.hide==="en"?"on":""}">영어 가리기</button>
+      <button type="button" data-i="${q.idx}" data-h="ko" class="${a.hide==="ko"?"on":""}">한글 가리기</button></div></div>
+      <div class="scnote noncap">노란색은 꼭 외울 표현이에요. 가린 줄을 누르면 그 줄만 보여요.</div>`;
+    q.sc.forEach(([w,e,k])=>{ h+=`<div class="scl"><b class="sp">${w}:</b><div><div class="en ${a.hide==="en"?"hid":""}">${hl(e)}</div><div class="ko ${a.hide==="ko"?"hid":""}">${esc(k)}</div></div></div>`; });
+    h+=`</div>`;
+  }
+  if(done && S.unlocked && a.open){
+    h+=`<div class="expbox">
+    <div class="e"><b>정답 ${CIRC[q.ans-1]}</b>${a.ok?" — 맞았습니다! 🎉":` — 내가 고른 답은 ${CIRC[a.sel-1]}`}</div>`;
+    q.exp.forEach((e,k)=>{
+      const ok=(k+1)===q.ans;
+      h+=`<div class="e"><b class="${ok?"o":"x"}">${CIRC[k]} ${ok?"정답 ○":"오답 ✕"}</b> ${esc(e)}</div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+function bind(){
+  const A=$("pageArea");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    if(a.done) return; a.sel=+b.dataset.k; save(); render();
+  });
+  A.querySelectorAll(".abtn.fin").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]; if(!a||!a.sel) return;
+    a.done=true; a.ok=(a.sel===QS[i].ans); a.open=false; save(); render();
+  });
+  A.querySelectorAll(".abtn.easy").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const a=S.ans[i]||(S.ans[i]={});
+    a.easy=!a.easy; if(a.easy && !a.done) a.usedEasy=true; save(); render();
+  });
+  A.querySelectorAll(".abtn.exp").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; S.ans[i].open=!S.ans[i].open; save(); render();
+  });
+  A.querySelectorAll(".abtn.scr").forEach(b=>b.onclick=()=>{
+    const a=S.ans[+b.dataset.i]; a.scr=!a.scr; save(); render();
+  });
+  A.querySelectorAll(".sb button").forEach(b=>b.onclick=()=>{
+    const a=S.ans[+b.dataset.i]; a.hide=a.hide===b.dataset.h?"":b.dataset.h; save(); render();
+  });
+  A.querySelectorAll(".scl .hid").forEach(d=>d.onclick=()=>d.classList.toggle("hid"));
+  A.querySelectorAll(".abtn.cap").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; const q=QS[i];
+    capture($("card"+i),`${S.name}_유형01대화문_${q.no}번_오답.png`);
+  });
+}
+
+/* ---------- 캡처 ---------- */
+function capture(el,fname){
+  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  el.classList.add("capturing");
+  html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(cv=>{
+    el.classList.remove("capturing");
+    cv.toBlob(bl=>{
+      const u=URL.createObjectURL(bl); const a=document.createElement("a");
+      a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);
+    });
+  }).catch(e=>{el.classList.remove("capturing");alert("캡처 중 오류가 발생했습니다.");});
+}
+$("capPageBtn").onclick=()=>capture($("pageArea"),`${S.name}_유형01대화문_${S.page+1}페이지_결과.png`);
+$("prevBtn").onclick=()=>{if(S.page>0){S.page--;save();render();window.scrollTo(0,0);}};
+$("nextBtn").onclick=()=>{if(S.page<PAGES-1){S.page++;save();render();window.scrollTo(0,0);}};
+</script>
+</body>
+</html>
