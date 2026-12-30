@@ -1,0 +1,13 @@
+# 듣기평가 달력
+
+학생 주소: https://moneyrain3636-lab.github.io/english-quiz/listening/
+
+- `index.html` 달력, `quiz.html` 문제 화면 (공통, 매주 바꾸지 않음)
+- `schedule.json` 날짜별 배정. `password`는 모든 학생의 해설 암호
+- `sets/<세트ID>/` `set.json`(문제·대본)과 `q01.mp3`…(음원). 세트ID: `t<유형 두 자리>-s<세트 번호>`
+
+## 매주 변형문제 넣기
+1. 한 주는 유형을 같게 하고 세트만 변형한다. 직전 세트의 `set.json`과 같은 구조로 새 세트를 만든다 (소재·정답 이유·정답 번호를 바꾸고, 발문 형식과 문항 수는 유지).
+2. `ev`의 구절은 대본(`s`)에 글자 그대로 있어야 한다. `sc`의 { }는 외울 표현 표시.
+3. `tools/make_audio.py <세트ID>`로 음원을 만든다.
+4. `schedule.json`의 다음 주 날짜에 세트를 추가하고 main에 올린다. 지난 날짜와 이미 배정된 세트는 고치지 않는다.

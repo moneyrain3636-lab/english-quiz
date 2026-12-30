@@ -1,0 +1,1461 @@
+{
+ "title": "유형 01 화자가 한 행동의 이유",
+ "type": "유형 01",
+ "typeName": "화자가 한 행동의 이유",
+ "set": "SET 1",
+ "questions": [
+  {
+   "t": "C",
+   "tag": "STEP 3 01번 상황 변형 · 고난도",
+   "prompt": "대화를 듣고, 여자가 새 자전거를 구입한 이유를 고르시오.",
+   "s": [
+    "W: Look, Chris. This is my new bike.",
+    "M: Wow, it looks great! But what happened to your old one? Did it break down?",
+    "W: No, it still works well. I gave it to my brother.",
+    "M: Then, did you want a faster one?",
+    "W: Not really. This one is about as fast as my old one.",
+    "M: I see. Was it on sale, then?",
+    "W: I wish it had been. I paid the full price.",
+    "M: Then why did you decide to buy it?",
+    "W: Well, I moved to a new apartment last month, and there's no place to keep a bike outside.",
+    "M: Oh, so you have to carry it up to your place.",
+    "W: Exactly. This one folds up, so I can easily keep it inside.",
+    "M: That's smart. I should get one, too."
+   ],
+   "opts": [
+    "할인 판매를 하고 있어서",
+    "접어서 집 안에 둘 수 있어서",
+    "예전 자전거가 고장 나서",
+    "더 빠른 자전거를 원해서",
+    "남동생에게 선물하기 위해서"
+   ],
+   "ans": 2,
+   "exp": [
+    "할인 중이었냐는 질문에 그랬으면 좋았겠다며 제값을 다 줬다고 한다.",
+    "이사한 아파트 밖에 자전거를 둘 곳이 없는데, 이 자전거는 접혀서 집 안에 쉽게 둘 수 있다고 한다.",
+    "고장 났냐는 질문에 No라고 답하고 아직 잘 굴러간다고 한다.",
+    "더 빠른 것을 원했냐는 질문에 Not really라고 답하고 속도는 비슷하다고 한다.",
+    "남동생에게 준 것은 새 자전거가 아니라 예전 자전거이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I paid the full price"
+    ],
+    [
+     "②",
+     "no place to keep a bike outside"
+    ],
+    [
+     "②",
+     "This one folds up"
+    ],
+    [
+     "③",
+     "it still works well"
+    ],
+    [
+     "④",
+     "about as fast as my old one"
+    ],
+    [
+     "⑤",
+     "I gave it to my brother"
+    ]
+   ],
+   "kb": [
+    [
+     "이유 묻기",
+     "Why did you decide to ~?",
+     "왜 ~하기로 했어?"
+    ],
+    [
+     "어떻게 됐는지 묻기",
+     "What happened to ~?",
+     "~는 어떻게 됐어?"
+    ],
+    [
+     "약하게 부정하기",
+     "Not really.",
+     "그렇진 않아"
+    ],
+    [
+     "제값을 내다",
+     "pay the full price",
+     "할인 없이 전액을 내다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Look, Chris. This is my new bike.",
+     "이것 봐, Chris. 내 새 자전거야."
+    ],
+    [
+     "M",
+     "Wow, it looks great! But {what happened to} your old one? Did it break down?",
+     "와, 멋지다! 그런데 예전 자전거는 어떻게 됐어? 고장 났어?"
+    ],
+    [
+     "W",
+     "No, it still works well. I gave it to my brother.",
+     "아니, 아직 잘 굴러가. 남동생에게 줬어."
+    ],
+    [
+     "M",
+     "Then, did you want a faster one?",
+     "그럼 더 빠른 걸 원했어?"
+    ],
+    [
+     "W",
+     "{Not really}. This one is about as fast as my old one.",
+     "그렇진 않아. 이건 예전 것과 속도가 비슷해."
+    ],
+    [
+     "M",
+     "I see. Was it {on sale}, then?",
+     "그렇구나. 그럼 할인 중이었어?"
+    ],
+    [
+     "W",
+     "I wish it had been. I {paid the full price}.",
+     "그랬으면 좋았을 텐데. 제값을 다 줬어."
+    ],
+    [
+     "M",
+     "Then {why did you decide to} buy it?",
+     "그럼 왜 사기로 했어?"
+    ],
+    [
+     "W",
+     "Well, I moved to a new apartment last month, and there's no place to keep a bike outside.",
+     "음, 지난달에 새 아파트로 이사했는데 밖에 자전거를 둘 곳이 없어."
+    ],
+    [
+     "M",
+     "Oh, so you have to carry it up to your place.",
+     "아, 그래서 집까지 들고 올라가야 하는구나."
+    ],
+    [
+     "W",
+     "{Exactly}. This one folds up, so I can easily keep it inside.",
+     "맞아. 이건 접혀서 집 안에 쉽게 둘 수 있어."
+    ],
+    [
+     "M",
+     "That's smart. I should get one, too.",
+     "좋은 생각이네. 나도 하나 사야겠다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 02번 상황 변형",
+   "prompt": "대화를 듣고, 남자가 파스를 사려는 이유를 고르시오.",
+   "s": [
+    "W: Hello. How can I help you?",
+    "M: Hi. I'm looking for some pain relief patches.",
+    "W: They're right over here. Did you hurt yourself while exercising?",
+    "M: No, I'm fine. They're not for me.",
+    "W: Oh, are they for someone in your family?",
+    "M: Yes, they're for my father.",
+    "W: I'm sorry to hear that. Did he have an accident?",
+    "M: No, nothing like that. He helped my uncle move last weekend and carried heavy boxes all day. Now his back is really sore.",
+    "W: I see. Then these large ones will be better for his back.",
+    "M: Great. I'll take two packs. Do I need to buy any medicine, too?",
+    "W: I don't think so. But if he doesn't feel better in a few days, he should see a doctor.",
+    "M: Okay, I'll tell him that. Thank you."
+   ],
+   "opts": [
+    "운동을 하다가 다쳐서",
+    "아버지가 사고를 당해서",
+    "삼촌이 이사를 하다가 다쳐서",
+    "약을 먹어도 낫지 않아서",
+    "아버지가 짐을 나르고 허리가 아파서"
+   ],
+   "ans": 5,
+   "exp": [
+    "운동하다 다쳤냐는 질문에 No라고 답하고 자신이 쓸 것이 아니라고 한다.",
+    "사고를 당했냐는 질문에 그런 것은 아니라고 답한다.",
+    "삼촌은 이사를 한 사람이고, 아픈 사람은 아버지이다.",
+    "약은 남자가 더 사야 하는지 물어본 것일 뿐, 이미 먹었다는 말은 없다.",
+    "아버지가 삼촌의 이사를 도우며 무거운 상자를 날라 허리가 많이 아프다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "No, I'm fine."
+    ],
+    [
+     "②",
+     "No, nothing like that."
+    ],
+    [
+     "③",
+     "He helped my uncle move"
+    ],
+    [
+     "④",
+     "Do I need to buy any medicine"
+    ],
+    [
+     "⑤",
+     "carried heavy boxes all day"
+    ],
+    [
+     "⑤",
+     "his back is really sore"
+    ]
+   ],
+   "kb": [
+    [
+     "물건 찾기",
+     "I'm looking for ~",
+     "~을 찾고 있어요"
+    ],
+    [
+     "아니라고 말하기",
+     "Nothing like that.",
+     "그런 건 아니에요"
+    ],
+    [
+     "아픈 곳 말하기",
+     "My back is sore.",
+     "허리가 아파요"
+    ],
+    [
+     "구매 결정",
+     "I'll take ~",
+     "~로 살게요"
+    ],
+    [
+     "진료받다",
+     "see a doctor",
+     "병원에 가다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hello. {How can I help you}?",
+     "안녕하세요. 무엇을 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Hi. {I'm looking for} some pain relief patches.",
+     "안녕하세요. 파스를 찾고 있어요."
+    ],
+    [
+     "W",
+     "They're right over here. Did you hurt yourself while exercising?",
+     "바로 여기 있어요. 운동하다가 다치셨어요?"
+    ],
+    [
+     "M",
+     "No, I'm fine. They're not for me.",
+     "아니요, 저는 괜찮아요. 제가 쓸 게 아니에요."
+    ],
+    [
+     "W",
+     "Oh, are they for someone in your family?",
+     "아, 가족분이 쓰실 건가요?"
+    ],
+    [
+     "M",
+     "Yes, they're for my father.",
+     "네, 아버지가 쓰실 거예요."
+    ],
+    [
+     "W",
+     "I'm sorry to hear that. Did he have an accident?",
+     "안타깝네요. 사고를 당하셨어요?"
+    ],
+    [
+     "M",
+     "No, {nothing like that}. He helped my uncle move last weekend and carried heavy boxes all day. Now his back {is really sore}.",
+     "아니요, 그런 건 아니에요. 지난 주말에 삼촌 이사를 도우면서 하루 종일 무거운 상자를 나르셨거든요. 지금 허리가 많이 아프세요."
+    ],
+    [
+     "W",
+     "I see. Then these large ones will be better for his back.",
+     "그렇군요. 그럼 허리에는 이 큰 게 더 좋을 거예요."
+    ],
+    [
+     "M",
+     "Great. {I'll take} two packs. Do I need to buy any medicine, too?",
+     "좋네요. 두 팩 주세요. 약도 사야 할까요?"
+    ],
+    [
+     "W",
+     "I don't think so. But if he doesn't feel better in a few days, he should {see a doctor}.",
+     "그럴 것 같진 않아요. 하지만 며칠 지나도 나아지지 않으면 병원에 가셔야 해요."
+    ],
+    [
+     "M",
+     "Okay, I'll tell him that. Thank you.",
+     "네, 그렇게 말씀드릴게요. 감사합니다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 03번 상황 변형",
+   "prompt": "대화를 듣고, 여자가 꽃다발 주문을 받을 수 없는 이유를 고르시오.",
+   "s": [
+    "M: Hello. I'd like to order some flowers for my daughter's graduation.",
+    "W: Congratulations! When do you need them?",
+    "M: This Friday morning. I need three bouquets of roses.",
+    "W: I'm sorry, but I'm afraid we can't take your order.",
+    "M: Why not? Are you closed on Fridays?",
+    "W: No, we're open every day except Sunday.",
+    "M: Then do you have too many orders because of graduation season?",
+    "W: No, that's not the problem. We can usually make up to fifty bouquets a day.",
+    "M: Did you run out of roses, then?",
+    "W: No, we have plenty. Actually, our florist hurt her hand yesterday, so nobody can make bouquets this week.",
+    "M: Oh, I'm sorry to hear that. I hope she gets well soon.",
+    "W: Thank you. There's another flower shop across the street. You can try there."
+   ],
+   "opts": [
+    "금요일에는 문을 닫아서",
+    "주문이 너무 많아서",
+    "꽃다발을 만들 사람이 없어서",
+    "장미가 다 떨어져서",
+    "가게를 옮기는 중이어서"
+   ],
+   "ans": 3,
+   "exp": [
+    "일요일만 빼고 매일 연다고 한다.",
+    "주문이 많냐는 질문에 그게 문제가 아니라고 답한다.",
+    "플로리스트가 손을 다쳐 이번 주에는 꽃다발을 만들 사람이 없다고 한다.",
+    "장미가 떨어졌냐는 질문에 No라고 답하고 충분히 있다고 한다.",
+    "가게를 옮긴다는 말은 없다. 길 건너에 있는 것은 다른 꽃집이다."
+   ],
+   "ev": [
+    [
+     "①",
+     "open every day except Sunday"
+    ],
+    [
+     "②",
+     "that's not the problem"
+    ],
+    [
+     "③",
+     "our florist hurt her hand"
+    ],
+    [
+     "③",
+     "nobody can make bouquets this week"
+    ],
+    [
+     "④",
+     "we have plenty"
+    ],
+    [
+     "⑤",
+     "another flower shop across the street"
+    ]
+   ],
+   "kb": [
+    [
+     "주문하기",
+     "I'd like to order ~",
+     "~을 주문하고 싶어요"
+    ],
+    [
+     "정중히 거절하기",
+     "I'm afraid we can't ~",
+     "~할 수 없을 것 같아요"
+    ],
+    [
+     "아니라고 말하기",
+     "That's not the problem.",
+     "그게 문제가 아니에요"
+    ],
+    [
+     "다 떨어지다",
+     "run out of ~",
+     "~이 다 떨어지다"
+    ],
+    [
+     "회복하다",
+     "get well",
+     "(몸이) 낫다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hello. {I'd like to order} some flowers for my daughter's graduation.",
+     "안녕하세요. 딸 졸업식에 쓸 꽃을 주문하고 싶어요."
+    ],
+    [
+     "W",
+     "Congratulations! When do you need them?",
+     "축하드려요! 언제 필요하세요?"
+    ],
+    [
+     "M",
+     "This Friday morning. I need three bouquets of roses.",
+     "이번 금요일 아침이요. 장미 꽃다발 세 개가 필요해요."
+    ],
+    [
+     "W",
+     "I'm sorry, but {I'm afraid we can't} take your order.",
+     "죄송하지만 주문을 받을 수 없을 것 같아요."
+    ],
+    [
+     "M",
+     "{Why not}? Are you closed on Fridays?",
+     "왜요? 금요일에는 문을 닫으세요?"
+    ],
+    [
+     "W",
+     "No, we're open every day except Sunday.",
+     "아니요, 일요일만 빼고 매일 열어요."
+    ],
+    [
+     "M",
+     "Then do you have too many orders because of graduation season?",
+     "그럼 졸업 시즌이라 주문이 너무 많은가요?"
+    ],
+    [
+     "W",
+     "No, {that's not the problem}. We can usually make up to fifty bouquets a day.",
+     "아니요, 그게 문제가 아니에요. 보통 하루에 꽃다발을 50개까지 만들 수 있거든요."
+    ],
+    [
+     "M",
+     "Did you {run out of} roses, then?",
+     "그럼 장미가 다 떨어졌나요?"
+    ],
+    [
+     "W",
+     "No, we have plenty. Actually, our florist hurt her hand yesterday, so nobody can make bouquets this week.",
+     "아니요, 충분히 있어요. 사실은 저희 플로리스트가 어제 손을 다쳐서 이번 주에는 꽃다발을 만들 사람이 없어요."
+    ],
+    [
+     "M",
+     "Oh, I'm sorry to hear that. I hope she {gets well} soon.",
+     "아, 안타깝네요. 빨리 나으시길 바랄게요."
+    ],
+    [
+     "W",
+     "Thank you. There's another flower shop across the street. You can try there.",
+     "감사합니다. 길 건너에 다른 꽃집이 있어요. 거기 가 보세요."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 04번 상황 변형",
+   "prompt": "대화를 듣고, 남자가 여자의 생일 파티에 갈 수 없는 이유를 고르시오.",
+   "s": [
+    "W: Hi, Tom. I'm having a birthday party this Saturday evening. Can you come?",
+    "M: Happy birthday, Kate! I'd love to, but I don't think I can make it.",
+    "W: Oh, no. Do you still have a cold?",
+    "M: No, I got over it last week.",
+    "W: Then is it because of the history report?",
+    "M: No, I already handed it in.",
+    "W: What is it, then?",
+    "M: Do you remember I joined a band? We have a concert at City Hall that evening.",
+    "W: Oh, right! You told me about it. What time does it finish?",
+    "M: Around ten, so it'll be too late to go to your party.",
+    "W: That's okay. Good luck with the concert!",
+    "M: Thanks. I'll buy you lunch next week."
+   ],
+   "opts": [
+    "밴드 공연을 해야 해서",
+    "감기가 낫지 않아서",
+    "역사 보고서를 써야 해서",
+    "점심 약속이 있어서",
+    "공연을 보러 가야 해서"
+   ],
+   "ans": 1,
+   "exp": [
+    "그날 저녁 시청에서 밴드 공연이 있고, 열 시쯤 끝나 파티에 가기엔 너무 늦다고 한다.",
+    "아직 감기에 걸려 있냐는 질문에 No라고 답하고 지난주에 나았다고 한다.",
+    "보고서는 벌써 제출했다고 한다.",
+    "점심은 다음 주에 남자가 여자에게 사 주겠다고 한 것이다.",
+    "공연을 보러 가는 것이 아니라 남자가 속한 밴드가 공연을 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "We have a concert at City Hall that evening"
+    ],
+    [
+     "②",
+     "I got over it last week"
+    ],
+    [
+     "③",
+     "I already handed it in"
+    ],
+    [
+     "④",
+     "I'll buy you lunch next week"
+    ],
+    [
+     "⑤",
+     "I joined a band"
+    ]
+   ],
+   "kb": [
+    [
+     "거절하기",
+     "I'd love to, but ~",
+     "그러고 싶은데 ~"
+    ],
+    [
+     "참석하다",
+     "make it",
+     "(모임 등에) 가다"
+    ],
+    [
+     "낫다",
+     "get over a cold",
+     "감기가 낫다"
+    ],
+    [
+     "제출하다",
+     "hand in ~",
+     "~을 제출하다"
+    ],
+    [
+     "행운 빌기",
+     "Good luck with ~!",
+     "~ 잘해!"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hi, Tom. I'm having a birthday party this Saturday evening. Can you come?",
+     "안녕, Tom. 이번 토요일 저녁에 내 생일 파티를 해. 올 수 있어?"
+    ],
+    [
+     "M",
+     "Happy birthday, Kate! {I'd love to, but} I don't think I can {make it}.",
+     "생일 축하해, Kate! 가고 싶은데 못 갈 것 같아."
+    ],
+    [
+     "W",
+     "Oh, no. Do you still have a cold?",
+     "저런. 아직 감기에 걸려 있어?"
+    ],
+    [
+     "M",
+     "No, I {got over} it last week.",
+     "아니, 지난주에 다 나았어."
+    ],
+    [
+     "W",
+     "Then is it because of the history report?",
+     "그럼 역사 보고서 때문이야?"
+    ],
+    [
+     "M",
+     "No, I already {handed it in}.",
+     "아니, 벌써 제출했어."
+    ],
+    [
+     "W",
+     "{What is it, then}?",
+     "그럼 뭔데?"
+    ],
+    [
+     "M",
+     "Do you remember I joined a band? We have a concert at City Hall that evening.",
+     "내가 밴드에 들어간 거 기억나? 그날 저녁에 시청에서 공연이 있어."
+    ],
+    [
+     "W",
+     "Oh, right! You told me about it. What time does it finish?",
+     "아, 맞다! 얘기했었지. 몇 시에 끝나?"
+    ],
+    [
+     "M",
+     "Around ten, so it'll be too late to go to your party.",
+     "열 시쯤. 그래서 네 파티에 가기엔 너무 늦을 거야."
+    ],
+    [
+     "W",
+     "That's okay. {Good luck with} the concert!",
+     "괜찮아. 공연 잘해!"
+    ],
+    [
+     "M",
+     "Thanks. I'll buy you lunch next week.",
+     "고마워. 다음 주에 점심 살게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 05번 상황 변형",
+   "prompt": "대화를 듣고, 여자가 Green Market을 이용하지 않는 이유를 고르시오.",
+   "s": [
+    "W: Where are you going, Mike?",
+    "M: I'm going to Green Market to buy some fruit. Do you want to come along?",
+    "W: No, thanks. I don't shop there anymore.",
+    "M: Why not? Is it too expensive?",
+    "W: No, their prices are lower than other stores' prices.",
+    "M: Then, were the clerks rude to you?",
+    "W: No, they were always kind.",
+    "M: So, what made you stop going there?",
+    "W: Last month, I bought some strawberries there, and half of them had gone bad.",
+    "M: Really? Did you ask for a refund?",
+    "W: Yes, and I got my money back. But the next time, the grapes were bad, too.",
+    "M: Oh, then I'd better go somewhere else."
+   ],
+   "opts": [
+    "가격이 비싸서",
+    "점원이 불친절해서",
+    "환불을 해 주지 않아서",
+    "과일이 신선하지 않아서",
+    "과일의 종류가 적어서"
+   ],
+   "ans": 4,
+   "exp": [
+    "비싸냐는 질문에 No라고 답하고 다른 가게보다 싸다고 한다.",
+    "점원들은 늘 친절했다고 한다.",
+    "환불을 요청해서 돈을 돌려받았다고 한다.",
+    "산 딸기의 절반이 상해 있었고, 다음번에는 포도도 상해 있었다고 한다.",
+    "과일의 종류에 대한 말은 나오지 않는다."
+   ],
+   "ev": [
+    [
+     "①",
+     "their prices are lower"
+    ],
+    [
+     "②",
+     "they were always kind"
+    ],
+    [
+     "③",
+     "I got my money back"
+    ],
+    [
+     "④",
+     "half of them had gone bad"
+    ],
+    [
+     "④",
+     "the grapes were bad, too"
+    ]
+   ],
+   "kb": [
+    [
+     "이유 묻기",
+     "What made you stop ~ing?",
+     "왜 ~을 그만두게 됐어?"
+    ],
+    [
+     "더 이상 ~ 않다",
+     "not ~ anymore",
+     "이제는 ~하지 않다"
+    ],
+    [
+     "상하다",
+     "go bad",
+     "(음식이) 상하다"
+    ],
+    [
+     "환불받다",
+     "get one's money back",
+     "돈을 돌려받다"
+    ],
+    [
+     "같이 가다",
+     "come along",
+     "함께 가다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Where are you going, Mike?",
+     "어디 가, Mike?"
+    ],
+    [
+     "M",
+     "I'm going to Green Market to buy some fruit. Do you want to {come along}?",
+     "과일 사러 Green Market에 가. 같이 갈래?"
+    ],
+    [
+     "W",
+     "No, thanks. I {don't} shop there {anymore}.",
+     "아니, 괜찮아. 난 이제 거기서 장 안 봐."
+    ],
+    [
+     "M",
+     "Why not? Is it too expensive?",
+     "왜? 너무 비싸?"
+    ],
+    [
+     "W",
+     "No, their prices are lower than other stores' prices.",
+     "아니, 다른 가게보다 가격이 싸."
+    ],
+    [
+     "M",
+     "Then, were the clerks rude to you?",
+     "그럼 점원들이 무례했어?"
+    ],
+    [
+     "W",
+     "No, they were always kind.",
+     "아니, 늘 친절했어."
+    ],
+    [
+     "M",
+     "So, {what made you stop} going there?",
+     "그럼 왜 안 가게 된 거야?"
+    ],
+    [
+     "W",
+     "Last month, I bought some strawberries there, and half of them {had gone bad}.",
+     "지난달에 거기서 딸기를 샀는데 절반이 상해 있었어."
+    ],
+    [
+     "M",
+     "Really? Did you ask for a refund?",
+     "정말? 환불해 달라고 했어?"
+    ],
+    [
+     "W",
+     "Yes, and I {got my money back}. But the next time, the grapes were bad, too.",
+     "응, 돈은 돌려받았어. 그런데 다음번에는 포도도 상해 있었어."
+    ],
+    [
+     "M",
+     "Oh, then I'd better go somewhere else.",
+     "아, 그럼 다른 데로 가는 게 좋겠다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 06번 상황 변형",
+   "prompt": "대화를 듣고, 남자가 야구 경기를 보러 갈 수 없는 이유를 고르시오.",
+   "s": [
+    "M: Hi, Laura. I have a ticket for the baseball game this Sunday. Do you want it?",
+    "W: Really? But you're a big fan of baseball. Why aren't you going?",
+    "M: I really want to, but I can't.",
+    "W: Do you have to study for the finals?",
+    "M: No, the exams don't start until next month.",
+    "W: Then is the stadium too far from here?",
+    "M: No, it only takes twenty minutes by subway.",
+    "W: So, what's stopping you?",
+    "M: My cousin is getting married that afternoon, and I promised to sing at the wedding.",
+    "W: Oh, that's why you can't go. How much should I pay you for the ticket?",
+    "M: Nothing. Just enjoy the game for me.",
+    "W: Thank you so much! I'll take lots of pictures for you."
+   ],
+   "opts": [
+    "기말고사 공부를 해야 해서",
+    "경기장이 너무 멀어서",
+    "사촌의 결혼식에 가야 해서",
+    "야구에 관심이 없어서",
+    "입장권을 구하지 못해서"
+   ],
+   "ans": 3,
+   "exp": [
+    "시험은 다음 달에야 시작한다고 한다.",
+    "지하철로 20분밖에 걸리지 않는다고 한다.",
+    "그날 오후에 사촌이 결혼하고, 결혼식에서 노래하기로 약속했다고 한다.",
+    "남자는 야구를 아주 좋아하는 팬이고, 정말 가고 싶다고 말한다.",
+    "남자는 표가 있고, 그 표를 여자에게 주려고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "the exams don't start until next month"
+    ],
+    [
+     "②",
+     "only takes twenty minutes"
+    ],
+    [
+     "③",
+     "My cousin is getting married that afternoon"
+    ],
+    [
+     "④",
+     "a big fan of baseball"
+    ],
+    [
+     "⑤",
+     "I have a ticket"
+    ]
+   ],
+   "kb": [
+    [
+     "이유 묻기",
+     "What's stopping you?",
+     "뭐 때문에 못 하는 거야?"
+    ],
+    [
+     "결과 말하기",
+     "That's why ~",
+     "그래서 ~하는구나"
+    ],
+    [
+     "걸리는 시간",
+     "It only takes ~",
+     "~밖에 안 걸려"
+    ],
+    [
+     "좋아하는 것",
+     "a big fan of ~",
+     "~의 열렬한 팬"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, Laura. I have a ticket for the baseball game this Sunday. Do you want it?",
+     "안녕, Laura. 이번 일요일 야구 경기표가 있는데, 네가 가질래?"
+    ],
+    [
+     "W",
+     "Really? But you're {a big fan of} baseball. Why aren't you going?",
+     "정말? 그런데 너 야구 엄청 좋아하잖아. 왜 안 가?"
+    ],
+    [
+     "M",
+     "I really want to, but I can't.",
+     "정말 가고 싶은데 갈 수가 없어."
+    ],
+    [
+     "W",
+     "Do you have to study for the finals?",
+     "기말고사 공부를 해야 해?"
+    ],
+    [
+     "M",
+     "No, the exams don't start until next month.",
+     "아니, 시험은 다음 달이나 돼야 시작해."
+    ],
+    [
+     "W",
+     "Then is the stadium too far from here?",
+     "그럼 경기장이 여기서 너무 멀어?"
+    ],
+    [
+     "M",
+     "No, {it only takes} twenty minutes by subway.",
+     "아니, 지하철로 20분밖에 안 걸려."
+    ],
+    [
+     "W",
+     "So, {what's stopping you}?",
+     "그럼 뭐 때문에 못 가는 거야?"
+    ],
+    [
+     "M",
+     "My cousin is getting married that afternoon, and I promised to sing at the wedding.",
+     "그날 오후에 사촌이 결혼하는데, 결혼식에서 노래하기로 약속했어."
+    ],
+    [
+     "W",
+     "Oh, {that's why} you can't go. How much should I pay you for the ticket?",
+     "아, 그래서 못 가는구나. 표값으로 얼마를 주면 돼?"
+    ],
+    [
+     "M",
+     "Nothing. Just enjoy the game for me.",
+     "안 줘도 돼. 내 몫까지 재미있게 보고 와."
+    ],
+    [
+     "W",
+     "Thank you so much! I'll take lots of pictures for you.",
+     "정말 고마워! 사진 많이 찍어 줄게."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 07번 상황 변형",
+   "prompt": "대화를 듣고, 여자가 기타 수업을 그만둔 이유를 고르시오.",
+   "s": [
+    "M: Hi, Emily. How's your guitar class going?",
+    "W: Actually, I stopped taking it last week.",
+    "M: Really? But you were so excited about it. Was it too difficult?",
+    "W: No, it was for beginners, so I could follow it easily.",
+    "M: Then, was there a problem with the teacher?",
+    "W: Not at all. He explained everything clearly.",
+    "M: Was the class too expensive, then?",
+    "W: No, it was free for students.",
+    "M: So, what was the problem?",
+    "W: They moved the class from Saturday to Wednesday evening, and I have a math class then.",
+    "M: That's too bad. Why don't you look for another weekend class?",
+    "W: I'm already looking for one. I really want to keep learning."
+   ],
+   "opts": [
+    "수업 시간이 바뀌어서",
+    "수업 내용이 어려워서",
+    "강사가 마음에 들지 않아서",
+    "수업료가 비싸서",
+    "기타에 흥미를 잃어서"
+   ],
+   "ans": 1,
+   "exp": [
+    "수업이 토요일에서 수요일 저녁으로 옮겨졌는데 그때 수학 수업이 있다고 한다.",
+    "초보자용이라 쉽게 따라갈 수 있었다고 한다.",
+    "선생님에게 문제가 있었냐는 질문에 전혀 아니라고 답한다.",
+    "학생은 무료였다고 한다.",
+    "정말 계속 배우고 싶어서 다른 수업을 찾고 있다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "from Saturday to Wednesday evening"
+    ],
+    [
+     "①",
+     "I have a math class then"
+    ],
+    [
+     "②",
+     "I could follow it easily"
+    ],
+    [
+     "③",
+     "He explained everything clearly"
+    ],
+    [
+     "④",
+     "it was free for students"
+    ],
+    [
+     "⑤",
+     "I really want to keep learning"
+    ]
+   ],
+   "kb": [
+    [
+     "안부·진행 묻기",
+     "How's ~ going?",
+     "~은 어떻게 돼 가?"
+    ],
+    [
+     "강한 부정",
+     "Not at all.",
+     "전혀 아니야"
+    ],
+    [
+     "문제 묻기",
+     "What was the problem?",
+     "뭐가 문제였어?"
+    ],
+    [
+     "제안하기",
+     "Why don't you ~?",
+     "~하는 게 어때?"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, Emily. {How's} your guitar class {going}?",
+     "안녕, Emily. 기타 수업은 어떻게 돼 가?"
+    ],
+    [
+     "W",
+     "Actually, I stopped taking it last week.",
+     "사실 지난주에 그만뒀어."
+    ],
+    [
+     "M",
+     "Really? But you were so excited about it. Was it too difficult?",
+     "정말? 엄청 기대했었잖아. 너무 어려웠어?"
+    ],
+    [
+     "W",
+     "No, it was {for beginners}, so I could follow it easily.",
+     "아니, 초보자용이라 쉽게 따라갈 수 있었어."
+    ],
+    [
+     "M",
+     "Then, was there a problem with the teacher?",
+     "그럼 선생님한테 문제가 있었어?"
+    ],
+    [
+     "W",
+     "{Not at all}. He explained everything clearly.",
+     "전혀. 모든 걸 알기 쉽게 설명해 주셨어."
+    ],
+    [
+     "M",
+     "Was the class too expensive, then?",
+     "그럼 수업료가 너무 비쌌어?"
+    ],
+    [
+     "W",
+     "No, it was free for students.",
+     "아니, 학생은 무료였어."
+    ],
+    [
+     "M",
+     "So, {what was the problem}?",
+     "그럼 뭐가 문제였어?"
+    ],
+    [
+     "W",
+     "They moved the class from Saturday to Wednesday evening, and I have a math class then.",
+     "수업이 토요일에서 수요일 저녁으로 옮겨졌는데, 그때 난 수학 수업이 있어."
+    ],
+    [
+     "M",
+     "That's too bad. {Why don't you} look for another weekend class?",
+     "아쉽다. 다른 주말 수업을 찾아보는 게 어때?"
+    ],
+    [
+     "W",
+     "I'm already looking for one. I really want to keep learning.",
+     "벌써 찾고 있어. 정말 계속 배우고 싶거든."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 08번 상황 변형 · 고난도",
+   "prompt": "대화를 듣고, 남자가 여행을 미룬 이유를 고르시오.",
+   "s": [
+    "W: Hey, Mark. Aren't you leaving for Jeju Island tomorrow?",
+    "M: I was going to, but I put off the trip until next month.",
+    "W: Oh, really? I heard a storm is coming. Is that why?",
+    "M: No, it'll pass by tonight. The weather will be fine tomorrow.",
+    "W: Then, was there a problem with your flight?",
+    "M: No, the flight wasn't canceled. I had even picked my seat.",
+    "W: Hmm, what about your friend? Could he not go with you?",
+    "M: No, he was looking forward to it as much as I was. It's because of my work.",
+    "W: Your work? I thought you took the whole week off.",
+    "M: I did, but one of my coworkers quit suddenly. I have to finish his project by Friday.",
+    "W: That's tough. Did you lose any money on the hotel?",
+    "M: Luckily, I didn't. The hotel changed the dates for free."
+   ],
+   "opts": [
+    "태풍이 올 예정이어서",
+    "항공편이 취소되어서",
+    "친구가 함께 갈 수 없어서",
+    "호텔 예약에 문제가 생겨서",
+    "동료의 일을 대신 끝내야 해서"
+   ],
+   "ans": 5,
+   "exp": [
+    "태풍은 오늘 밤에 지나가고 내일 날씨는 좋을 것이라고 한다.",
+    "비행기는 취소되지 않았다고 한다.",
+    "친구도 자신만큼 여행을 기대하고 있었다고 한다.",
+    "호텔은 무료로 날짜를 바꿔 주었으므로 문제가 없었다.",
+    "일 때문이라며, 동료가 갑자기 그만두어 그 사람의 프로젝트를 금요일까지 끝내야 한다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "The weather will be fine tomorrow"
+    ],
+    [
+     "②",
+     "the flight wasn't canceled"
+    ],
+    [
+     "③",
+     "looking forward to it as much as I was"
+    ],
+    [
+     "④",
+     "changed the dates for free"
+    ],
+    [
+     "⑤",
+     "It's because of my work"
+    ],
+    [
+     "⑤",
+     "I have to finish his project by Friday"
+    ]
+   ],
+   "kb": [
+    [
+     "미루다",
+     "put off ~",
+     "~을 미루다"
+    ],
+    [
+     "이유 확인하기",
+     "Is that why?",
+     "그래서 그런 거야?"
+    ],
+    [
+     "이유 말하기",
+     "It's because of ~",
+     "~ 때문이야"
+    ],
+    [
+     "기대하다",
+     "look forward to ~",
+     "~을 기대하다"
+    ],
+    [
+     "휴가 내다",
+     "take ~ off",
+     "~ 동안 쉬다"
+    ],
+    [
+     "공감하기",
+     "That's tough.",
+     "힘들겠다"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Hey, Mark. Aren't you leaving for Jeju Island tomorrow?",
+     "안녕, Mark. 내일 제주도로 떠나지 않아?"
+    ],
+    [
+     "M",
+     "I was going to, but I {put off} the trip until next month.",
+     "그러려고 했는데 여행을 다음 달로 미뤘어."
+    ],
+    [
+     "W",
+     "Oh, really? I heard a storm is coming. {Is that why}?",
+     "아, 정말? 태풍이 온다고 들었어. 그래서야?"
+    ],
+    [
+     "M",
+     "No, it'll pass by tonight. The weather will be fine tomorrow.",
+     "아니, 오늘 밤이면 지나갈 거야. 내일 날씨는 좋을 거래."
+    ],
+    [
+     "W",
+     "Then, was there a problem with your flight?",
+     "그럼 항공편에 문제가 있었어?"
+    ],
+    [
+     "M",
+     "No, the flight wasn't canceled. I had even picked my seat.",
+     "아니, 비행기는 취소되지 않았어. 좌석까지 골라 뒀는걸."
+    ],
+    [
+     "W",
+     "Hmm, what about your friend? Could he not go with you?",
+     "음, 친구는? 같이 갈 수 없게 됐어?"
+    ],
+    [
+     "M",
+     "No, he {was looking forward to} it as much as I was. It's because of my work.",
+     "아니, 그 친구도 나만큼 기대하고 있었어. 내 일 때문이야."
+    ],
+    [
+     "W",
+     "Your work? I thought you {took} the whole week {off}.",
+     "일? 일주일 내내 휴가를 낸 줄 알았는데."
+    ],
+    [
+     "M",
+     "I did, but one of my coworkers quit suddenly. I have to finish his project by Friday.",
+     "그랬지. 그런데 동료 한 명이 갑자기 그만뒀어. 내가 금요일까지 그 사람 프로젝트를 끝내야 해."
+    ],
+    [
+     "W",
+     "{That's tough}. Did you lose any money on the hotel?",
+     "힘들겠다. 호텔 때문에 손해 본 돈은 없어?"
+    ],
+    [
+     "M",
+     "Luckily, I didn't. The hotel changed the dates for free.",
+     "다행히 없어. 호텔에서 무료로 날짜를 바꿔 줬어."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 09번 상황 변형",
+   "prompt": "대화를 듣고, 여자가 온라인으로 운동화를 사지 못한 이유를 고르시오.",
+   "s": [
+    "M: Hi, Rachel. Did you buy the running shoes you wanted?",
+    "W: I tried to buy them online last night, but I couldn't.",
+    "M: Oh, were they sold out?",
+    "W: No, they still had my size.",
+    "M: Then, did you have a problem with your credit card?",
+    "W: No, my card was fine. I used it this morning.",
+    "M: Was your Internet connection bad, then?",
+    "W: It wasn't that, either. I had to log in to pay, but I couldn't remember my password.",
+    "M: Couldn't you just make a new one?",
+    "W: I needed a code for that, but they sent it to my old phone number.",
+    "M: That must be annoying. Why don't you call the customer center?",
+    "W: I will. I hope they can help me."
+   ],
+   "opts": [
+    "맞는 사이즈가 없어서",
+    "비밀번호가 기억나지 않아서",
+    "신용카드에 문제가 있어서",
+    "인터넷 연결이 끊겨서",
+    "고객 센터가 문을 닫아서"
+   ],
+   "ans": 2,
+   "exp": [
+    "품절이었냐는 질문에 No라고 답하고 자신의 사이즈가 아직 있었다고 한다.",
+    "결제하려면 로그인해야 하는데 비밀번호가 기억나지 않았다고 한다.",
+    "카드는 괜찮았고 오늘 아침에도 썼다고 한다.",
+    "인터넷 연결을 묻자 그것도 아니라고 답한다.",
+    "고객 센터에는 이제 전화해 보려고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "they still had my size"
+    ],
+    [
+     "②",
+     "I couldn't remember my password"
+    ],
+    [
+     "③",
+     "my card was fine"
+    ],
+    [
+     "④",
+     "It wasn't that, either."
+    ],
+    [
+     "⑤",
+     "Why don't you call the customer center?"
+    ]
+   ],
+   "kb": [
+    [
+     "실패 말하기",
+     "I tried to ~, but I couldn't.",
+     "~하려고 했는데 못 했어"
+    ],
+    [
+     "품절된",
+     "sold out",
+     "다 팔린"
+    ],
+    [
+     "아니라고 말하기",
+     "It wasn't that, either.",
+     "그것도 아니었어"
+    ],
+    [
+     "추측하며 공감하기",
+     "That must be ~",
+     "~하겠다"
+    ]
+   ],
+   "sc": [
+    [
+     "M",
+     "Hi, Rachel. Did you buy the running shoes you wanted?",
+     "안녕, Rachel. 갖고 싶어 하던 운동화 샀어?"
+    ],
+    [
+     "W",
+     "{I tried to} buy them online last night, {but I couldn't}.",
+     "어젯밤에 온라인으로 사려고 했는데 못 샀어."
+    ],
+    [
+     "M",
+     "Oh, were they {sold out}?",
+     "아, 품절이었어?"
+    ],
+    [
+     "W",
+     "No, they still had my size.",
+     "아니, 내 사이즈는 아직 있었어."
+    ],
+    [
+     "M",
+     "Then, did you have a problem with your credit card?",
+     "그럼 신용카드에 문제가 있었어?"
+    ],
+    [
+     "W",
+     "No, my card was fine. I used it this morning.",
+     "아니, 카드는 괜찮았어. 오늘 아침에도 썼어."
+    ],
+    [
+     "M",
+     "Was your Internet connection bad, then?",
+     "그럼 인터넷 연결이 안 좋았어?"
+    ],
+    [
+     "W",
+     "{It wasn't that}, either. I had to log in to pay, but I couldn't remember my password.",
+     "그것도 아니야. 결제하려면 로그인해야 하는데 비밀번호가 기억나지 않았어."
+    ],
+    [
+     "M",
+     "Couldn't you just make a new one?",
+     "그냥 새로 만들 수 없었어?"
+    ],
+    [
+     "W",
+     "I needed a code for that, but they sent it to my old phone number.",
+     "그러려면 인증 번호가 필요한데 예전 전화번호로 보냈더라고."
+    ],
+    [
+     "M",
+     "{That must be} annoying. Why don't you call the customer center?",
+     "짜증 나겠다. 고객 센터에 전화해 보는 게 어때?"
+    ],
+    [
+     "W",
+     "I will. I hope they can help me.",
+     "그러려고. 도와주면 좋겠다."
+    ]
+   ]
+  },
+  {
+   "t": "C",
+   "tag": "STEP 3 10번 상황 변형",
+   "prompt": "대화를 듣고, 남자가 늦게까지 잠들지 못한 이유를 고르시오.",
+   "s": [
+    "W: Brian, you look really tired. Did you stay up late studying?",
+    "M: No, I went to bed at ten. But I couldn't fall asleep until two.",
+    "W: Was it because you drank coffee?",
+    "M: No, I stopped drinking coffee last month.",
+    "W: Then, were you worried about today's presentation?",
+    "M: Not at all. I practiced it many times, so I was ready.",
+    "W: Hmm, was it too hot in your room?",
+    "M: No, I had the air conditioner on. Actually, my dog was sick and kept crying, so I had to take care of him.",
+    "W: Oh, poor thing. Is he okay now?",
+    "M: He's much better, but I'm taking him to the vet after school.",
+    "W: Good idea. I hope it's nothing serious."
+   ],
+   "opts": [
+    "커피를 마셔서",
+    "발표가 걱정되어서",
+    "방이 너무 더워서",
+    "아픈 개를 돌봐야 해서",
+    "늦게까지 공부해서"
+   ],
+   "ans": 4,
+   "exp": [
+    "커피는 지난달에 끊었다고 한다.",
+    "발표가 걱정됐냐는 질문에 전혀 아니라며 준비가 되어 있었다고 한다.",
+    "더웠냐는 질문에 No라고 답하고 에어컨을 켜 두었다고 한다.",
+    "개가 아파서 계속 울어 돌봐 줘야 했다고 한다.",
+    "늦게까지 공부했냐는 질문에 No라고 답하고 열 시에 누웠다고 한다."
+   ],
+   "ev": [
+    [
+     "①",
+     "I stopped drinking coffee last month"
+    ],
+    [
+     "②",
+     "I practiced it many times"
+    ],
+    [
+     "③",
+     "I had the air conditioner on"
+    ],
+    [
+     "④",
+     "my dog was sick"
+    ],
+    [
+     "④",
+     "I had to take care of him"
+    ],
+    [
+     "⑤",
+     "I went to bed at ten"
+    ]
+   ],
+   "kb": [
+    [
+     "늦게까지 깨어 있다",
+     "stay up late",
+     "늦게까지 안 자다"
+    ],
+    [
+     "잠들다",
+     "fall asleep",
+     "잠들다"
+    ],
+    [
+     "계속 ~하다",
+     "keep ~ing",
+     "계속 ~하다"
+    ],
+    [
+     "돌보다",
+     "take care of ~",
+     "~을 돌보다"
+    ],
+    [
+     "안심시키기",
+     "nothing serious",
+     "심각하지 않은 것"
+    ]
+   ],
+   "sc": [
+    [
+     "W",
+     "Brian, you look really tired. Did you {stay up late} studying?",
+     "Brian, 정말 피곤해 보여. 늦게까지 공부했어?"
+    ],
+    [
+     "M",
+     "No, I went to bed at ten. But I couldn't {fall asleep} until two.",
+     "아니, 열 시에 누웠어. 그런데 두 시까지 잠들지 못했어."
+    ],
+    [
+     "W",
+     "Was it because you drank coffee?",
+     "커피를 마셔서 그런 거야?"
+    ],
+    [
+     "M",
+     "No, I stopped drinking coffee last month.",
+     "아니, 지난달에 커피 끊었어."
+    ],
+    [
+     "W",
+     "Then, were you {worried about} today's presentation?",
+     "그럼 오늘 발표가 걱정됐어?"
+    ],
+    [
+     "M",
+     "Not at all. I practiced it many times, so I was ready.",
+     "전혀. 여러 번 연습해서 준비가 돼 있었어."
+    ],
+    [
+     "W",
+     "Hmm, was it too hot in your room?",
+     "음, 방이 너무 더웠어?"
+    ],
+    [
+     "M",
+     "No, I had the air conditioner on. Actually, my dog was sick and {kept crying}, so I had to {take care of} him.",
+     "아니, 에어컨을 켜 뒀어. 사실은 우리 개가 아파서 계속 우는 바람에 돌봐 줘야 했어."
+    ],
+    [
+     "W",
+     "Oh, poor thing. Is he okay now?",
+     "저런, 불쌍해라. 지금은 괜찮아?"
+    ],
+    [
+     "M",
+     "He's {much better}, but I'm taking him to the vet after school.",
+     "훨씬 나아졌는데, 방과 후에 동물 병원에 데려가려고."
+    ],
+    [
+     "W",
+     "Good idea. I hope it's {nothing serious}.",
+     "좋은 생각이야. 별일 아니면 좋겠다."
+    ]
+   ]
+  }
+ ]
+}
