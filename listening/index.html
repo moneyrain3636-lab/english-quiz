@@ -48,10 +48,12 @@ let CFG=null, T=today(), Y=+T.slice(0,4), M=+T.slice(5,7), sel=T;
 const preview=()=>get(sessionStorage,"listen_preview")==="1";
 const doneOf=(d,x)=>get(localStorage,"listen_done_"+get(localStorage,"listen_name")+"_"+d+"_"+x.set);
 const items=d=>(CFG&&CFG.days[d])||[];
-/* 유형 순환: 시작일부터 하루에 한 유형씩 1→12→1 … 한 바퀴 돌 때마다 세트 번호 +1 */
+/* 유형 순환: 시작일부터 평일(월~금)마다 한 유형씩 1→12→1 … 한 바퀴 돌 때마다 세트 번호 +1 */
 function plan(d){
   const c=CFG&&CFG.cycle; if(!c||d<c.start) return null;
-  const k=Math.round((Date.parse(d)-Date.parse(c.start))/864e5), n=c.types.length, i=k%n;
+  const w=x=>{const t=Date.parse(x)/864e5+3,q=Math.floor(t/7),r=t-q*7;return r>4?-1:q*5+r;};   // 월요일부터 센 평일 번호, 주말은 -1
+  if(w(d)<0) return null;
+  const k=w(d)-w(c.start), n=c.types.length, i=k%n;
   return {type:"유형 "+p2(i+1),label:"SET "+(Math.floor(k/n)+1),typeName:c.types[i]};
 }
 function draw(){

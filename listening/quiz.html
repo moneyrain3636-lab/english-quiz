@@ -254,7 +254,7 @@ try{ const s=JSON.parse(localStorage.getItem(PW_KEY)||"null"); if(s&&s.base===PA
 /* ===== 선생님 결과 자동 수집 설정 ===== */
 // ↓ 구글 Apps Script 웹 앱 URL(…/exec 로 끝나는 주소)을 따옴표 안에 붙여 넣으세요.
 //   비워 두면 예전처럼 이미지 저장/공유 방식으로 동작합니다.
-const SEND_URL = "https://script.google.com/macros/s/AKfycbw1r72z8yY-Bc0H56tiiZnzad8FfUJias4wHkmrOe8hSbz72ICBosgR1S-OKpxZRKzYrg/exec";
+const SEND_URL = CFG.submitUrl||"";   // schedule.json 의 submitUrl (시트 "듣기평가 과제 제출")
 const TEST_NAME = NAME;   // 시트의 '시험명' 칸에 기록되는 이름
 
 /* ---------- 문제 데이터 ----------
@@ -425,7 +425,7 @@ function report(){
   const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
   h+=`<div class="rnone" style="border-color:#7fb6e8;background:#eef6ff">🔵 Easy 모드 사용: ${easyNos.length?`<b>${easyNos.length}문항 (${easyNos.join(", ")}번)</b>`:"<b>사용 안 함</b>"}</div>`;
   h+=`<button type="button" class="sendBtn noncap" id="sendBtn">📤 제출하기</button>
-  <div class="sendMsg noncap" id="sendMsg">${SEND_URL?"버튼을 누르면 결과가 선생님께 자동으로 제출됩니다.":"버튼을 누르면 결과표가 이미지로 저장(휴대폰은 공유 창)됩니다. 그 이미지를 선생님께 보내세요."}</div>
+  <div class="sendMsg noncap" id="sendMsg">버튼을 누르면 결과가 선생님께 자동으로 제출됩니다.</div>
   </div>`;
   return h;
 }
@@ -438,62 +438,28 @@ function reportData(){
     else undone.push(q.no);});
   const easyNos=QS.filter(q=>S.ans[q.idx]&&S.ans[q.idx].usedEasy).map(q=>q.no);
   const easyTxt=easyNos.length?"Easy 모드 사용 "+easyNos.length+"문항("+easyNos.join(", ")+"번)":"Easy 모드 사용 안 함";
-  return {score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
-}
-/* 이미지 저장 / 휴대폰 공유 (자동 전송이 안 될 때 예비용) */
-function saveOrShare(cv,fname){
-  cv.toBlob(async bl=>{
-    try{
-      const f=new File([bl],fname,{type:"image/png"});
-      const mobile=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
-      if(mobile && navigator.canShare && navigator.canShare({files:[f]})){
-        await navigator.share({files:[f],title:"듣기평가 결과표",text:S.name+" 듣기평가 결과"});
-        return;
-      }
-    }catch(e){ if(e&&e.name==="AbortError") return; }
-    const u=URL.createObjectURL(bl); const a=document.createElement("a");
-    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(u),1500);
-  });
+  return {wrongOnly:wrong.join(", "),score:o,total:obj.length,wrongCount:wrong.length,wrong:(wrong.length?wrong.join(", ")+" / ":"")+easyTxt,undone:undone.length?undone.join(", ")+"번":"",easy:easyTxt,easyCount:easyNos.length};
 }
 async function sendTeacher(){
-  const el=$("report"), btn=$("sendBtn"), msg=$("sendMsg");
-  if(typeof html2canvas==="undefined"){alert("캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인하세요.");return;}
+  const btn=$("sendBtn"), msg=$("sendMsg");
   const left=QS.filter(q=>!(S.ans[q.idx]&&S.ans[q.idx].done)).map(q=>q.no);
   if(left.length){ alert("아직 안 푼 문제가 있어요: "+left.join(", ")+"번\n모두 풀고 제출해 주세요."); return; }
-  if(btn.classList.contains("done") && !confirm("이미 선생님께 보냈습니다. 다시 보낼까요?")) return;
-  const fname=`${S.name}_${FN}_결과표.png`;
-  const label=btn.textContent;
-  btn.disabled=true; btn.textContent="⏳ 보내는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
-  let cv;
-  el.classList.add("capturing");
-  try{ cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}); }
-  catch(e){ el.classList.remove("capturing"); btn.disabled=false; btn.textContent=label; msg.textContent=""; alert("캡처 중 오류가 발생했습니다."); return; }
-  el.classList.remove("capturing");
-
-  if(SEND_URL){
-    try{
-      const d=reportData();
-      const res=await fetch(SEND_URL,{method:"POST",
-        headers:{"Content-Type":"text/plain;charset=utf-8"},
-        body:JSON.stringify({name:S.name,test:TEST_NAME,fileName:fname,...d,
-          image:cv.toDataURL("image/png").split(",")[1]})});
-      const j=await res.json();
-      if(!j.ok) throw new Error(j.error||"전송 실패");
-      btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 제출 완료 (다시 제출)";
-      msg.className="sendMsg noncap ok"; msg.textContent="제출되었습니다! 👍"; try{localStorage.setItem("listen_done_"+S.name+"_"+DAY+"_"+SETID,reportData().score+"/"+QS.length);}catch(e){}
-      msg.insertAdjacentHTML("afterend",'<a class="callink noncap" href="./">📅 달력으로 돌아가기</a>');
-      return;
-    }catch(e){
-      btn.disabled=false; btn.textContent=label;
-      msg.className="sendMsg noncap no";
-      msg.textContent="⚠ 자동 전송에 실패했습니다. 결과표를 이미지로 저장했으니 선생님께 직접 보내 주세요.";
-      saveOrShare(cv,fname);
-      return;
-    }
+  if(btn.classList.contains("done") && !confirm("이미 제출했습니다. 다시 제출할까요?")) return;
+  if(!SEND_URL){ msg.className="sendMsg noncap no"; msg.textContent="제출 기능을 준비 중입니다. 푼 내용은 저장되어 있으니 나중에 다시 들어와 제출해 주세요."; return; }
+  const label=btn.textContent, d=reportData();
+  btn.disabled=true; btn.textContent="⏳ 제출하는 중…"; msg.className="sendMsg noncap"; msg.textContent="잠시만 기다려 주세요.";
+  try{
+    const res=await fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({kind:"listening",name:S.name,day:DAY,type:SET.type+" "+SET.typeName,set:SET.set,score:d.score,total:d.total,wrongCount:d.wrongCount,wrong:d.wrongOnly,easy:d.easy})});
+    const j=await res.json(); if(!j.ok) throw new Error(j.error||"제출 실패");
+    btn.disabled=false; btn.classList.add("done"); btn.textContent="✅ 제출 완료 (다시 제출)";
+    msg.className="sendMsg noncap ok"; msg.textContent="제출되었습니다! 👍";
+    try{localStorage.setItem("listen_done_"+S.name+"_"+DAY+"_"+SETID,d.score+"/"+QS.length);}catch(e){}
+    if(!msg.nextElementSibling) msg.insertAdjacentHTML("afterend",'<a class="callink noncap" href="./">📅 달력으로 돌아가기</a>');
+  }catch(e){
+    btn.disabled=false; btn.textContent=label; msg.className="sendMsg noncap no";
+    msg.textContent="⚠ 제출되지 않았습니다. 푼 내용은 저장되어 있으니 인터넷 연결을 확인하고 다시 눌러 주세요.";
   }
-  btn.disabled=false; btn.textContent=label; msg.textContent="결과표 이미지를 선생님께 보내세요.";
-  saveOrShare(cv,fname);
 }
 
 function card(q){
