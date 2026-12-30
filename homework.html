@@ -160,21 +160,21 @@ ruby.evh rt{font-size:12.5px;line-height:1.3;padding-top:2px;white-space:nowrap}
 .panel{background:#fff;border-radius:16px;padding:20px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
 .panel h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
 .panel p{margin:0 0 16px;font-size:14px;color:#667}
-.drow{display:flex;flex-wrap:wrap;gap:12px}
-.dbtn{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;color:#222}
-.dbtn .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-ruby.evh mark{white-space:nowrap}
-.sent.ez,.prompt.ez{line-height:2.25}
-.dbtn:hover,.dbtn:focus-visible{border-color:var(--blue);background:#f4f8ff}
-.dbtn .d{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap}
-.dbtn .tt{display:block;font-size:12.5px;color:#667;margin-top:2px}
-.dbtn.moved{background:#f4f5f8;cursor:default}
-.dbtn.moved:hover{border-color:var(--line);background:#f4f5f8}
-.dbtn.moved .d{color:#8a93a5}
-.dbtn.today{border-color:var(--blue)}
-.st{font-size:14px;font-weight:800;border-radius:20px;padding:4px 12px;white-space:nowrap}
-.st.y{background:#e4f6ea;color:var(--green)}
-.st.n{background:#fff1f1;color:var(--red)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.col{display:flex;flex-direction:column;gap:6px;padding:0 5px 8px;min-height:170px;border-left:1px solid var(--line)}
+.col:first-child{border-left:none}
+.wd{margin:0 -5px 2px;padding:7px 0;text-align:center;font-weight:800;font-size:14px;background:#eef3fc;color:var(--navy)}
+.col.sun .wd{color:#c0392b}.col.sat .wd{color:var(--blue)}
+.col.today{background:#f4f8ff}
+.col.today .wd{background:var(--blue);color:#fff}
+.cx{text-align:center;color:#8a93a5;font-size:14px;padding:8px 0}
+.cbtn{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:9px 2px;border:2px solid;border-radius:10px;font-weight:800;line-height:1.2}
+.cbtn .cd{font-size:17px}
+.cbtn .cs{font-size:13px;word-break:keep-all;text-align:center}
+.cbtn.no{border-color:var(--red);background:#fff1f1;color:var(--red)}
+.cbtn.ok{border-color:#8bc9a4;background:#e4f6ea;color:#14633a}
+.cbtn.moved{border-color:var(--line);border-style:dashed;background:#f6f7f9;color:#7b8496;cursor:default}
+.cbtn:not(:disabled):hover,.cbtn:focus-visible{outline:3px solid rgba(47,111,214,.35)}
 .opts.ox{flex-direction:row;gap:12px}
 .opts.ox .opt{justify-content:center;font-size:30px;font-weight:900;padding:12px}
 .opts.ox .opt .n{display:none}
@@ -182,7 +182,8 @@ ruby.evh mark{white-space:nowrap}
 #submitArea{margin-top:4px}
 #capbox{position:absolute;left:-9999px;top:0;width:760px}
 .done-banner{background:#e4f6ea;color:#14633a;border-radius:12px;padding:12px 16px;font-weight:800;margin-bottom:14px}
-@media(max-width:600px){.drow{gap:8px}.dbtn{flex:0 0 calc(50% - 4px);padding:10px}.dbtn .top{gap:4px}.dbtn .d{font-size:16px}.st{font-size:12px;padding:3px 7px}.topbar{padding:10px 14px}.panel{padding:16px}}
+@media(max-width:600px){.topbar{padding:10px 14px}.panel{padding:16px 10px}.col{padding:0 2px 6px;gap:4px}.wd{margin:0 -2px 2px}.cbtn{padding:8px 0;border-width:1.5px;border-radius:8px}.cbtn .cd{font-size:14px}.cbtn .cs{font-size:12px}.cx{font-size:12px}}
+@media(max-width:350px){.cbtn .cs{font-size:10px}.cbtn .cd{font-size:12px}.cx{font-size:10px}}
 </style>
 </head>
 <body>
@@ -219,12 +220,12 @@ ruby.evh mark{white-space:nowrap}
 </form>
 
 <div id="dates" hidden>
-  <div class="topbar"><div class="who" id="who1"></div><div><button id="setBack" type="button" hidden>날짜 목록</button> <button id="outBtn" type="button">나가기</button></div></div>
-  <div class="panel"><h2 id="dh">날짜를 눌러 과제를 시작하세요</h2><p id="dsum"></p><div class="drow" id="drow"></div></div>
+  <div class="topbar"><div class="who" id="who1"></div><div><button id="outBtn" type="button">나가기</button></div></div>
+  <div class="panel"><h2 id="dh">날짜를 눌러 과제를 시작하세요</h2><p id="dsum"></p><div class="week" id="drow"></div></div>
 </div>
 
 <div id="quiz" hidden>
-  <div class="topbar"><div class="who" id="who2"></div><div class="tot" id="tot"></div><div><button id="backBtn" type="button">과제 목록</button></div></div>
+  <div class="topbar"><div class="who" id="who2"></div><div class="tot" id="tot"></div><div><button id="backBtn" type="button">날짜 목록</button></div></div>
   <div id="banner"></div>
   <div id="cards"></div>
   <div id="submitArea"></div>
@@ -316,7 +317,7 @@ $("start").onsubmit=async e=>{
   $("startBtn").disabled=false;
 };
 $("outBtn").onclick=()=>{ME=null;UNLOCK=pwSaved=false;$("pwIn").value="";$("pwState").textContent="";$("pwState").className="pw-state";show("start");};
-$("backBtn").onclick=()=>{const ss=sets(visible());ss.length>1&&ss.some(d=>d.date===DAY.date)?drawSets():drawDates();};
+$("backBtn").onclick=()=>drawDates();
 
 /* ---------- 날짜 목록 ---------- */
 // 못 낸 과제는 가장 최근 날짜로 넘어가고, 넘어간 곳에서만 풀 수 있다.
@@ -332,38 +333,34 @@ function visible(){
 function sets(ds){
   return ds.filter(d=>d===LAST||!isDone(d)||(getSt(d.date).sent&&kst(getSt(d.date).sent)>=LAST.date)).sort((a,b)=>a.date.localeCompare(b.date));
 }
-function chip(d,st,sub,cls,fn){
-  const b=document.createElement("button"); b.type="button"; b.className="dbtn "+cls;
-  b.innerHTML=`<span class="top"><span class="d">${dtxt(d.date)}</span><span class="st ${st[0]}">${st[1]}</span></span><span class="tt">${sub}</span>`;
-  if(fn) b.onclick=fn; else b.disabled=true;
-  $("drow").appendChild(b);
+// 일주일 달력(일~토). 가장 최근 과제가 있는 주만 보인다. 못 낸 과제는 가장 최근 날짜 칸 아래로 쌓인다.
+const addDay=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10);};
+const md=s=>s.split("-").slice(1).map(Number).join("/");
+const wday=s=>new Date(s+"T00:00:00Z").getUTCDay();
+function chip(d,moved){
+  const ok=isDone(d), b=document.createElement("button"); b.type="button";
+  b.className="cbtn "+(moved?"moved":ok?"ok":"no");
+  b.innerHTML=`<span class="cd">${md(d.date)}</span><span class="cs">${ok?"제출<wbr>완료":"미응시"}</span>`;
+  b.setAttribute("aria-label",dtxt(d.date)+" "+(ok?"제출완료":moved?"미응시, "+dtxt(LAST.date)+" 칸에서 풀 수 있음":"미응시"));
+  if(moved) b.disabled=true; else b.onclick=()=>openDay(d);
+  return b;
 }
-const Y=["y","제출완료"], X=["n","미완료"];
 function drawDates(){
   const ds=visible(), t=today(), ss=LAST?sets(ds):[], left=ss.filter(d=>!isDone(d)).length;
   $("who1").textContent="👤 "+ME.name+(UNLOCK?"  (해설 열림)":"  (해설 잠김)");
-  $("setBack").hidden=true; $("dh").textContent="날짜를 눌러 과제를 시작하세요";
-  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?"제출해야 할 과제가 "+left+"개 있습니다."+(left>1?" "+dtxt(LAST.date)+"을 눌러 모두 제출하세요.":""):"과제를 모두 제출했습니다!";
-  $("drow").innerHTML="";
-  ds.forEach(d=>{
-    if(d===LAST){
-      const n=ss.length, dn=n-left;
-      chip(d,left?X:Y,n>1?`과제 ${n}개 중 ${dn}개 제출`:esc(d.title)+" · "+d.qs.length+"문제",d.date===t?"today":"",()=>n>1?drawSets():openDay(d));
-    }
-    else if(isDone(d)) chip(d,Y,esc(d.title)+" · "+d.qs.length+"문제","",()=>openDay(d));
-    else chip(d,X,dtxt(LAST.date)+" 과제로 넘어감","moved",null);
-  });
+  $("dsum").textContent=!ds.length?"아직 올라온 과제가 없습니다.":left?`제출해야 할 과제가 ${left}개 있습니다. ${md(LAST.date)} 칸에서 ${left>1?"모두 ":""}풀고 제출하세요.`:"과제를 모두 제출했습니다!";
+  const base=LAST?LAST.date:t, sun=addDay(base,-wday(base)), g=$("drow"); g.innerHTML="";
+  for(let k=0;k<7;k++){
+    const day=addDay(sun,k), c=document.createElement("div"); c.className="col"+(day===t?" today":"")+(k===0?" sun":k===6?" sat":"");
+    c.innerHTML=`<div class="wd">${WD[k]}</div>`;
+    const own=ds.find(d=>d.date===day);
+    if(LAST&&day===LAST.date) ss.slice().reverse().forEach(d=>c.appendChild(chip(d,false)));   // 새 과제가 맨 위, 밀린 것은 아래로
+    else if(own) c.appendChild(chip(own,!isDone(own)));
+    else c.insertAdjacentHTML("beforeend",`<div class="cx">${md(day)}</div>`);
+    g.appendChild(c);
+  }
   show("dates");
 }
-function drawSets(){
-  const ss=sets(visible()), left=ss.filter(d=>!isDone(d)).length;
-  $("setBack").hidden=false; $("dh").textContent=dtxt(LAST.date)+"에 제출할 과제";
-  $("dsum").textContent=left?`${ss.length}개 중 ${left}개가 남았습니다. 모두 제출해야 제출완료가 됩니다.`:"과제를 모두 제출했습니다!";
-  $("drow").innerHTML="";
-  ss.forEach(d=>chip(d,isDone(d)?Y:X,(d===LAST?"새 과제":"넘어온 과제")+" · "+d.qs.length+"문제","",()=>openDay(d)));
-  show("dates");
-}
-$("setBack").onclick=()=>drawDates();
 
 /* ---------- 문제 풀기 ---------- */
 function openDay(d){DAY=d;ST=getSt(d.date);$("who2").textContent=ME.name+" · "+dtxt(d.date)+" "+d.title;drawQuiz();show("quiz");}
