@@ -2193,6 +2193,429 @@
      "t": "상황"
     }
    ]
+  },
+  {
+   "date": "2027-01-02",
+   "title": "this·it·one·some·any",
+   "qs": [
+    {
+     "k": "ox",
+     "tag": "this와 that",
+     "prompt": "다음 밑줄 친 that bird는 말하는 사람 바로 옆에 있는 새를 가리킨다.",
+     "s": [
+      "Look at [[that bird]] on the roof over there."
+     ],
+     "ans": 2,
+     "exp": "that은 멀리 있는 것을 가리킨다. 따라서 that bird는 바로 옆이 아니라 저기 멀리 지붕 위에 있는 새이다. 바로 옆에 있는 새라면 this bird라고 한다.",
+     "ev": [
+      [
+       "",
+       "roof",
+       "지붕",
+       0
+      ],
+      [
+       "",
+       "over there",
+       "저기에",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "this",
+       "가까이 있는 것",
+       "이것, 이 ~ / 복수 these"
+      ],
+      [
+       "that",
+       "멀리 있는 것",
+       "저것, 저 ~ / 복수 those"
+      ]
+     ],
+     "tr": 1,
+     "lv": 3,
+     "t": "가리키는 말"
+    },
+    {
+     "k": "ox",
+     "tag": "it과 they / them",
+     "prompt": "다음 밑줄 친 it을 them으로 고쳐 쓰면 바른 문장이 된다.",
+     "s": [
+      "I can’t find my socks. Did you see [[it]]?"
+     ],
+     "ans": 1,
+     "exp": "앞에 나온 my socks는 여럿이므로 it이 아니라 them으로 받는다. Did you see them? (너 그것들을 봤니?)",
+     "ev": [
+      [
+       "",
+       "can’t find",
+       "찾을 수 없다",
+       0
+      ],
+      [
+       "",
+       "socks",
+       "양말 (두 짝)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "it",
+       "하나를 가리킬 때",
+       "그것"
+      ],
+      [
+       "they / them",
+       "여럿을 가리킬 때",
+       "그것들은 / 그것들을"
+      ]
+     ],
+     "tr": 3,
+     "lv": 3,
+     "t": "고쳐 쓰기"
+    },
+    {
+     "k": "ox",
+     "tag": "명사 앞에 쓰는 말",
+     "prompt": "다음 두 문장 중 어법상 바른 것은 ⓑ이다.",
+     "s": [
+      "ⓐ This song is my favorite.",
+      "ⓑ It song is my favorite."
+     ],
+     "ans": 2,
+     "exp": "바른 문장은 ⓐ이다. this는 ‘이 ~’라는 뜻으로 명사 song 앞에 쓸 수 있지만, it은 명사 앞에 쓸 수 없다. ⓑ의 It song은 This song이나 That song으로 고쳐야 한다.",
+     "ev": [
+      [
+       "",
+       "song",
+       "노래 (명사)",
+       0
+      ],
+      [
+       "",
+       "favorite",
+       "가장 좋아하는 것",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "this",
+       "이것, 이 ~",
+       "This is my book."
+      ],
+      [
+       "it",
+       "그것",
+       "It is my book."
+      ]
+     ],
+     "tr": 5,
+     "lv": 3,
+     "t": "두 문장 비교"
+    },
+    {
+     "k": "ox",
+     "tag": "some의 쓰임",
+     "prompt": "다음 두 문장은 모두 우리말을 영어로 바르게 옮긴 것이다.",
+     "s": [
+      "ⓐ 주스 좀 드실래요? → Would you like some juice?",
+      "ⓑ 나는 어제 사진을 몇 장 찍었다. → I took some pictures yesterday."
+     ],
+     "ans": 1,
+     "exp": "ⓐ는 의문문이지만 상대에게 권하는 말이므로 some을 쓴다. ⓑ는 긍정문이므로 ‘몇 장의’라는 뜻으로 some을 쓴다. 두 문장 모두 바르다.",
+     "ev": [
+      [
+       "",
+       "Would you like",
+       "~ 드실래요? (권하는 말)",
+       0
+      ],
+      [
+       "",
+       "took",
+       "찍었다 (take의 과거형)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "some",
+       "긍정문, 권유·부탁하는 의문문",
+       "조금, 몇몇"
+      ],
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ],
+     "tr": 8,
+     "lv": 5,
+     "t": "우리말 영작"
+    },
+    {
+     "k": "ox",
+     "tag": "any의 쓰임",
+     "prompt": "다음 세 문장의 빈칸 중 some보다 any가 알맞은 것은 세 개이다.",
+     "s": [
+      "ⓐ We don’t have ______ classes on Sunday.",
+      "ⓑ Did you make ______ mistakes on the test?",
+      "ⓒ She put ______ sugar in her coffee."
+     ],
+     "ans": 2,
+     "exp": "any가 알맞은 것은 ⓐ와 ⓑ 두 개이다. ⓐ는 부정문, ⓑ는 실수가 있었는지 묻는 일반 의문문이다. ⓒ는 ‘설탕을 조금 넣었다’라는 긍정문이므로 She put some sugar in her coffee.로 쓴다.",
+     "ev": [
+      [
+       "",
+       "don’t have",
+       "가지고 있지 않다",
+       0
+      ],
+      [
+       "",
+       "make",
+       "mistake와 함께 쓰면 ‘실수를 하다’",
+       0
+      ],
+      [
+       "",
+       "put",
+       "넣었다 (과거형도 put)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "some",
+       "긍정문, 권유·부탁하는 의문문",
+       "조금, 몇몇"
+      ],
+      [
+       "any",
+       "부정문, 일반 의문문",
+       "조금이라도, 하나도"
+      ]
+     ],
+     "tr": 9,
+     "lv": 5,
+     "t": "개수"
+    },
+    {
+     "k": "ox",
+     "tag": "these와 명사, 동사의 수",
+     "prompt": "다음 두 문장의 빈칸에는 모두 These가 들어갈 수 있다.",
+     "s": [
+      "ⓐ ______ flowers smell good.",
+      "ⓑ ______ cake tastes sweet."
+     ],
+     "ans": 2,
+     "exp": "ⓐ는 명사 flowers가 복수이고 동사도 smell이므로 These를 쓸 수 있다. ⓑ는 명사 cake가 단수이고 동사도 tastes이므로 These가 아니라 This나 That을 써야 한다. This cake tastes sweet. (이 케이크는 단맛이 난다.)",
+     "ev": [
+      [
+       "",
+       "smell",
+       "~한 냄새가 나다",
+       0
+      ],
+      [
+       "",
+       "tastes",
+       "~한 맛이 나다 (taste)",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "this",
+       "가까이 있는 것",
+       "이것, 이 ~ / 복수 these"
+      ],
+      [
+       "that",
+       "멀리 있는 것",
+       "저것, 저 ~ / 복수 those"
+      ]
+     ],
+     "tr": 2,
+     "lv": 5,
+     "t": "두 문장 비교"
+    },
+    {
+     "k": "ox",
+     "tag": "It의 뜻 구별",
+     "prompt": "다음 세 문장 중 밑줄 친 It이 ‘그것’이라는 뜻인 문장은 ⓑ뿐이다.",
+     "s": [
+      "ⓐ [[It]] is very cold today.",
+      "ⓑ Look at my new kite. [[It]] is so big.",
+      "ⓒ [[It]] is ten thirty now."
+     ],
+     "ans": 1,
+     "exp": "ⓑ의 It은 앞에 나온 my new kite를 가리켜 ‘그것’이라는 뜻이다. ⓐ는 날씨, ⓒ는 시간을 말하는 it이므로 ‘그것’이라고 해석하지 않는다.",
+     "ev": [
+      [
+       "",
+       "cold",
+       "추운",
+       0
+      ],
+      [
+       "",
+       "kite",
+       "연",
+       0
+      ],
+      [
+       "",
+       "ten thirty",
+       "10시 30분",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "it",
+       "앞에 나온 것을 가리킴",
+       "그것"
+      ],
+      [
+       "it",
+       "날씨·시간·요일을 말할 때",
+       "해석하지 않음"
+      ]
+     ],
+     "tr": 4,
+     "lv": 5,
+     "t": "뜻"
+    },
+    {
+     "k": "ox",
+     "tag": "one과 it 구별",
+     "prompt": "다음 대화의 밑줄 친 it은 one으로 고쳐 써야 한다.",
+     "s": [
+      "A: Is there a bank near here?",
+      "B: Yes. There is [[it]] next to the school."
+     ],
+     "ans": 1,
+     "exp": "A는 정해진 은행이 아니라 아무 은행이나 하나 있는지 물었다. B의 말은 ‘학교 옆에 은행이 하나 있다’라는 뜻이므로 a bank를 대신하는 one을 써서 There is one next to the school.이라고 해야 한다.",
+     "ev": [
+      [
+       "",
+       "near here",
+       "이 근처에",
+       0
+      ],
+      [
+       "",
+       "next to",
+       "~ 옆에",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "a + 명사",
+       "아무거나 하나"
+      ],
+      [
+       "it",
+       "the + 명사",
+       "바로 그것"
+      ]
+     ],
+     "tr": 6,
+     "lv": 5,
+     "t": "고쳐 쓰기"
+    },
+    {
+     "k": "ox",
+     "tag": "one과 ones",
+     "prompt": "빈칸 (A)에는 one, (B)에는 ones가 알맞다.",
+     "s": [
+      "(A) These cups are dirty. We need clean ______.",
+      "(B) This pencil is too short. I need a long ______."
+     ],
+     "ans": 2,
+     "exp": "서로 바뀌었다. (A)는 여러 개인 cups를 대신하므로 ones, (B)는 앞에 a가 있고 pencil 하나를 대신하므로 one이 알맞다. We need clean ones. / I need a long one.",
+     "ev": [
+      [
+       "",
+       "dirty",
+       "더러운",
+       0
+      ],
+      [
+       "",
+       "clean",
+       "깨끗한",
+       0
+      ],
+      [
+       "",
+       "short",
+       "짧은",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "one",
+       "앞에 나온 명사가 하나일 때",
+       "a small one"
+      ],
+      [
+       "ones",
+       "앞에 나온 명사가 여럿일 때",
+       "small ones"
+      ]
+     ],
+     "tr": 7,
+     "lv": 5,
+     "t": "빈칸"
+    },
+    {
+     "k": "ox",
+     "tag": "긍정문의 any",
+     "prompt": "다음 빈칸에 any를 쓰면 ‘어떤 버스를 타도 된다’라는 뜻이 된다.",
+     "s": [
+      "You can take ______ bus here. They all go to the station."
+     ],
+     "ans": 1,
+     "exp": "긍정문의 any는 ‘어떤 ~라도’라는 뜻이다. You can take any bus here.는 ‘여기서는 어떤 버스라도 타도 된다.’라는 뜻이고, 모든 버스가 역으로 간다는 뒤 문장과도 잘 어울린다.",
+     "ev": [
+      [
+       "",
+       "take",
+       "(버스를) 타다",
+       0
+      ],
+      [
+       "",
+       "station",
+       "역",
+       0
+      ]
+     ],
+     "kb": [
+      [
+       "any (긍정문)",
+       "긍정문에 쓸 때",
+       "어떤 ~라도"
+      ],
+      [
+       "any (부정문)",
+       "not과 함께 쓸 때",
+       "하나도, 조금도"
+      ]
+     ],
+     "tr": 10,
+     "lv": 5,
+     "t": "빈칸"
+    }
+   ]
   }
  ]
 }
