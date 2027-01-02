@@ -8,9 +8,10 @@
   hw.py day 이름 파일.json                   하루치 넣기 {date,title,qs[10]}. plan과 맞는지 검사한다
   hw.py result 이름 날짜 "8 / 10" "시트의 틀린 문제 칸"   제출완료 기록 + 개념별 레벨 조절
   hw.py stack 이름|전체 off|on               off: 미완료 과제를 더 쌓지 않는다. on: 그때부터 다시 쌓는다
+  hw.py clear 이름|전체                      미응시(미완료) 과제를 모두 지운다. 제출한 과제와 레벨은 남는다
   hw.py check                                전체 검사
 """
-import sys,json,hashlib,unicodedata,re,pathlib,collections
+import sys,json,hashlib,unicodedata,re,pathlib,collections,datetime
 D=pathlib.Path(__file__).parent
 TYPES=["규칙","뜻","해석","가리키는 말","어법","고쳐 쓰기","바꿔 쓰기","두 문장 비교","빈칸","우리말 영작","개수","상황"]
 H=lambda t:hashlib.sha256(("eq-hw|"+t).encode()).hexdigest()
@@ -66,7 +67,9 @@ def errs(day):
             if ph not in ("\n".join(q["s"]) if q.get("s") else q["prompt"]): e.append(f"{i}번 ev '{ph}' 가 본문에 없음")
     return e
 def fits(d,day):
-    e=[]; pl=plan(d,day["date"]); cnt=collections.Counter(q["tr"] for q in day["qs"])
+    e=[]
+    if datetime.date.fromisoformat(day["date"]).weekday()>4: e.append("주말에는 출제하지 않음")
+    pl=plan(d,day["date"]); cnt=collections.Counter(q["tr"] for q in day["qs"])
     want={t["id"]:k for t,k in pl}
     if dict(cnt)!=want: e.append(f"개념별 문항 수가 plan과 다름: 필요 {want} / 지금 {dict(cnt)}")
     npr=sum(k for t,k in pl if t.get("prio"))
@@ -144,6 +147,10 @@ def main(a):
                 for x in d["days"][:-1]:
                     if not x.get("done"): x["skip"]=True
             d["stack"]={"on":True,"off":False}[a[1]]; wr(f.name,d)
+    elif c=="clear":
+        for f in ([P(a[0])] if a[0]!="전체" else sorted(D.glob("*.json"))):
+            d=rd(f.name); gone=[x["date"] for x in d["days"] if not x.get("done")]
+            d["days"]=[x for x in d["days"] if x.get("done")]; wr(f.name,d); print(f.name,"지움:",gone)
     elif c=="check":
         bad=0
         for f in D.glob("*.json"):
